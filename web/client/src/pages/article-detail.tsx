@@ -313,7 +313,7 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
             <div className="flex flex-wrap gap-2">
               <Surface variant="navy" padding="sm" radius="sm" className="inline-flex items-center gap-2 text-sm">
                 <Icon className="h-4 w-4" />
-                {article.type}
+                {article.content?.type ?? "Insight"}
               </Surface>
               {articleTags.map((tag) => (
                 <Surface key={tag} variant="bordered" padding="sm" radius="sm" className="text-xs text-[#65677B]">
@@ -355,16 +355,16 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
             </Stack>
 
             <Stack direction="row-responsive" gap="sm" className="flex-wrap">
-              <AmpButton onClick={handleDownload} data-testid="button-download-article">
-                <Download className="h-4 w-4" />
-                Download PDF
+              <AmpButton onClick={() => onOpenConsultation()} data-testid="button-discuss-article">
+                Ask for a call
               </AmpButton>
               <AmpButton variant="outlineDark" onClick={handleShare} data-testid="button-share-article">
                 <Share2 className="h-4 w-4" />
                 Share
               </AmpButton>
-              <AmpButton variant="outlineDark" onClick={() => onOpenConsultation()} data-testid="button-discuss-article">
-                Discuss with Expert
+              <AmpButton variant="outlineDark" onClick={handleDownload} data-testid="button-download-article">
+                <Download className="h-4 w-4" />
+                Download as PDF
               </AmpButton>
             </Stack>
           </Stack>
@@ -393,7 +393,7 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
 
           {article.content?.keyTakeaways && article.content.keyTakeaways.length > 0 && (
             <Surface variant="mist" padding="lg" radius="lg" border="hairline" className="mb-12 border-[#F85C70]/20">
-              <Text variant="h2" className="mb-6">Key Points</Text>
+              <Text variant="h2" className="mb-6">Key points</Text>
               <Stack gap="md">
                 {article.content.keyTakeaways.map((takeaway, index) => (
                   <Stack key={index} direction="row" gap="md" align="start">
@@ -450,16 +450,16 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
       </Section>
 
       <CtaBand
-        title="Ready to implement this?"
-        lead="Our partners can help you apply these ideas inside your programme. Book a consultation to discuss your specific situation."
+        title="Want to put this to work?"
+        lead="A 30-minute call, an honest view of where to start, and a rough price before you hang up."
         className="relative z-10"
       >
         <Stack direction="row-responsive" gap="md" justify="center" className="flex-wrap">
           <AmpButton size="lg" onClick={() => onOpenConsultation()} data-testid="button-book-consultation">
-            Book a Consultation
+            Ask for a call
           </AmpButton>
           <AmpButton asChild size="lg" variant="outlineLight" data-testid="button-more-insights">
-            <Link href="/insights">Explore More Insights</Link>
+            <Link href="/insights">More insights</Link>
           </AmpButton>
         </Stack>
       </CtaBand>

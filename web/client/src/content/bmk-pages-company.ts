@@ -18,7 +18,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "You need a brand, a product and a launch, and you need them to cost what you planned. We've built our own start-ups, so we'll tell you what to skip as well as what to build.",
       image: "portrait",
       figLabel: "FIG. 01 / DAY ONE",
-      primaryCta: { label: "Start a Sprint", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {
@@ -75,7 +75,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "The website, the product and the spreadsheets that worked at ten people start creaking at fifty. We rebuild what's holding you back, and put AI to work on the jobs that are eating your team's week, in a way you can measure.",
       image: "speakers",
       figLabel: "FIG. 01 / GROWTH",
-      primaryCta: { label: "Talk to us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {
@@ -120,7 +120,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "A brand system people follow, a website you can update yourselves, and AI that helps the team make more on-brand content, with a person approving what goes out.",
       image: "megaphone",
       figLabel: "FIG. 01 / CAMPAIGN",
-      primaryCta: { label: "Talk to us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {
@@ -166,7 +166,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Your teams are already using AI to write code and your board wants AI in the product. We help you do both without losing control of quality, security or cost.",
       image: "vr",
       figLabel: "FIG. 01 / CONTROL",
-      primaryCta: { label: "Talk to us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {
@@ -212,7 +212,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "bmkrs is five senior people, each owning a part of the work: design, engineering, AI-assisted delivery, delivery leadership and commercial. Together we design, build and run practical AI, digital products and brands, and we run our own products alongside. We build it with you, not for you, and we leave your team able to run it.",
       image: "workshop",
       figLabel: "FIG. 01 / THE TEAM",
-      primaryCta: { label: "Work with us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "How we work", href: "/how-we-work" },
     },
     blocks: [
@@ -356,7 +356,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Short cycles you can see, senior people doing the work, and a real thing in front of you every fortnight. Here's what working with us is actually like.",
       image: "workshop",
       figLabel: "FIG. 01 / THE METHOD",
-      primaryCta: { label: "Let's build something", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {
@@ -520,7 +520,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Our own products, built and run by the same people who work on yours, plus the programmes people on our team have led along the way.",
       image: "laptop",
       figLabel: "FIG. 01 / ON THE BENCH",
-      primaryCta: { label: "Let's build something", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Track record", href: "/case-studies" },
     },
     blocks: [
@@ -578,7 +578,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Podcast Studio London is a working broadcast studio in West London. The site already ranked well in search, but it ran on an old WordPress template that undersold the studio and made booking harder than it needed to be.",
       image: "headphones",
       figLabel: "FIG. 01 / THE STUDIO",
-      primaryCta: { label: "Talk to us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Visit the site", href: "https://podcaststudiolondon.com", external: true },
       facts: [
         { label: "Client", value: "Podcast studio, London" },
@@ -644,7 +644,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Kaizen Ed is a Post 16 education consultancy for schools and colleges, started by two career teachers. They knew their subject inside out. They needed a brand, the words and a website that made schools take them seriously from the first visit.",
       image: "workshop",
       figLabel: "FIG. 01 / THE IDEA",
-      primaryCta: { label: "Talk to us", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Visit the site", href: "https://kaizened.co.uk", external: true },
       facts: [
         { label: "Client", value: "Education consultancy" },
@@ -662,8 +662,6 @@ export const companyPages: Record<string, BmkPageContent> = {
           "The founders had years in the classroom and a clear idea of the help schools need with Post 16. What they did not have was a name people would remember, a way of explaining the offer or anywhere to send a head teacher.",
           "So the brief was the whole thing: brand, copy, navigation and website, built so two people could run it themselves.",
         ],
-        image: "portrait",
-        figLabel: "FIG. 02 / THE FOUNDERS",
       },
       {
         type: "grid",
@@ -711,7 +709,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Different sectors, same habit: get it built, get it live, prove it worked. These are programmes people on our team have led.",
       image: "mesh",
       figLabel: "FIG. 01 / RESULTS",
-      primaryCta: { label: "Let's build something", href: "/contact" },
+      primaryCta: { label: "Ask for a call", href: "/contact" },
     },
     blocks: [
       {

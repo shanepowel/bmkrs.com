@@ -7,7 +7,7 @@ import { useReveal } from "@/hooks/use-intersection-observer";
 import { useConsultation } from "@/lib/consultation-context";
 import { AmpButton, Container, Eyebrow, PageShell, Text } from "@/components/system";
 import type { BmkBlock, BmkImageKey, BmkPageContent } from "@/content/bmk-types";
-import { Corners, FigLabel, SectionHead, SnapLine, revealStyle } from "./primitives";
+import { Corners, SectionHead, SnapLine, revealStyle } from "./primitives";
 import { BmkCard, BmkFaq, SpecTags } from "./ui";
 import { StatGrid } from "./stat-grid";
 
@@ -130,7 +130,6 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                {hero.figLabel && <FigLabel>{hero.figLabel}</FigLabel>}
                 <Corners />
               </figure>
             </div>
@@ -150,7 +149,7 @@ function GridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>;
   const [ref, visible] = useReveal();
   const cols = block.cols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <div className={`grid grid-cols-1 border-l border-t border-white/10 ${cols}`}>
@@ -194,7 +193,7 @@ function GridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>;
 
 function StepsBlock({ block, alt }: { block: Extract<BmkBlock, { type: "steps" }>; alt: boolean }) {
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <ol className={`grid grid-cols-1 gap-10 sm:grid-cols-2 ${block.items.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"} lg:gap-0`}>
@@ -223,7 +222,7 @@ function StepsBlock({ block, alt }: { block: Extract<BmkBlock, { type: "steps" }
 function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }>; alt: boolean }) {
   const img = block.image ? images[block.image] : null;
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <div className="mb-8 flex items-center gap-4">
           <span className="font-mono text-xs tracking-[0.12em] text-white/60">{block.code}</span>
@@ -245,7 +244,6 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
             {img && (
               <figure className="relative mb-8 aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
                 <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
-                {block.figLabel && <FigLabel>{block.figLabel}</FigLabel>}
               </figure>
             )}
             {block.list && (
@@ -272,7 +270,7 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
 
 function LedgerBlock({ block, alt }: { block: Extract<BmkBlock, { type: "ledger" }>; alt: boolean }) {
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <ul className="border-t border-white/10">
@@ -308,7 +306,7 @@ function LedgerBlock({ block, alt }: { block: Extract<BmkBlock, { type: "ledger"
 function StatsBlock({ block, alt }: { block: Extract<BmkBlock, { type: "stats" }>; alt: boolean }) {
   const [ref, visible] = useReveal();
   return (
-    <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <StatGrid items={block.items} visible={visible} />
@@ -364,7 +362,7 @@ function StatementBlock({ block }: { block: Extract<BmkBlock, { type: "statement
 
 function FaqBlock({ block, alt }: { block: Extract<BmkBlock, { type: "faq" }>; alt: boolean }) {
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow="Questions" title={block.title} />
         <BmkFaq items={block.items} />
@@ -375,7 +373,7 @@ function FaqBlock({ block, alt }: { block: Extract<BmkBlock, { type: "faq" }>; a
 
 function LinksBlock({ block, alt }: { block: Extract<BmkBlock, { type: "links" }>; alt: boolean }) {
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} />
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -411,7 +409,7 @@ function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people"
       .slice(0, 2)
       .toUpperCase();
   return (
-    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#141a44]" : ""}`}>
+    <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -475,10 +473,11 @@ function CtaSection({ cta, onOpen }: { cta: NonNullable<BmkPageContent["cta"]>; 
         style={{ background: "radial-gradient(circle at 50% 120%, rgba(248, 92, 112, 0.25) 0%, transparent 60%)" }}
       />
       <Container className="relative z-10 text-center">
-        <p className="font-display text-4xl font-black uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:122%] sm:text-6xl lg:text-[5.5rem]">
+        {/* A closing h2, sized below the page's h1, and never broken mid-word on a phone */}
+        <h2 className="font-display text-[clamp(1.6rem,7.6vw,3.25rem)] font-black uppercase leading-[0.92] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
           <span className="bmk-outline-text block">{cta.title}</span>
           {cta.accent && <span className="block text-[#F85C70]">{cta.accent}</span>}
-        </p>
+        </h2>
         <Text variant="lead" tone="white-75" className="mx-auto mt-8 max-w-xl">
           {cta.lead}
         </Text>
@@ -495,6 +494,19 @@ function CtaSection({ cta, onOpen }: { cta: NonNullable<BmkPageContent["cta"]>; 
         </div>
       </Container>
     </section>
+  );
+}
+
+/**
+ * Section numbers ("§ 01") follow the sections actually shown, so a page never jumps from
+ * § 01 to § 03 when a block without a number (a statement or callout) sits between them.
+ */
+function numberSections(blocks: BmkBlock[]): BmkBlock[] {
+  let n = 0;
+  return blocks.map((b) =>
+    "code" in b && typeof b.code === "string" && b.code.trim().startsWith("§")
+      ? ({ ...b, code: `§ ${String(++n).padStart(2, "0")}` } as BmkBlock)
+      : b,
   );
 }
 
@@ -584,7 +596,7 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
       />
       <div className="bg-[#181F4F] text-white">
         <Hero hero={page.hero} />
-        {page.blocks.map((block, i) => {
+        {numberSections(page.blocks).map((block, i) => {
           if (block.type !== "callout" && block.type !== "statement") alt = !alt;
           const key = `${block.type}-${i}`;
           switch (block.type) {
