@@ -7,16 +7,27 @@ import { SiInstagram } from "react-icons/si";
 import { Container, Eyebrow, Grid, Stack, Text } from "@/components/system";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
-import { navMenus, legalLinks } from "@/content/nav";
+import { serviceItems, aiItems, audienceItems, legalLinks } from "@/content/nav";
 import { openCookieSettings } from "@/lib/consent";
 
-/** Footer columns come from the same menu data as the header, so they always match. */
-const byId = Object.fromEntries(navMenus.map((m) => [m.id, m]));
+/** Footer columns use the same link lists as the header menu, so they always match. */
 const footerColumns = [
-  { label: byId.what.label, items: [{ name: "Overview", href: "/services", desc: "" }, ...byId.what.items] },
-  { label: byId.ai.label, items: byId.ai.items },
-  { label: "Studio", items: [...byId.work.items, ...byId.company.items] },
-  { label: byId.who.label, items: byId.who.items },
+  { label: "What we do", items: [{ name: "Overview", href: "/services", desc: "" }, ...serviceItems] },
+  { label: "AI", items: aiItems },
+  {
+    label: "Studio",
+    items: [
+      { name: "What we've made", href: "/our-work", desc: "" },
+      { name: "Track record", href: "/case-studies", desc: "" },
+      { name: "Insights", href: "/insights", desc: "" },
+      { name: `About ${brand.name}`, href: "/about", desc: "" },
+      { name: "How we work", href: "/how-we-work", desc: "" },
+      { name: "Careers", href: "/careers", desc: "" },
+      { name: "Press and brand kit", href: "/press", desc: "" },
+      { name: "Contact", href: "/contact", desc: "" },
+    ],
+  },
+  { label: "Who we work with", items: audienceItems },
 ];
 
 const Footer = memo(function Footer() {
