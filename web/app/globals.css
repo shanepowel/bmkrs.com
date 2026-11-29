@@ -9,12 +9,12 @@
   --card-foreground: hsl(222.2, 84%, 4.9%);
   --popover: hsl(0, 0%, 100%);
   --popover-foreground: hsl(222.2, 84%, 4.9%);
-  --primary: hsl(291, 47%, 28%);
+  --primary: var(--navy);
   --primary-foreground: hsl(210, 40%, 98%);
-  --primary-deep: hsl(291, 55%, 22%);
-  --secondary: hsl(291, 30%, 95%);
+  --primary-deep: #12183d;
+  --secondary: hsl(231, 30%, 95%);
   --secondary-foreground: hsl(222.2, 84%, 4.9%);
-  --muted: hsl(291, 15%, 96%);
+  --muted: hsl(231, 15%, 96%);
   --muted-foreground: hsl(215.4, 16.3%, 46.9%);
   --accent: hsl(352, 92%, 67%);
   --accent-foreground: var(--navy);
@@ -24,9 +24,9 @@
   --destructive: hsl(0, 72%, 40%);
   --destructive-foreground: hsl(210, 40%, 98%);
   --error-text: var(--destructive);
-  --border: hsl(291, 10%, 90%);
-  --border-subtle: hsl(291, 8%, 94%);
-  --input: hsl(291, 10%, 54%);
+  --border: hsl(231, 10%, 90%);
+  --border-subtle: hsl(231, 8%, 94%);
+  --input: hsl(231, 10%, 54%);
   --ring: #F85C70;
   --font-sans: var(--font-archivo), 'Archivo', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
@@ -45,11 +45,11 @@
   --card-foreground: hsl(210, 40%, 98%);
   --popover: hsl(222.2, 84%, 4.9%);
   --popover-foreground: hsl(210, 40%, 98%);
-  --primary: hsl(291, 47%, 38%);
+  --primary: var(--navy);
   --primary-foreground: hsl(210, 40%, 98%);
-  --secondary: hsl(291, 32.6%, 17.5%);
+  --secondary: hsl(231, 32.6%, 17.5%);
   --secondary-foreground: hsl(210, 40%, 98%);
-  --muted: hsl(291, 32.6%, 17.5%);
+  --muted: hsl(231, 32.6%, 17.5%);
   --muted-foreground: hsl(215, 20.2%, 65.1%);
   --accent: hsl(352, 90%, 70%);
   --accent-foreground: var(--navy);
@@ -170,7 +170,7 @@
   }
   
   .gradient-hero {
-    background: linear-gradient(135deg, hsl(291, 47%, 92%) 0%, hsl(291, 40%, 95%) 50%, hsl(210, 40%, 98%) 100%);
+    background: linear-gradient(135deg, hsl(231, 47%, 92%) 0%, hsl(231, 40%, 95%) 50%, hsl(210, 40%, 98%) 100%);
   }
   
   .gradient-card {
@@ -205,11 +205,11 @@
   
   /* Enhanced gradient utilities */
   .gradient-primary {
-    background: linear-gradient(135deg, hsl(291, 47%, 28%) 0%, hsl(291, 47%, 35%) 100%);
+    background: linear-gradient(135deg, hsl(231, 47%, 28%) 0%, hsl(231, 47%, 35%) 100%);
   }
   
   .gradient-primary-light {
-    background: linear-gradient(135deg, hsl(291, 47%, 92%) 0%, hsl(291, 40%, 96%) 100%);
+    background: linear-gradient(135deg, hsl(231, 47%, 92%) 0%, hsl(231, 40%, 96%) 100%);
   }
   
   .gradient-accent {
@@ -217,7 +217,7 @@
   }
   
   .gradient-mixed {
-    background: linear-gradient(135deg, hsl(291, 47%, 28%) 0%, hsl(352, 92%, 67%) 100%);
+    background: linear-gradient(135deg, hsl(231, 47%, 28%) 0%, hsl(352, 92%, 67%) 100%);
   }
   
   /* Purple tech wave backgrounds */
@@ -277,7 +277,7 @@
   }
   
   .team-photo {
-    background: linear-gradient(135deg, hsl(291, 47%, 48%) 0%, hsl(291, 47%, 38%) 100%);
+    background: linear-gradient(135deg, hsl(231, 47%, 48%) 0%, hsl(231, 47%, 38%) 100%);
     position: relative;
     overflow: hidden;
   }
@@ -416,7 +416,7 @@
   .glow-border::after {
     content: '';
     @apply absolute -inset-[1px] rounded-[inherit] -z-10 opacity-0 transition-opacity duration-300;
-    background: linear-gradient(135deg, hsl(291, 47%, 60%), hsl(352, 92%, 67%));
+    background: linear-gradient(135deg, hsl(231, 47%, 60%), hsl(352, 92%, 67%));
     filter: blur(4px);
   }
 
@@ -880,7 +880,7 @@
   background: linear-gradient(
     135deg,
     hsl(210, 40%, 98%) 0%,
-    hsl(291, 30%, 97%) 50%,
+    hsl(231, 30%, 97%) 50%,
     hsl(352, 30%, 97%) 100%
   );
 }
@@ -889,7 +889,7 @@
   background: linear-gradient(
     135deg,
     hsl(222, 84%, 4.9%) 0%,
-    hsl(291, 40%, 8%) 50%,
+    hsl(231, 40%, 8%) 50%,
     hsl(352, 30%, 8%) 100%
   );
 }
@@ -924,7 +924,7 @@
   left: 0;
   width: 60px;
   height: 4px;
-  background: linear-gradient(90deg, hsl(291, 47%, 28%), hsl(352, 92%, 67%));
+  background: linear-gradient(90deg, hsl(231, 47%, 28%), hsl(352, 92%, 67%));
   border-radius: 2px;
 }
 
@@ -978,12 +978,12 @@ select:focus {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(291, 30%, 75%);
+  background: hsl(231, 30%, 75%);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(291, 40%, 60%);
+  background: hsl(231, 40%, 60%);
 }
 
 .dark ::-webkit-scrollbar-track {
@@ -991,7 +991,7 @@ select:focus {
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: hsl(291, 30%, 35%);
+  background: hsl(231, 30%, 35%);
 }
 
 /* Progressive text gradient */
@@ -1014,7 +1014,7 @@ select:focus {
 /* Stats counter styling */
 .stat-value {
   @apply text-4xl md:text-5xl font-bold;
-  background: linear-gradient(135deg, hsl(291, 47%, 28%) 0%, hsl(291, 47%, 45%) 100%);
+  background: linear-gradient(135deg, hsl(231, 47%, 28%) 0%, hsl(231, 47%, 45%) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -1026,7 +1026,7 @@ select:focus {
 
 /* Progressive loading skeleton */
 .skeleton-progressive {
-  background: linear-gradient(90deg, hsl(291, 15%, 96%) 0%, hsl(291, 15%, 98%) 50%, hsl(291, 15%, 96%) 100%);
+  background: linear-gradient(90deg, hsl(231, 15%, 96%) 0%, hsl(231, 15%, 98%) 50%, hsl(231, 15%, 96%) 100%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -1105,7 +1105,7 @@ select:focus {
 }
 
 .kinetic-gradient-text {
-  background: linear-gradient(90deg, hsl(291, 47%, 28%), hsl(352, 92%, 67%), hsl(291, 47%, 28%));
+  background: linear-gradient(90deg, hsl(231, 47%, 28%), hsl(352, 92%, 67%), hsl(231, 47%, 28%));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;

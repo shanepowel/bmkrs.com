@@ -1,5 +1,6 @@
 import type { BmkPageContent } from "./bmk-types";
 import { marketStats, statsFootnote } from "./market-stats";
+import { waysToStart } from "./bmk-pages-services";
 
 export const companyPages: Record<string, BmkPageContent> = {
   /* ------------------------- WHO WE WORK WITH ------------------------- */
@@ -56,6 +57,7 @@ export const companyPages: Record<string, BmkPageContent> = {
         image: "workshop",
         figLabel: "FIG. 02 / THE BENCH",
       },
+      waysToStart("§ 04"),
     ],
   },
 
@@ -90,6 +92,17 @@ export const companyPages: Record<string, BmkPageContent> = {
           { title: "Growth engine", body: "Content, paid and analytics working together." },
         ],
       },
+      {
+        type: "faq",
+        code: "§ 02",
+        title: "Things growing businesses ask.",
+        items: [
+          { q: "We already have a team. Where do you fit?", a: "Alongside it. We add the senior skills you don't have in-house, inside your tools and routines, and leave the know-how behind when we step back." },
+          { q: "Do we have to rebuild everything?", a: "Rarely. We start by finding what is actually holding you back and fix that first. If a rebuild is the right answer, we'll show you the cost of it and of not doing it." },
+          { q: "How do we know AI will pay for itself?", a: "We measure what each AI feature or automation costs per run and what it saves or earns, before scaling it up." },
+        ],
+      },
+      waysToStart("§ 03"),
     ],
   },
 
@@ -123,6 +136,19 @@ export const companyPages: Record<string, BmkPageContent> = {
         ],
         cols: 2,
       },
+      {
+        type: "steps",
+        code: "§ 02",
+        eyebrow: "How it usually goes",
+        title: "From brand to content engine.",
+        items: [
+          { title: "Get the brand straight", body: "Guidelines, templates and a voice the whole team can use without asking design." },
+          { title: "Put it live", body: "A website and CMS your team can run, with tracking set up properly." },
+          { title: "Make more, on brand", body: "AI-assisted content workflows, with a person approving what goes out." },
+          { title: "Measure and improve", body: "Test creative before you spend, then put budget behind what works." },
+        ],
+      },
+      waysToStart("§ 03"),
     ],
   },
 
@@ -167,6 +193,7 @@ export const companyPages: Record<string, BmkPageContent> = {
         text: "More code isn't progress.",
         accent: "Better software is.",
       },
+      waysToStart("§ 03"),
     ],
   },
 
@@ -182,7 +209,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       eyebrow: "About us",
       title: "We're makers.",
       accent: "It's in the name.",
-      lead: "bmkrs is five senior people, each owning a part of the work: design, engineering, AI-assisted delivery, delivery leadership and commercial. Together we design, build and run practical AI, digital products and brands, and we run our own products alongside.",
+      lead: "bmkrs is five senior people, each owning a part of the work: design, engineering, AI-assisted delivery, delivery leadership and commercial. Together we design, build and run practical AI, digital products and brands, and we run our own products alongside. We build it with you, not for you, and we leave your team able to run it.",
       image: "workshop",
       figLabel: "FIG. 01 / THE TEAM",
       primaryCta: { label: "Work with us", href: "/contact" },
@@ -203,8 +230,36 @@ export const companyPages: Record<string, BmkPageContent> = {
         figLabel: "FIG. 02 / LAUNCH DAY",
       },
       {
-        type: "people",
+        type: "statement",
+        text: "Most consultancies were built for one type of organisation.",
+        accent: "We weren't.",
+      },
+      {
+        type: "grid",
         code: "§ 02",
+        eyebrow: "Who we're built for",
+        title: "Two kinds of client. One way of working.",
+        cols: 2,
+        items: [
+          { title: "Programmes with rules to keep", body: "A delivery director at a utility, a bank or a public body who wants AI and modern delivery without losing programme governance. Stage gates, PMO reporting and contract structures are non-negotiable, and we treat them as part of the design, not obstacles.", href: "/services/delivery" },
+          { title: "Founders and growing businesses", body: "A founder or a growing team who needs a brand, a product or a platform that actually converts, built quickly by people who have run products of their own.", href: "/for/founders" },
+        ],
+      },
+      {
+        type: "steps",
+        code: "§ 03",
+        eyebrow: "How an engagement runs",
+        title: "Assess. Build. Hand over.",
+        lead: "Whatever the size of the work, it runs through the same three phases, with outputs and a success measure agreed before each one starts.",
+        items: [
+          { title: "Assess", body: "We start by understanding what's actually there. Before we build anything we look at what exists: for AI and delivery work, readiness, governance and capability; for growth work, how the site, product and channels are performing and where people drop off." },
+          { title: "Build", body: "With you, not for you. We work inside your team, your tools and your constraints, not in a parallel workstream that disappears at the end of the contract. You see working progress every fortnight." },
+          { title: "Hand over", body: "So you don't need us again. The measure of a good engagement is whether your team can own it a year later. Every one ends with documentation, training and a clean handover." },
+        ],
+      },
+      {
+        type: "people",
+        code: "§ 04",
         eyebrow: "The people",
         title: "Who you'll actually work with.",
         lead: "Five people, all senior and all hands-on, each owning a part of the work. Nobody here manages from a distance: the people in your first meeting are the people who do the work.",
@@ -244,9 +299,9 @@ export const companyPages: Record<string, BmkPageContent> = {
       },
       {
         type: "grid",
-        code: "§ 03",
+        code: "§ 05",
         eyebrow: "What we believe",
-        title: "Six rules we work by.",
+        title: "Eight rules we work by.",
         items: [
           { code: "01", title: "Show, don't tell", body: "Working software beats a strategy document. Teams ship; frameworks don't. We put real things in front of you early." },
           { code: "02", title: "Small and senior", body: "No bench of juniors learning on your budget. The people you meet are the people doing the work." },
@@ -254,11 +309,13 @@ export const companyPages: Record<string, BmkPageContent> = {
           { code: "04", title: "Governance that helps you go faster", body: "Rules that slow everything down get ignored. We build checks into the work, so AI and software stay safe without stalling." },
           { code: "05", title: "Leave you stronger", body: "You own the code, the files and the know-how. Skills that leave with the supplier were never yours." },
           { code: "06", title: "The honest view", body: "We'll say when something won't work, and we'll walk away from work that isn't right for us or for you." },
+          { code: "07", title: "Outcomes over outputs", body: "Every phase has a success measure you sign off before we start. Hours and documents are not the result." },
+          { code: "08", title: "Readiness before speed", body: "We never skip the groundwork, whatever the time pressure. It is what makes the fast part safe." },
         ],
       },
       {
         type: "ledger",
-        code: "§ 04",
+        code: "§ 06",
         eyebrow: "Responsibility",
         title: "How we try to do right by people and the planet.",
         lead: "Small commitments we can actually keep, rather than big claims we can't.",
@@ -269,6 +326,17 @@ export const companyPages: Record<string, BmkPageContent> = {
           { title: "Giving time back", body: "We set aside some capacity each year for charities and social enterprises, and our people mentor and speak to help others into digital work.", meta: "Community" },
           { title: "Open doors", body: "We hire from every walk of life and invest in people's long-term development, including those who wouldn't usually get into this industry.", meta: "Inclusive hiring" },
           { title: "Honest reporting", body: "We don't claim to be carbon neutral. We review our impact each year and set ourselves realistic targets to improve.", meta: "Annual review" },
+        ],
+      },
+      {
+        type: "links",
+        code: "§ 07",
+        eyebrow: "Keep exploring",
+        title: "See how we'd work together.",
+        items: [
+          { label: "How we work", href: "/how-we-work", desc: "Sketch, make, ship, grow: what working with us is actually like." },
+          { label: "What we've made", href: "/our-work", desc: "Our own products and the client work behind them." },
+          { label: "Careers", href: "/careers", desc: "Want to make things with us? Start here." },
         ],
       },
     ],
@@ -336,9 +404,9 @@ export const companyPages: Record<string, BmkPageContent> = {
         eyebrow: "Ways to start",
         title: "Pick a size.",
         items: [
-          { label: "Sprint · 2 weeks", href: "/services", desc: "From loose idea to a working prototype and a plan." },
-          { label: "Build · 6 to 12 weeks", href: "/services", desc: "The first real version, live with real users." },
-          { label: "Crew · monthly", href: "/services", desc: "A senior team that keeps shipping after launch." },
+          { label: "Sprint · 2 weeks", href: "/services/sprint", desc: "From loose idea to a working prototype and a plan." },
+          { label: "Build · 6 to 12 weeks", href: "/services/build", desc: "The first real version, live with real users." },
+          { label: "Crew · monthly", href: "/services/crew", desc: "A senior team that keeps shipping after launch." },
         ],
       },
     ],
@@ -350,16 +418,17 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/careers",
     metaTitle: "Careers | Make things with bmkrs",
     metaDescription:
-      "bmkrs is a small, senior studio. We're always keen to meet designers, engineers, AI builders and marketers who like shipping real things.",
+      "bmkrs is a small, senior studio. We're always keen to meet designers, engineers, AI builders, strategists, marketers, product thinkers and delivery leads who like shipping real things, and freelancers for our wider network.",
     hero: {
       code: "BMK / CAREERS",
       eyebrow: "Careers",
       title: "Like making things?",
       accent: "So do we.",
-      lead: "We're a small, senior studio, so we don't hire often. But we're always keen to meet people who like shipping real work: designers, engineers, AI builders, marketers and delivery leads.",
+      lead: "We're a small, senior studio, so we don't hire often. But we're always keen to meet people who like shipping real work: designers, engineers, AI builders, strategists, marketers, product thinkers and delivery leads, and people who don't fit neatly into a job title.",
       image: "portrait",
       figLabel: "FIG. 01 / YOU, PROBABLY",
       primaryCta: { label: "Email us your work", href: "mailto:hello@bmkrs.com?subject=Careers" },
+      secondaryCta: { label: "Meet the team", href: "/about" },
     },
     blocks: [
       {
@@ -371,21 +440,61 @@ export const companyPages: Record<string, BmkPageContent> = {
           { title: "You make things", body: "Client work and our own products. Your work goes live, often." },
           { title: "Senior by default", body: "You'll own outcomes, not tickets, and talk to clients directly." },
           { title: "AI in the toolkit", body: "We use AI every day, properly governed and costed." },
-          { title: "Remote-first", body: "UK based, working where the work needs us." },
+          { title: "Remote-first", body: "UK based. We work remotely by default and meet in person when it genuinely helps the work." },
+          { title: "Your ideas go somewhere", body: "We build and run our own products, so a good idea can become something real, not just a slide." },
+          { title: "Learning on the job", body: "You'll work across brand, product and AI, alongside people who have led big programmes." },
         ],
-        cols: 2,
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "What we look for",
+        title: "Values we hire for.",
+        cols: 3,
+        items: [
+          { title: "Make it matter", body: "Work with a purpose that makes a measurable difference." },
+          { title: "Own it", body: "Take responsibility, make decisions and care about the outcome." },
+          { title: "Stay curious", body: "Ask better questions, challenge assumptions and keep learning." },
+          { title: "Make it together", body: "Leave the ego behind. Good ideas can come from anywhere." },
+          { title: "Do it properly", body: "Care about the details without losing sight of the bigger picture." },
+          { title: "Be human", body: "Treat people with respect, act with integrity and enjoy what you do." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "Open roles",
+        title: "No open roles right now.",
+        body: "We list roles on our jobs board when we have them. Until then, we'd still like to see your work: send it to hello@bmkrs.com.",
+        href: "https://jobs.talenthr.io/bmkrs",
+        linkLabel: "Check the jobs board",
+        external: true,
       },
       {
         type: "split",
-        code: "§ 02",
-        eyebrow: "How to get in touch",
-        title: "Show us something you've made.",
+        code: "§ 03",
+        eyebrow: "Freelancers and specialists",
+        title: "Join the network.",
         paragraphs: [
-          "No cover letter needed. Send a link to something you've built, designed, written or shipped, and a couple of lines on what you'd like to do next.",
-          "We read everything and reply to everyone.",
+          "Behind the core team is a trusted network of engineers, data specialists, designers and consultants we bring in when the work calls for it.",
+          "If you freelance and you're good at what you do, tell us what you do best, how much notice you need and where your work lives online. We'll keep you in mind for the right project.",
         ],
-        image: "workshop",
-        figLabel: "FIG. 02 / THE BENCH",
+        image: "laptop",
+        figLabel: "FIG. 02 / THE NETWORK",
+        listTitle: "Send us",
+        list: ["What you do best", "A link to your work", "Your day rate and availability", "How much notice you need"],
+      },
+      {
+        type: "steps",
+        code: "§ 04",
+        eyebrow: "How we hire",
+        title: "Show us something you've made.",
+        lead: "No cover letter needed. We read everything and reply to everyone.",
+        items: [
+          { title: "Send a link", body: "Something you've built, designed, written or shipped, and a couple of lines on what you'd like to do next." },
+          { title: "We read it", body: "Someone who does the same kind of work looks at it and replies, whether or not there's a fit right now." },
+          { title: "We talk", body: "If there is a fit, you talk to the people you'd actually work with, about real work." },
+          { title: "Agree how to work together", body: "A permanent role, a project or a place in the network, whichever suits you and the work." },
+        ],
       },
     ],
     cta: {
@@ -431,12 +540,12 @@ export const companyPages: Record<string, BmkPageContent> = {
       {
         type: "grid",
         code: "§ 02",
-        eyebrow: "Also from the studio",
-        title: "Sites and platforms we've built.",
+        eyebrow: "Client work",
+        title: "Brands and sites we've built.",
         cols: 2,
         items: [
-          { code: "BUILT 01", title: "Podcast Studio London", body: "Website for a professional podcast recording studio in London: editorial design, an online booking flow and a studio showcase built to win both visiting talent and corporate clients.", tags: ["Website", "Booking", "Brand"], href: "https://podcaststudiolondon.com", external: true },
-          { code: "BUILT 02", title: "Kaizened", body: "A continuous improvement learning platform rooted in Kaizen principles, for organisations building an improvement culture through structured, self-paced learning.", tags: ["Learning platform", "EdTech"], href: "https://kaizened.co.uk", external: true },
+          { code: "BUILT 01", title: "Podcast Studio London", body: "A West London broadcast studio that ranked well in search but ran on an ageing WordPress template. We kept what was working and turned it into a proper booking journey and a showcase for the studio's work.", tags: ["Website", "Booking journey", "Showcase"], href: "/our-work/podcast-studio-london" },
+          { code: "BUILT 02", title: "Kaizen Ed", body: "A Post 16 education consultancy started by two career teachers. They had the expertise and needed everything else: the brand, the copy, the navigation and the website.", tags: ["Brand", "Copy", "Website"], href: "/our-work/kaizened" },
         ],
       },
       {
@@ -453,6 +562,139 @@ export const companyPages: Record<string, BmkPageContent> = {
         ],
       },
     ],
+  },
+
+  "our-work-podcast-studio-london": {
+    id: "our-work-podcast-studio-london",
+    path: "/our-work/podcast-studio-london",
+    metaTitle: "Podcast Studio London | Client work | bmkrs",
+    metaDescription:
+      "How bmkrs took Podcast Studio London from an ageing WordPress template to a site with a proper booking journey and a showcase of the studio's work, without losing what already ranked.",
+    hero: {
+      code: "BUILT 01",
+      eyebrow: "Client work · Podcast Studio London",
+      title: "From a template",
+      accent: "to a proper journey.",
+      lead: "Podcast Studio London is a working broadcast studio in West London. The site already ranked well in search, but it ran on an old WordPress template that undersold the studio and made booking harder than it needed to be.",
+      image: "headphones",
+      figLabel: "FIG. 01 / THE STUDIO",
+      primaryCta: { label: "Talk to us", href: "/contact" },
+      secondaryCta: { label: "Visit the site", href: "https://podcaststudiolondon.com", external: true },
+      facts: [
+        { label: "Client", value: "Podcast studio, London" },
+        { label: "We did", value: "Journey, design, build" },
+        { label: "Starting point", value: "WordPress template" },
+      ],
+    },
+    blocks: [
+      {
+        type: "split",
+        code: "§ 01",
+        eyebrow: "The brief",
+        title: "Keep what works. Fix what doesn't.",
+        paragraphs: [
+          "People were already finding the studio. The problem was what happened next: a generic template, work that was hard to see and no clear route from interested to booked.",
+          "So we started from what they had, the content, the pages people arrived on and the studio's track record, rather than throwing it away and starting again.",
+        ],
+        image: "speakers",
+        figLabel: "FIG. 02 / ON AIR",
+      },
+      {
+        type: "steps",
+        code: "§ 02",
+        eyebrow: "What we did",
+        title: "A site built around the booking.",
+        items: [
+          { title: "Mapped the journeys", body: "Two kinds of visitor: talent looking for a room, and brands looking for a team. We gave each a clear path." },
+          { title: "Built the showcase", body: "The studio's shows, campaigns and results brought to the front, so the work does the selling." },
+          { title: "Made booking easy", body: "A booking flow and calls to action on every page, instead of a contact form at the end." },
+          { title: "Moved off the template", body: "A fast, modern site the team can update, carrying over the content that already ranked." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "See it live",
+        title: "podcaststudiolondon.com",
+        body: "The studio, the work and the booking journey, as they are today.",
+        href: "https://podcaststudiolondon.com",
+        linkLabel: "Visit Podcast Studio London",
+        external: true,
+      },
+    ],
+    cta: {
+      title: "Got a site that",
+      accent: "undersells you?",
+      lead: "Tell us what's working and what isn't. We'll tell you what to keep and what to change.",
+      label: "Ask for a call",
+      serviceType: "Website",
+    },
+  },
+
+  "our-work-kaizened": {
+    id: "our-work-kaizened",
+    path: "/our-work/kaizened",
+    metaTitle: "Kaizen Ed | Client work | bmkrs",
+    metaDescription:
+      "How bmkrs built the brand, copy, navigation and website for Kaizen Ed, a Post 16 education consultancy started by two career teachers.",
+    hero: {
+      code: "BUILT 02",
+      eyebrow: "Client work · Kaizen Ed",
+      title: "Two teachers.",
+      accent: "One new brand.",
+      lead: "Kaizen Ed is a Post 16 education consultancy for schools and colleges, started by two career teachers. They knew their subject inside out. They needed a brand, the words and a website that made schools take them seriously from the first visit.",
+      image: "workshop",
+      figLabel: "FIG. 01 / THE IDEA",
+      primaryCta: { label: "Talk to us", href: "/contact" },
+      secondaryCta: { label: "Visit the site", href: "https://kaizened.co.uk", external: true },
+      facts: [
+        { label: "Client", value: "Education consultancy" },
+        { label: "We did", value: "Brand, copy, site" },
+        { label: "Starting point", value: "An idea" },
+      ],
+    },
+    blocks: [
+      {
+        type: "split",
+        code: "§ 01",
+        eyebrow: "The brief",
+        title: "Everything, from a standing start.",
+        paragraphs: [
+          "The founders had years in the classroom and a clear idea of the help schools need with Post 16. What they did not have was a name people would remember, a way of explaining the offer or anywhere to send a head teacher.",
+          "So the brief was the whole thing: brand, copy, navigation and website, built so two people could run it themselves.",
+        ],
+        image: "portrait",
+        figLabel: "FIG. 02 / THE FOUNDERS",
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "What we made",
+        title: "A brand schools can trust.",
+        cols: 2,
+        items: [
+          { title: "Brand identity", body: "A name, logo and visual system that feels at home in a school leadership meeting." },
+          { title: "Copy and tone of voice", body: "Plain, confident words that explain the consultancy to heads, governors and parents." },
+          { title: "Navigation", body: "A structure built around what each visitor needs: schools, parents and the people behind it." },
+          { title: "Website", body: "A site the founders can update themselves, with a clear route to booking a discovery call." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "See it live",
+        title: "kaizened.co.uk",
+        body: "The brand, the copy and the site, as they are today.",
+        href: "https://kaizened.co.uk",
+        linkLabel: "Visit Kaizen Ed",
+        external: true,
+      },
+    ],
+    cta: {
+      title: "Starting",
+      accent: "from scratch?",
+      lead: "Tell us the idea. We'll show you what a brand, a site and a launch would take.",
+      label: "Ask for a call",
+      serviceType: "Brand",
+    },
   },
 
   "case-studies": {

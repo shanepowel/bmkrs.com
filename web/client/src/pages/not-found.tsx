@@ -2,7 +2,6 @@
 
 import { AlertCircle, Home, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { useEffect } from "react";
 import {
   AmpButton,
   Container,
@@ -15,25 +14,6 @@ import {
 } from "@/components/system";
 
 export default function NotFound() {
-  useEffect(() => {
-    const metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-    if (metaRobots) {
-      metaRobots.content = "noindex, nofollow";
-    } else {
-      const meta = document.createElement("meta");
-      meta.name = "robots";
-      meta.content = "noindex, nofollow";
-      document.head.appendChild(meta);
-    }
-
-    return () => {
-      const metaRobots = document.querySelector('meta[name="robots"]') as HTMLMetaElement;
-      if (metaRobots) {
-        metaRobots.content = "index, follow";
-      }
-    };
-  }, []);
-
   return (
     <PageShell>
       <Section tone="white" padding="lg">
@@ -42,8 +22,8 @@ export default function NotFound() {
             <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#F2F0F7]">
               <AlertCircle className="h-12 w-12 text-[#F85C70]" />
             </div>
-            <Text variant="h2" data-testid="text-404-title">
-              404. Page Not Found
+            <Text as="h1" variant="h2" data-testid="text-404-title">
+              404. Page not found
             </Text>
             <Text variant="lead" tone="muted">
               The page you&apos;re looking for doesn&apos;t exist or may have been moved. Let&apos;s get you back on track.

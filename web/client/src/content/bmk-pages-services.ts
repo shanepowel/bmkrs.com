@@ -1,6 +1,18 @@
 import type { BmkPageContent } from "./bmk-types";
 import { marketStats, statsFootnote } from "./market-stats";
 
+export const waysToStart = (code: string) => ({
+  type: "links" as const,
+  code,
+  eyebrow: "Ways to start",
+  title: "Pick a size.",
+  items: [
+    { label: "Sprint · 2 weeks", href: "/services/sprint", desc: "From loose idea to a working prototype and a plan." },
+    { label: "Build · 6 to 12 weeks", href: "/services/build", desc: "The first real version, live with real users." },
+    { label: "Crew · monthly", href: "/services/crew", desc: "A senior team that keeps shipping after launch." },
+  ],
+});
+
 const threeWays = {
   type: "grid" as const,
   code: "§ 03",
@@ -12,18 +24,21 @@ const threeWays = {
       title: "Sprint",
       body: "From a loose idea to something you can click, test and show your board. Brand direction, product shape and a working prototype.",
       tags: ["Prototype", "Brand direction", "Build plan"],
+      href: "/services/sprint",
     },
     {
       code: "MK 02 · 6 TO 12 WEEKS",
       title: "Build",
       body: "We design, engineer and launch the first real version, live and in the hands of real users.",
       tags: ["Live product", "Design system", "Handover"],
+      href: "/services/build",
     },
     {
       code: "MK 03 · MONTHLY",
       title: "Crew",
       body: "A small senior team that keeps shipping after launch, on a steady monthly rhythm.",
       tags: ["Releases", "Growth", "One lead"],
+      href: "/services/crew",
     },
   ],
 };
@@ -69,6 +84,270 @@ export const servicesPages: Record<string, BmkPageContent> = {
       },
       threeWays,
     ],
+  },
+
+  /* --------------------------- WAYS TO START --------------------------- */
+  "services-sprint": {
+    id: "services-sprint",
+    path: "/services/sprint",
+    metaTitle: "Sprint | Two weeks from idea to working prototype | bmkrs",
+    metaDescription:
+      "A bmkrs Sprint takes a loose idea to a clickable prototype, a brand direction and a costed build plan in two weeks, at a fixed price agreed before we start.",
+    hero: {
+      code: "MK 01",
+      eyebrow: "Sprint · 2 weeks",
+      title: "Two weeks.",
+      accent: "Something you can click.",
+      lead: "A Sprint takes a loose idea, a stalled project or an AI use case and turns it into something you can test with real people and put in front of your board, with a plan and a cost for what comes next.",
+      image: "workshop",
+      figLabel: "FIG. 01 / THE SPRINT",
+      primaryCta: { label: "Ask about a Sprint", href: "/contact" },
+      secondaryCta: { label: "How we work", href: "/how-we-work" },
+      facts: [
+        { label: "Length", value: "2 weeks" },
+        { label: "Price", value: "Fixed, agreed up front" },
+        { label: "You own", value: "Everything we make" },
+      ],
+    },
+    blocks: [
+      {
+        type: "steps",
+        code: "§ 01",
+        eyebrow: "How the two weeks run",
+        title: "Ten working days, no mystery.",
+        items: [
+          { title: "Days 1 to 2: understand", body: "We meet the people involved, look at what already exists and agree the one decision the Sprint has to help you make." },
+          { title: "Days 3 to 5: sketch", body: "Rough routes for the product, the brand or the AI workflow, shown to you early while changing direction is still cheap." },
+          { title: "Days 6 to 9: make", body: "We build the strongest route into a working prototype, using your real content or data wherever we can." },
+          { title: "Day 10: show and decide", body: "We walk you through the prototype, what we learnt and a costed plan for what to build next, or why not to." },
+        ],
+      },
+      {
+        type: "split",
+        code: "§ 02",
+        eyebrow: "What you walk away with",
+        title: "Something real, and a straight answer.",
+        paragraphs: [
+          "A Sprint ends with a working thing, not a report about one. If it is an AI use case, you also get what it costs each time it runs, so you know whether it is worth scaling.",
+          "Sometimes the most useful outcome is learning that an idea should not be built. We will tell you that plainly, before you spend the budget.",
+        ],
+        image: "laptop",
+        figLabel: "FIG. 02 / DAY TEN",
+        listTitle: "You walk away with",
+        list: ["A clickable prototype", "A brand or product direction", "A costed build plan", "Every file and account, in your name"],
+      },
+      {
+        type: "grid",
+        code: "§ 03",
+        eyebrow: "When a Sprint fits",
+        title: "Good for a first step.",
+        cols: 2,
+        items: [
+          { title: "A new product or venture", body: "You have an idea and need to see it working before raising money or committing a team." },
+          { title: "A first AI use case", body: "You want to know if AI can take on a real job in your business, and what it would cost to run." },
+          { title: "A brand that needs direction", body: "A rebrand or launch where you need to see the routes before choosing one." },
+          { title: "A project that has stalled", body: "Something stuck in discussion that needs a working version to move it on." },
+        ],
+      },
+      {
+        type: "faq",
+        code: "§ 04",
+        title: "Things people ask.",
+        items: [
+          { q: "How much does a Sprint cost?", a: "Sprints are fixed price. We agree the price and the scope with you before we start, so there are no surprises at the end." },
+          { q: "What do you need from us?", a: "A decision-maker who can give us an hour at the start, a short check-in midway and an hour at the end, plus access to any content, data or systems the work depends on." },
+          { q: "What happens after the Sprint?", a: "You can take the plan and build it yourselves or with another team. If you want us to carry on, the next step is usually a Build." },
+        ],
+      },
+      {
+        type: "links",
+        code: "§ 05",
+        eyebrow: "Other ways to start",
+        title: "Need something bigger?",
+        items: [
+          { label: "Build · 6 to 12 weeks", href: "/services/build", desc: "The first real version, live with real users." },
+          { label: "Crew · monthly", href: "/services/crew", desc: "A senior team that keeps shipping after launch." },
+        ],
+      },
+    ],
+    cta: {
+      title: "Start with",
+      accent: "two weeks.",
+      lead: "Tell us the idea or the problem. We'll come back with what a Sprint would cover and a fixed price.",
+      label: "Ask about a Sprint",
+      serviceType: "Sprint",
+    },
+  },
+
+  "services-build": {
+    id: "services-build",
+    path: "/services/build",
+    metaTitle: "Build | The first real version, live in 6 to 12 weeks | bmkrs",
+    metaDescription:
+      "A bmkrs Build designs, engineers and launches the first real version of a product, website, AI tool or brand in 6 to 12 weeks, estimated up front and tracked openly.",
+    hero: {
+      code: "MK 02",
+      eyebrow: "Build · 6 to 12 weeks",
+      title: "The first real version.",
+      accent: "Live, not on a staging link.",
+      lead: "A Build is where the plan becomes a product, a website, an AI tool or a brand that real people use. We design, engineer and launch it, with a demo every fortnight and the running costs known before it goes live.",
+      image: "laptop",
+      figLabel: "FIG. 01 / THE BUILD",
+      primaryCta: { label: "Ask about a Build", href: "/contact" },
+      secondaryCta: { label: "See what we've made", href: "/our-work" },
+      facts: [
+        { label: "Length", value: "6 to 12 weeks" },
+        { label: "Price", value: "Estimated up front" },
+        { label: "Rhythm", value: "A demo every fortnight" },
+      ],
+    },
+    blocks: [
+      {
+        type: "steps",
+        code: "§ 01",
+        eyebrow: "How a Build runs",
+        title: "Fortnightly cycles you can see.",
+        items: [
+          { title: "Shape", body: "We agree what the first version must do, what can wait and how we will know it worked. If you have had a Sprint, this part is mostly done." },
+          { title: "Make", body: "Design and engineering in fortnightly cycles. Every cycle ends with working software or real designs you can try." },
+          { title: "Launch", body: "We put it live with real users, measure what they do and fix what they find." },
+          { title: "Hand over", body: "Documentation, training and a clean handover, or we carry on as your Crew." },
+        ],
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "What we build",
+        title: "One team for the whole thing.",
+        items: [
+          { title: "Digital products", body: "Apps, portals, marketplaces and SaaS tools, with sign-up, payments and admin.", href: "/services/products" },
+          { title: "Websites and platforms", body: "Fast sites on a CMS your team can run, built to be found by people and AI.", href: "/services/websites" },
+          { title: "AI tools and features", body: "Assistants, agents and automations, governed and costed from day one.", href: "/ai" },
+          { title: "Brands", body: "A full identity, voice and design system, live in something real by the end.", href: "/services/brand" },
+        ],
+        cols: 2,
+      },
+      {
+        type: "split",
+        code: "§ 03",
+        eyebrow: "What you walk away with",
+        title: "A live product your team can run.",
+        paragraphs: [
+          "Builds are estimated up front and tracked openly, so you can see what has been spent and what is left at every demo.",
+          "Security, accessibility and AI cost checks are part of the work from the first week, not an audit at the end.",
+        ],
+        image: "vr",
+        figLabel: "FIG. 02 / LAUNCH",
+        listTitle: "You walk away with",
+        list: ["A live product or site", "A design system", "Documentation and training", "The code, designs and accounts, in your name"],
+      },
+      {
+        type: "faq",
+        code: "§ 04",
+        title: "Things people ask.",
+        items: [
+          { q: "Do we need a Sprint first?", a: "Not always. If you already know what the first version needs to do, we can start with a short shaping phase instead." },
+          { q: "How is a Build priced?", a: "We estimate the Build up front from the agreed scope and track it openly. If the scope changes, we agree the change and its cost with you before doing the work." },
+          { q: "Who will we work with?", a: "One senior lead who owns the outcome, plus the designers and engineers doing the work. The people you meet are the people who build it." },
+        ],
+      },
+      {
+        type: "links",
+        code: "§ 05",
+        eyebrow: "Other ways to start",
+        title: "Pick the size that fits.",
+        items: [
+          { label: "Sprint · 2 weeks", href: "/services/sprint", desc: "From loose idea to a working prototype and a plan." },
+          { label: "Crew · monthly", href: "/services/crew", desc: "A senior team that keeps shipping after launch." },
+        ],
+      },
+    ],
+    cta: {
+      title: "Let's build",
+      accent: "the real thing.",
+      lead: "Tell us what you need live and when. We'll come back with an estimate and a plan.",
+      label: "Ask about a Build",
+      serviceType: "Build",
+    },
+  },
+
+  "services-crew": {
+    id: "services-crew",
+    path: "/services/crew",
+    metaTitle: "Crew | A senior team on a monthly rhythm | bmkrs",
+    metaDescription:
+      "A bmkrs Crew is a small senior team that keeps shipping after launch: product, design, engineering and growth on a steady monthly rhythm, with one accountable lead.",
+    hero: {
+      code: "MK 03",
+      eyebrow: "Crew · monthly",
+      title: "A senior team,",
+      accent: "without hiring five people.",
+      lead: "Launch is the start, not the finish. A Crew is a small senior team that keeps improving what you have: product, design, engineering and growth on a steady monthly rhythm, with one lead who owns the results.",
+      image: "speakers",
+      figLabel: "FIG. 01 / THE CREW",
+      primaryCta: { label: "Ask about a Crew", href: "/contact" },
+      secondaryCta: { label: "How we work", href: "/how-we-work" },
+      facts: [
+        { label: "Commitment", value: "Monthly" },
+        { label: "Rhythm", value: "Fortnightly releases" },
+        { label: "Lead", value: "One, accountable" },
+      ],
+    },
+    blocks: [
+      {
+        type: "grid",
+        code: "§ 01",
+        eyebrow: "What a Crew does",
+        title: "Keeps shipping after launch.",
+        items: [
+          { title: "Fortnightly releases", body: "Improvements, fixes and new features, live every couple of weeks." },
+          { title: "Growth experiments", body: "Campaigns, content and tests, measured against the numbers you care about." },
+          { title: "AI that earns its place", body: "New AI features where they help, with their running costs tracked." },
+          { title: "Delivery leadership", body: "When other teams or suppliers are involved, we keep everyone pointed the same way." },
+          { title: "Coaching your people", body: "We work alongside your team so the skills stay when we step back." },
+          { title: "One accountable lead", body: "A senior person who owns the outcome and answers your messages." },
+        ],
+      },
+      {
+        type: "steps",
+        code: "§ 02",
+        eyebrow: "How a month runs",
+        title: "A rhythm you can plan around.",
+        items: [
+          { title: "Agree the month", body: "We agree priorities and the outcome each one should move, before the work starts." },
+          { title: "Ship fortnightly", body: "Two release cycles a month, each ending with something live you can see." },
+          { title: "Review the numbers", body: "A short monthly review of what moved, what did not and what to do next." },
+          { title: "Flex up or down", body: "Change the size of the Crew as the work changes, month to month." },
+        ],
+      },
+      {
+        type: "faq",
+        code: "§ 03",
+        title: "Things people ask.",
+        items: [
+          { q: "How long do we have to commit for?", a: "A Crew runs month to month. We agree the size of the team and the notice period with you at the start." },
+          { q: "Can a Crew work alongside our own team?", a: "Yes. Most Crews work inside a client's existing tools and routines, adding senior skills the team does not have in-house." },
+          { q: "What if we want to take it in-house?", a: "Good. You own everything from day one, and we will help hand over and train your people when you are ready." },
+        ],
+      },
+      {
+        type: "links",
+        code: "§ 04",
+        eyebrow: "Other ways to start",
+        title: "Not ready for a Crew yet?",
+        items: [
+          { label: "Sprint · 2 weeks", href: "/services/sprint", desc: "From loose idea to a working prototype and a plan." },
+          { label: "Build · 6 to 12 weeks", href: "/services/build", desc: "The first real version, live with real users." },
+        ],
+      },
+    ],
+    cta: {
+      title: "Keep it",
+      accent: "moving.",
+      lead: "Tell us what you have live and what you want it to do next. We'll suggest the right size of Crew.",
+      label: "Ask about a Crew",
+      serviceType: "Crew",
+    },
   },
 
   "services-brand": {
@@ -257,6 +536,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
         href: "/ai/embernest",
         linkLabel: "How EmberNest helps",
       },
+      waysToStart("§ 03"),
     ],
   },
 
@@ -303,6 +583,19 @@ export const servicesPages: Record<string, BmkPageContent> = {
         image: "headphones",
         figLabel: "FIG. 02 / VIRALYZ",
       },
+      {
+        type: "steps",
+        code: "§ 03",
+        eyebrow: "How it runs",
+        title: "Set up, launch, learn.",
+        items: [
+          { title: "Fix the tracking", body: "Before spending, we make sure every channel reports results you can trust." },
+          { title: "Plan and make", body: "A plan tied to a business goal, and the creative and content to carry it." },
+          { title: "Launch and test", body: "Creative scored before it goes live, then tested against real results." },
+          { title: "Report and improve", body: "A short monthly review of what worked, what didn't and where to put the next pound." },
+        ],
+      },
+      waysToStart("§ 04"),
     ],
   },
 
@@ -351,6 +644,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
           { title: "Extra hands, quickly", body: "Need more capacity? We add senior people to your team, working your way, without a long recruitment cycle." },
         ],
       },
+      waysToStart("§ 03"),
     ],
   },
 };
