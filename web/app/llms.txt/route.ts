@@ -36,6 +36,9 @@ ${articles}
 ## Services
 
 - [What we do](${SITE}/services): Sprint, Build and Crew engagements.
+- [Sprint](${SITE}/services/sprint): two weeks from idea to a working prototype and a costed plan.
+- [Build](${SITE}/services/build): the first real version, live in 6 to 12 weeks.
+- [Crew](${SITE}/services/crew): a senior team on a monthly rhythm.
 - [Digital products](${SITE}/services/products)
 - [Websites and platforms](${SITE}/services/websites)
 - [Brand](${SITE}/services/brand)
@@ -44,7 +47,10 @@ ${articles}
 
 ## Company
 
-- [What we've made](${SITE}/our-work): EmberNest, Viralyz, FreelanceNearMe and OneScope.
+- [What we've made](${SITE}/our-work): EmberNest, Viralyz, FreelanceNearMe and OneScope, plus client work.
+- [Podcast Studio London](${SITE}/our-work/podcast-studio-london): client work, booking journey and showcase.
+- [Kaizen Ed](${SITE}/our-work/kaizened): client work, brand, copy and website.
+- [Careers](${SITE}/careers)
 - [About](${SITE}/about)
 - [How we work](${SITE}/how-we-work)
 - [Press and brand kit](${SITE}/press)

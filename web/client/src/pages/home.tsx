@@ -110,6 +110,7 @@ const offers = [
   {
     code: "MK 01",
     name: "Sprint",
+    href: "/services/sprint",
     duration: "2 weeks",
     body: "From a loose idea to something you can click, test and put in front of your board. Brand direction, product shape and a working prototype.",
     youGet: ["Clickable prototype", "Brand direction", "Build plan and costs"],
@@ -117,6 +118,7 @@ const offers = [
   {
     code: "MK 02",
     name: "Build",
+    href: "/services/build",
     duration: "6 to 12 weeks",
     body: "We design, engineer and launch the first real version: an AI tool, a product, a website or a brand, live and in the hands of real users, with its running costs known.",
     youGet: ["Live product or site", "Design system", "Handover your team can run"],
@@ -124,6 +126,7 @@ const offers = [
   {
     code: "MK 03",
     name: "Crew",
+    href: "/services/crew",
     duration: "Monthly",
     body: "A small senior team that keeps shipping after launch. Product, design, engineering and growth on a steady monthly rhythm.",
     youGet: ["Fortnightly releases", "Growth experiments", "One accountable lead"],
@@ -331,13 +334,21 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
                       ))}
                     </ul>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenConsultation(o.name)}
-                    className="mt-8 inline-flex items-center gap-2 self-start text-sm font-semibold text-[#F85C70] transition-all hover:gap-3"
-                  >
-                    Start a {o.name} <ArrowRight className="h-4 w-4" />
-                  </button>
+                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <button
+                      type="button"
+                      onClick={() => onOpenConsultation(o.name)}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#F85C70] transition-all hover:gap-3"
+                    >
+                      Start a {o.name} <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <Link
+                      href={o.href}
+                      className="text-sm text-white/75 underline-offset-4 hover:text-white hover:underline"
+                    >
+                      How a {o.name} works<span className="sr-only"> ({o.duration})</span>
+                    </Link>
+                  </div>
                 </BmkCard>
               ))}
             </div>
