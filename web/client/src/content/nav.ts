@@ -14,13 +14,10 @@ export type NavMenu = {
   activePrefix?: string;
   width?: string;
   align?: "center" | "right";
-  feature?: { eyebrow: string; title: string; desc: string; href: string };
   items?: NavItem[];
   /** Columns in a wider dropdown. Stacked on mobile. */
   sections?: NavSection[];
-  footer?: { label: string; value: string; href: string };
   /** A short list of single-line links, with no descriptions. */
-  compact?: boolean;
 };
 
 export const serviceItems: NavItem[] = [
@@ -32,9 +29,9 @@ export const serviceItems: NavItem[] = [
 ];
 
 export const engagementItems: NavItem[] = [
-  { tag: "MK 01", name: "Sprint", desc: "2 weeks: idea to a working prototype", href: "/services/sprint" },
-  { tag: "MK 02", name: "Build", desc: "6 to 12 weeks: the first real version, live", href: "/services/build" },
-  { tag: "MK 03", name: "Crew", desc: "Monthly: a senior team that keeps shipping", href: "/services/crew" },
+  { tag: "MK 01", name: "Sprint · 2 weeks", desc: "2 weeks: idea to a working prototype", href: "/services/sprint" },
+  { tag: "MK 02", name: "Build · 6 to 12 weeks", desc: "6 to 12 weeks: the first real version, live", href: "/services/build" },
+  { tag: "MK 03", name: "Crew · monthly", desc: "Monthly: a senior team that keeps shipping", href: "/services/crew" },
 ];
 
 export const audienceItems: NavItem[] = [
@@ -75,30 +72,27 @@ export const studioFooterItems: NavItem[] = [
   { name: "Contact", desc: "", href: "/contact" },
 ];
 
+/**
+ * Every dropdown uses the same compact style: single-line links, with titled columns where a
+ * menu has more than one group. Descriptions and codes stay in the data for other uses.
+ */
 export const navMenus: NavMenu[] = [
   {
     id: "services",
     label: "Services",
-    width: "md:w-[860px]",
+    width: "md:w-[620px]",
     align: "center",
     sections: [
-      { title: "What we make", items: serviceItems },
+      { title: "What we make", items: servicesFooterItems },
       { title: "Ways to start", items: engagementItems },
       { title: "Who it's for", items: audienceItems },
     ],
-    footer: { label: "All services", value: "Brand, product, web, growth and delivery", href: "/services" },
   },
   {
     id: "ai",
     label: "AI",
-    width: "md:w-[460px]",
+    width: "md:w-[240px]",
     align: "center",
-    feature: {
-      eyebrow: "AI Sprint · 2 weeks",
-      title: "A working AI use case on your data",
-      desc: "With its cost per run, so you know if it's worth scaling.",
-      href: "/services/sprint",
-    },
     items: aiItems,
   },
   { id: "work", label: "Work", href: "/our-work", activePrefix: "/our-work" },
@@ -108,7 +102,6 @@ export const navMenus: NavMenu[] = [
     label: "About",
     width: "md:w-[220px]",
     align: "right",
-    compact: true,
     items: aboutItems,
   },
 ];
@@ -119,8 +112,6 @@ export function menuPaths(menu: NavMenu): string[] {
     ...(menu.href ? [menu.href] : []),
     ...(menu.items ?? []).map((i) => i.href),
     ...(menu.sections ?? []).flatMap((s) => s.items.map((i) => i.href)),
-    ...(menu.feature ? [menu.feature.href] : []),
-    ...(menu.footer ? [menu.footer.href] : []),
   ];
 }
 
