@@ -323,7 +323,7 @@ export const aiPages: Record<string, BmkPageContent> = {
       title: "Speed from AI.",
       accent: "Control of what ships.",
       lead: "AI can write code faster than any team can review it. EmberNest is the governed delivery layer for AI-assisted software development, and we help you put it to work so your software gets better as it changes, not messier.",
-      image: "laptop",
+      image: "workEmbernestMobile",
       figLabel: "FIG. 01 / EMBERNEST",
       primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Visit embernest.ai", href: "https://embernest.ai", external: true },

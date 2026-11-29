@@ -9,10 +9,23 @@ export type BmkImageKey =
   | "mesh"
   | "portrait"
   | "laptop"
-  | "workshop";
+  | "workshop"
+  /* Screenshots of real work: client sites and our own products. */
+  | "workPsl"
+  | "workPslMobile"
+  | "workKaizened"
+  | "workKaizenedMobile"
+  | "workEmbernest"
+  | "workEmbernestMobile"
+  | "workViralyz"
+  | "workViralyzMobile"
+  | "workFnm"
+  | "workFnmMobile";
 
 export interface BmkGridItem {
   code?: string;
+  /** Optional thumbnail shown at the top of the card. */
+  image?: BmkImageKey;
   title: string;
   body: string;
   tags?: string[];

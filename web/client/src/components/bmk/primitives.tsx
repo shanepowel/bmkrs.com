@@ -23,7 +23,7 @@ export function Corners() {
 /** Small mono spec label pinned to the top-left of an image. */
 export function FigLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="absolute left-0 top-0 z-10 bg-[#181F4F]/85 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85">
+    <span className="absolute left-0 top-0 z-10 bg-[#181F4F]/85 px-2.5 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-white/85">
       {children}
     </span>
   );

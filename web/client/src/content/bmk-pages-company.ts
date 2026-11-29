@@ -518,7 +518,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       title: "Our work",
       accent: "Products we build and run.",
       lead: "Our own products, built and run by the same people who work on yours, plus the programmes people on our team have led along the way.",
-      image: "laptop",
+      image: "workViralyzMobile",
       figLabel: "FIG. 01 / ON THE BENCH",
       primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Track record", href: "/case-studies" },
@@ -531,9 +531,9 @@ export const companyPages: Record<string, BmkPageContent> = {
         title: "Products we run ourselves.",
         cols: 2,
         items: [
-          { code: "MADE 01", title: "EmberNest", body: "The governed delivery layer for AI-assisted software development. It assesses a codebase and turns improvements into scoped, approved and evidenced work, so AI speeds teams up without making the software messier.", tags: ["AI delivery", "Governance"], href: "https://embernest.ai", external: true },
-          { code: "MADE 02", title: "Viralyz", body: "Scores short-form video and ad creative before it goes live, so creators and brands know what will land and why.", tags: ["Creator tools", "AI scoring"], href: "https://viralyz.com", external: true },
-          { code: "MADE 03", title: "FreelanceNearMe", body: "Connects people with local freelancers, at freelancenearme.com and freelancenearme.co.uk. Now being rebuilt as a proper SaaS platform.", tags: ["Marketplace", "Rebuild in progress"], href: "https://freelancenearme.com", external: true },
+          { code: "MADE 01", image: "workEmbernest", title: "EmberNest", body: "The governed delivery layer for AI-assisted software development. It assesses a codebase and turns improvements into scoped, approved and evidenced work, so AI speeds teams up without making the software messier.", tags: ["AI delivery", "Governance"], href: "https://embernest.ai", external: true },
+          { code: "MADE 02", image: "workViralyz", title: "Viralyz", body: "Scores short-form video and ad creative before it goes live, so creators and brands know what will land and why.", tags: ["Creator tools", "AI scoring"], href: "https://viralyz.com", external: true },
+          { code: "MADE 03", image: "workFnm", title: "FreelanceNearMe", body: "Connects people with local freelancers, at freelancenearme.com and freelancenearme.co.uk. Now being rebuilt as a proper SaaS platform.", tags: ["Marketplace", "Rebuild in progress"], href: "https://freelancenearme.com", external: true },
           { code: "MADE 04", title: "OneScope", body: "Portfolio tracking, insights and risk controls for people who trade crypto across several exchanges.", tags: ["Fintech", "Portfolio tools"], href: "https://onescope.io", external: true },
         ],
       },
@@ -544,8 +544,8 @@ export const companyPages: Record<string, BmkPageContent> = {
         title: "Brands and sites we've built.",
         cols: 2,
         items: [
-          { code: "BUILT 01", title: "Podcast Studio London", body: "A West London broadcast studio that ranked well in search but ran on an ageing WordPress template. We kept what was working and turned it into a proper booking journey and a showcase for the studio's work.", tags: ["Website", "Booking journey", "Showcase"], href: "/our-work/podcast-studio-london" },
-          { code: "BUILT 02", title: "Kaizen Ed", body: "A Post 16 education consultancy started by two career teachers. They had the expertise and needed everything else: the brand, the copy, the navigation and the website.", tags: ["Brand", "Copy", "Website"], href: "/our-work/kaizened" },
+          { code: "BUILT 01", image: "workPsl", title: "Podcast Studio London", body: "A West London broadcast studio that ranked well in search but ran on an ageing WordPress template. We kept what was working and turned it into a proper booking journey and a showcase for the studio's work.", tags: ["Website", "Booking journey", "Showcase"], href: "/our-work/podcast-studio-london" },
+          { code: "BUILT 02", image: "workKaizened", title: "Kaizen Ed", body: "A Post 16 education consultancy started by two career teachers. They had the expertise and needed everything else: the brand, the copy, the navigation and the website.", tags: ["Brand", "Copy", "Website"], href: "/our-work/kaizened" },
         ],
       },
       {
@@ -576,8 +576,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       title: "From a template",
       accent: "to a proper journey.",
       lead: "Podcast Studio London is a working broadcast studio in West London. The site already ranked well in search, but it ran on an old WordPress template that undersold the studio and made booking harder than it needed to be.",
-      image: "headphones",
-      figLabel: "FIG. 01 / THE STUDIO",
+      image: "workPslMobile",
       primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Visit the site", href: "https://podcaststudiolondon.com", external: true },
       facts: [
@@ -596,8 +595,7 @@ export const companyPages: Record<string, BmkPageContent> = {
           "People were already finding the studio. The problem was what happened next: a generic template, work that was hard to see and no clear route from interested to booked.",
           "So we started from what they had, the content, the pages people arrived on and the studio's track record, rather than throwing it away and starting again.",
         ],
-        image: "speakers",
-        figLabel: "FIG. 02 / ON AIR",
+        image: "workPsl",
       },
       {
         type: "steps",
@@ -642,8 +640,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       title: "Two teachers.",
       accent: "One new brand.",
       lead: "Kaizen Ed is a Post 16 education consultancy for schools and colleges, started by two career teachers. They knew their subject inside out. They needed a brand, the words and a website that made schools take them seriously from the first visit.",
-      image: "workshop",
-      figLabel: "FIG. 01 / THE IDEA",
+      image: "workKaizenedMobile",
       primaryCta: { label: "Ask for a call", href: "/contact" },
       secondaryCta: { label: "Visit the site", href: "https://kaizened.co.uk", external: true },
       facts: [
@@ -658,6 +655,7 @@ export const companyPages: Record<string, BmkPageContent> = {
         code: "§ 01",
         eyebrow: "The brief",
         title: "Everything, from a standing start.",
+        image: "workKaizened",
         paragraphs: [
           "The founders had years in the classroom and a clear idea of the help schools need with Post 16. What they did not have was a name people would remember, a way of explaining the offer or anywhere to send a head teacher.",
           "So the brief was the whole thing: brand, copy, navigation and website, built so two people could run it themselves.",

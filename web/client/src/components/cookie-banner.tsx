@@ -46,7 +46,7 @@ const CookieBanner = () => {
       data-testid="cookie-banner"
     >
       <div className="p-5 sm:p-6">
-        <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#F85C70]">Cookies</p>
+        <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F85C70]">Cookies</p>
         <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mb-2 text-lg font-semibold leading-snug outline-none">
           Can we measure how this site is used?
         </h2>
@@ -65,7 +65,7 @@ const CookieBanner = () => {
                   Remembers this choice on your device. Always on.
                 </p>
               </div>
-              <span className="shrink-0 pt-0.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">On</span>
+              <span className="shrink-0 pt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-white/60">On</span>
             </div>
             <div className="flex items-start justify-between gap-4">
               <div>

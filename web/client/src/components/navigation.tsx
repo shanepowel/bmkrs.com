@@ -35,23 +35,34 @@ const itemCls =
 const menuLinkReset =
   "flex-row gap-3 rounded-none p-0 text-inherit hover:bg-white/[0.05] hover:text-inherit focus:bg-white/[0.07] focus:text-inherit data-[active=true]:bg-white/[0.07] data-[active=true]:text-inherit";
 
-function MenuItems({ items, onNavigate, inMenu }: { items: NavItem[]; onNavigate?: () => void; inMenu?: boolean }) {
+function MenuItems({
+  items,
+  onNavigate,
+  inMenu,
+  compact,
+}: {
+  items: NavItem[];
+  onNavigate?: () => void;
+  inMenu?: boolean;
+  compact?: boolean;
+}) {
+  const cls = compact ? `${itemCls} !py-2` : itemCls;
   return (
     <>
       {items.map((item) => {
         const link = (
-        <Link key={item.href + item.name} href={item.href} className={inMenu ? undefined : itemCls} onClick={onNavigate}>
+        <Link key={item.href + item.name} href={item.href} className={inMenu ? undefined : cls} onClick={onNavigate}>
           {item.tag && (
-            <span className="w-12 flex-shrink-0 pt-0.5 font-mono text-[11px] tracking-[0.08em] text-[#F85C70]">{item.tag}</span>
+            <span className="w-12 flex-shrink-0 pt-0.5 font-mono text-xs tracking-[0.08em] text-[#F85C70]">{item.tag}</span>
           )}
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-white group-hover/navitem:text-[#F85C70] group-focus-visible/navitem:text-[#F85C70]">{item.name}</span>
-            <span className="mt-0.5 block text-xs text-white/55">{item.desc}</span>
+            {item.desc && <span className="mt-0.5 block text-xs text-white/55">{item.desc}</span>}
           </span>
         </Link>
         );
         return inMenu ? (
-          <NavigationMenuLink asChild key={item.href + item.name} className={`${menuLinkReset} ${itemCls}`}>
+          <NavigationMenuLink asChild key={item.href + item.name} className={`${menuLinkReset} ${cls}`}>
             {link}
           </NavigationMenuLink>
         ) : (
@@ -68,7 +79,7 @@ function MenuSections({ sections, onNavigate, inMenu }: { sections: NavSection[]
     <div className={inMenu ? "grid grid-cols-3 divide-x divide-white/10" : "space-y-2"}>
       {sections.map((section) => (
         <div key={section.title} className={inMenu ? "p-2" : undefined}>
-          <p className="px-3 pb-1 pt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{section.title}</p>
+          <p className="px-3 pb-1 pt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/60">{section.title}</p>
           <MenuItems items={section.items} onNavigate={onNavigate} inMenu={inMenu} />
         </div>
       ))}
@@ -87,7 +98,7 @@ function Feature({ feature, onNavigate, inMenu }: { feature: NonNullable<NavMenu
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F85C70]">{feature.eyebrow}</p>
+          <p className="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">{feature.eyebrow}</p>
           <p className="text-sm font-semibold text-white">{feature.title}</p>
           <p className="mt-0.5 text-xs text-white/55">{feature.desc}</p>
         </div>
@@ -207,8 +218,8 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                         {menu.sections ? (
                           <MenuSections sections={menu.sections} inMenu />
                         ) : (
-                          <div className="p-2">
-                            <MenuItems items={menu.items ?? []} inMenu />
+                          <div className={menu.compact ? "p-1.5" : "p-2"}>
+                            <MenuItems items={menu.items ?? []} inMenu compact={menu.compact} />
                           </div>
                         )}
                         {menu.footer && (
@@ -217,7 +228,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                             className={`${menuLinkReset} items-center justify-between border-t border-white/10 px-5 py-3 transition-colors hover:bg-white/[0.04]`}
                           >
                             <Link href={menu.footer.href}>
-                              <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
+                              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
                               <span className="text-xs font-semibold text-[#F85C70]">{menu.footer.value}</span>
                             </Link>
                           </NavigationMenuLink>
@@ -304,7 +315,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                             {menu.sections ? (
                               <MenuSections sections={menu.sections} onNavigate={() => setIsOpen(false)} />
                             ) : (
-                              <MenuItems items={menu.items ?? []} onNavigate={() => setIsOpen(false)} />
+                              <MenuItems items={menu.items ?? []} onNavigate={() => setIsOpen(false)} compact={menu.compact} />
                             )}
                             {menu.footer && (
                               <Link
@@ -312,7 +323,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                                 onClick={() => setIsOpen(false)}
                                 className="mt-1 flex items-center justify-between border-t border-white/10 px-3 pt-3"
                               >
-                                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
+                                <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
                                 <span className="text-xs font-semibold text-[#F85C70]">{menu.footer.value}</span>
                               </Link>
                             )}
