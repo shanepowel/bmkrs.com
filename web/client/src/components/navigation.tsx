@@ -156,9 +156,13 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
               <NavigationMenuList className="gap-0 xl:gap-1">
                 {navMenus.map((menu) => {
                   const active = isMenuActive(menu, pathname);
+                  // Spell out every hover, focus and active state: shadcn's link defaults turn the text
+                  // navy (accent-foreground), which disappears on the navy bar.
                   const barText = `font-mono text-[12px] uppercase tracking-[0.12em] ${
-                    active ? "text-[#F85C70]" : "text-white/80 hover:text-white focus:text-white"
-                  }`;
+                    active
+                      ? "text-[#F85C70] hover:text-[#F85C70] focus:text-[#F85C70] data-[active=true]:text-[#F85C70] data-[active=true]:hover:text-[#F85C70] data-[active=true]:focus:text-[#F85C70]"
+                      : "text-white/80 hover:text-white focus:text-white"
+                  } hover:bg-transparent focus:bg-transparent data-[active=true]:bg-transparent data-[active=true]:hover:bg-transparent data-[active=true]:focus:bg-transparent`;
                   if (menu.href) {
                     return (
                       <NavigationMenuItem key={menu.id}>
