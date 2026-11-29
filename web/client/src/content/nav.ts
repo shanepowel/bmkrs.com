@@ -4,36 +4,68 @@
  */
 
 export type NavItem = { tag?: string; name: string; desc: string; href: string };
+export type NavSection = { title: string; items: NavItem[] };
 export type NavMenu = {
   id: string;
   label: string;
-  width: string;
-  align: "center" | "right";
+  /** A plain link in the bar, with no dropdown. */
+  href?: string;
+  /** Extra paths that should light this tab up, e.g. "/our-work" for its case studies. */
+  activePrefix?: string;
+  width?: string;
+  align?: "center" | "right";
   feature?: { eyebrow: string; title: string; desc: string; href: string };
-  items: NavItem[];
+  items?: NavItem[];
+  /** Columns in a wider dropdown. Stacked on mobile. */
+  sections?: NavSection[];
   footer?: { label: string; value: string; href: string };
 };
 
+export const serviceItems: NavItem[] = [
+  { tag: "BMK 01", name: "Brand and identity", desc: "Names, logos, voice and visual systems", href: "/services/brand" },
+  { tag: "BMK 02", name: "Websites and platforms", desc: "Fast sites your team can run themselves", href: "/services/websites" },
+  { tag: "BMK 03", name: "Digital products", desc: "Apps, portals and marketplaces", href: "/services/products" },
+  { tag: "BMK 06", name: "Growth and content", desc: "Campaigns, content and tracking", href: "/services/growth" },
+  { tag: "BMK 07", name: "Delivery leadership", desc: "Programmes across teams and suppliers", href: "/services/delivery" },
+];
+
+export const engagementItems: NavItem[] = [
+  { tag: "MK 01", name: "Sprint", desc: "2 weeks: idea to a working prototype", href: "/services/sprint" },
+  { tag: "MK 02", name: "Build", desc: "6 to 12 weeks: the first real version, live", href: "/services/build" },
+  { tag: "MK 03", name: "Crew", desc: "Monthly: a senior team that keeps shipping", href: "/services/crew" },
+];
+
+export const audienceItems: NavItem[] = [
+  { name: "Founders and start-ups", desc: "Idea to launch without the bloat", href: "/for/founders" },
+  { name: "Growing businesses", desc: "Rebuild what's holding you back", href: "/for/scale-ups" },
+  { name: "Marketing teams", desc: "More good work, not more headcount", href: "/for/marketing-teams" },
+  { name: "CTOs and digital leads", desc: "Ship faster with AI, keep control", href: "/for/ctos" },
+];
+
+export const aiItems: NavItem[] = [
+  { tag: "BMK 04", name: "AI and automation", desc: "Assistants, agents and AI in your product", href: "/ai" },
+  { tag: "BMK 05", name: "AI tokenomics", desc: "Know what your AI costs, and make each token count", href: "/ai/tokenomics" },
+  { tag: "EN", name: "EmberNest", desc: "Governed AI-assisted software delivery", href: "/ai/embernest" },
+];
+
+export const aboutItems: NavItem[] = [
+  { tag: "01", name: "Who we are", desc: "Five senior makers, and why we started", href: "/about" },
+  { tag: "02", name: "How we work", desc: "Assess, build, hand over", href: "/how-we-work" },
+  { tag: "03", name: "Join us", desc: "Roles and our freelance network", href: "/careers" },
+];
+
 export const navMenus: NavMenu[] = [
   {
-    id: "what",
-    label: "What we do",
-    width: "md:w-[520px]",
+    id: "services",
+    label: "Services",
+    width: "md:w-[860px]",
     align: "center",
-    feature: {
-      eyebrow: "Three ways to start",
-      title: "Sprint · Build · Crew",
-      desc: "Two weeks, a few months, or a team on tap.",
-      href: "/services",
-    },
-    items: [
-      { tag: "BMK 01", name: "Brand and identity", desc: "Names, logos, voice and visual systems", href: "/services/brand" },
-      { tag: "BMK 02", name: "Websites and platforms", desc: "Fast sites your team can run themselves", href: "/services/websites" },
-      { tag: "BMK 03", name: "Digital products", desc: "Apps, portals and marketplaces", href: "/services/products" },
-      { tag: "BMK 06", name: "Growth and content", desc: "Campaigns, content and tracking", href: "/services/growth" },
-      { tag: "BMK 07", name: "Delivery leadership", desc: "Programmes across teams and suppliers", href: "/services/delivery" },
+    sections: [
+      { title: "What we make", items: serviceItems },
+      { title: "Ways to start", items: engagementItems },
+      { title: "Who it's for", items: audienceItems },
     ],
-    footer: { label: "How we work", value: "Sketch → Make → Ship → Grow", href: "/how-we-work" },
+    footer: { label: "All services", value: "Brand, product, web, growth and delivery", href: "/services" },
   },
   {
     id: "ai",
@@ -44,51 +76,37 @@ export const navMenus: NavMenu[] = [
       eyebrow: "AI Sprint · 2 weeks",
       title: "A working AI use case on your data",
       desc: "With its cost per run, so you know if it's worth scaling.",
-      href: "/ai",
+      href: "/services/sprint",
     },
-    items: [
-      { tag: "BMK 04", name: "AI and automation", desc: "Assistants, agents and AI in your product", href: "/ai" },
-      { tag: "BMK 05", name: "AI tokenomics", desc: "Know what your AI costs, and make each token count", href: "/ai/tokenomics" },
-      { tag: "EN", name: "EmberNest", desc: "Governed AI-assisted software delivery", href: "/ai/embernest" },
-    ],
+    items: aiItems,
   },
+  { id: "work", label: "Work", href: "/our-work", activePrefix: "/our-work" },
+  { id: "insights", label: "Insights", href: "/insights", activePrefix: "/insights" },
   {
-    id: "work",
-    label: "Our work",
-    width: "md:w-[320px]",
-    align: "center",
-    items: [
-      { name: "What we've made", desc: "EmberNest, Viralyz, FreelanceNearMe, OneScope", href: "/our-work" },
-      { name: "Track record", desc: "Programmes our people have led", href: "/case-studies" },
-      { name: "Insights", desc: "Notes from the studio", href: "/insights" },
-    ],
-  },
-  {
-    id: "company",
+    id: "about",
     label: "About",
     width: "md:w-[360px]",
-    align: "center",
-    items: [
-      { tag: "01", name: "Who we are", desc: "Five senior makers, and why we started", href: "/about" },
-      { tag: "02", name: "How we work", desc: "Assess, build, hand over", href: "/how-we-work" },
-      { tag: "03", name: "Join us", desc: "Roles and our freelance network", href: "/careers" },
-    ],
-    footer: { label: "Press and brand kit", value: "Logos, colours, facts", href: "/press" },
-  },
-  {
-    id: "who",
-    label: "Who we work with",
-    width: "md:w-[340px]",
     align: "right",
-    items: [
-      { name: "Founders and start-ups", desc: "Idea to launch without the bloat", href: "/for/founders" },
-      { name: "Growing businesses", desc: "Rebuild what's holding you back", href: "/for/scale-ups" },
-      { name: "Marketing teams", desc: "More good work, not more headcount", href: "/for/marketing-teams" },
-      { name: "CTOs and digital leads", desc: "Ship faster with AI, keep control", href: "/for/ctos" },
-    ],
+    items: aboutItems,
+    footer: { label: "Press and brand kit", value: "Logos, colours, facts", href: "/press" },
   },
 ];
 
+/** Every path a menu links to, so a tab lights up on any page inside it. */
+export function menuPaths(menu: NavMenu): string[] {
+  return [
+    ...(menu.href ? [menu.href] : []),
+    ...(menu.items ?? []).map((i) => i.href),
+    ...(menu.sections ?? []).flatMap((s) => s.items.map((i) => i.href)),
+    ...(menu.feature ? [menu.feature.href] : []),
+    ...(menu.footer ? [menu.footer.href] : []),
+  ];
+}
+
+export function isMenuActive(menu: NavMenu, pathname: string): boolean {
+  if (menu.activePrefix && (pathname === menu.activePrefix || pathname.startsWith(`${menu.activePrefix}/`))) return true;
+  return menuPaths(menu).includes(pathname);
+}
 
 /** Legal links shown in the footer bar. */
 export const legalLinks = [

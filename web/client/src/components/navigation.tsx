@@ -18,7 +18,7 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
-import { navMenus, type NavItem, type NavMenu } from "@/content/nav";
+import { navMenus, isMenuActive, type NavItem, type NavMenu, type NavSection } from "@/content/nav";
 
 interface NavigationProps {
   onOpenConsultation: () => void;
@@ -59,6 +59,20 @@ function MenuItems({ items, onNavigate, inMenu }: { items: NavItem[]; onNavigate
         );
       })}
     </>
+  );
+}
+
+/** A wider dropdown split into titled columns; stacked when there isn't room (mobile). */
+function MenuSections({ sections, onNavigate, inMenu }: { sections: NavSection[]; onNavigate?: () => void; inMenu?: boolean }) {
+  return (
+    <div className={inMenu ? "grid grid-cols-3 divide-x divide-white/10" : "space-y-2"}>
+      {sections.map((section) => (
+        <div key={section.title} className={inMenu ? "p-2" : undefined}>
+          <p className="px-3 pb-1 pt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{section.title}</p>
+          <MenuItems items={section.items} onNavigate={onNavigate} inMenu={inMenu} />
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -141,8 +155,25 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
             <NavigationMenu viewport={false} value={openMenu} onValueChange={setOpenMenu}>
               <NavigationMenuList className="gap-0 xl:gap-1">
                 {navMenus.map((menu) => {
-                  const active =
-                    menu.items.some((i) => pathname === i.href) || (menu.feature && pathname === menu.feature.href) || (menu.footer && pathname === menu.footer.href);
+                  const active = isMenuActive(menu, pathname);
+                  const barText = `font-mono text-[12px] uppercase tracking-[0.12em] ${
+                    active ? "text-[#F85C70]" : "text-white/80 hover:text-white focus:text-white"
+                  }`;
+                  if (menu.href) {
+                    return (
+                      <NavigationMenuItem key={menu.id}>
+                        <NavigationMenuLink
+                          asChild
+                          active={active}
+                          className={`inline-flex h-9 items-center rounded-none bg-transparent px-2.5 hover:bg-transparent focus:bg-transparent data-[active=true]:bg-transparent data-[active=true]:text-[#F85C70] xl:px-3 ${barText}`}
+                        >
+                          <Link href={menu.href} data-testid={`nav-${menu.id}`} aria-current={active ? "page" : undefined}>
+                            {menu.label}
+                          </Link>
+                        </NavigationMenuLink>
+                      </NavigationMenuItem>
+                    );
+                  }
                   return (
                     <NavigationMenuItem key={menu.id} value={menu.id}>
                       <NavigationMenuTrigger
@@ -163,15 +194,19 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                         {menu.label}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent
-                        className={`!mt-0 !rounded-none !border-white/10 !bg-[#141a44] !p-0 !text-white !shadow-2xl shadow-black/40 ${menu.width} ${
+                        className={`!mt-0 !rounded-none !border-white/10 !bg-[#141a44] !p-0 !text-white !shadow-2xl shadow-black/40 ${menu.width ?? ""} ${
                           menu.align === "right" ? "!left-auto right-0" : "left-1/2 -translate-x-1/2"
                         }`}
                       >
                         <div className="h-[2px] w-full bg-[#F85C70]" aria-hidden />
                         {menu.feature && <Feature feature={menu.feature} inMenu />}
-                        <div className="p-2">
-                          <MenuItems items={menu.items} inMenu />
-                        </div>
+                        {menu.sections ? (
+                          <MenuSections sections={menu.sections} inMenu />
+                        ) : (
+                          <div className="p-2">
+                            <MenuItems items={menu.items ?? []} inMenu />
+                          </div>
+                        )}
                         {menu.footer && (
                           <NavigationMenuLink
                             asChild
@@ -236,9 +271,22 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                     <Accordion
                       type="single"
                       collapsible
-                      defaultValue={navMenus.find((m) => m.items.some((i) => pathname === i.href) || m.footer?.href === pathname)?.id}
+                      defaultValue={navMenus.find((m) => !m.href && isMenuActive(m, pathname))?.id}
                     >
-                      {navMenus.map((menu) => (
+                      {navMenus.map((menu) =>
+                        menu.href ? (
+                          <Link
+                            key={menu.id}
+                            href={menu.href}
+                            onClick={() => setIsOpen(false)}
+                            aria-current={isMenuActive(menu, pathname) ? "page" : undefined}
+                            className={`block border-b border-white/10 px-3 py-4 font-mono text-[12px] uppercase tracking-[0.14em] ${
+                              isMenuActive(menu, pathname) ? "text-[#F85C70]" : "text-white"
+                            }`}
+                          >
+                            {menu.label}
+                          </Link>
+                        ) : (
                         <AccordionItem key={menu.id} value={menu.id} className="border-white/10">
                           <AccordionTrigger className="px-3 py-4 font-mono text-[12px] uppercase tracking-[0.14em] text-white hover:no-underline data-[state=open]:text-[#F85C70] [&>svg]:text-[#F85C70]">
                             {menu.label}
@@ -249,7 +297,11 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                                 <Feature feature={menu.feature} onNavigate={() => setIsOpen(false)} />
                               </div>
                             )}
-                            <MenuItems items={menu.items} onNavigate={() => setIsOpen(false)} />
+                            {menu.sections ? (
+                              <MenuSections sections={menu.sections} onNavigate={() => setIsOpen(false)} />
+                            ) : (
+                              <MenuItems items={menu.items ?? []} onNavigate={() => setIsOpen(false)} />
+                            )}
                             {menu.footer && (
                               <Link
                                 href={menu.footer.href}
@@ -262,7 +314,8 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                             )}
                           </AccordionContent>
                         </AccordionItem>
-                      ))}
+                        ),
+                      )}
                     </Accordion>
                   </div>
                   <div className="border-t border-white/10 p-6">
