@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, Download, Share2, BookOpen, TrendingUp, Users, Shield, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
+import { InsightCover } from "@/components/bmk/insight-cover";
 import { StructuredData } from "@/components/structured-data";
 import { createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/lib/schemas";
 import DOMPurify from 'isomorphic-dompurify';
@@ -38,6 +39,8 @@ interface ArticleContent {
   title: string;
   slug: string;
   content: {
+    /** Article category, e.g. "AI tokenomics". Picks the cover motif. */
+    type?: string;
     description?: string;
     body?: string;
     image?: string;
@@ -365,6 +368,12 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
               </AmpButton>
             </Stack>
           </Stack>
+
+          {!article.content?.image && (
+            <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-xl border border-border/50">
+              <InsightCover slug={article.slug} category={article.content?.type} className="absolute inset-0 h-full w-full" />
+            </div>
+          )}
 
           {article.content?.image && (
             <div className="mb-12 overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-medium crystalline-border">

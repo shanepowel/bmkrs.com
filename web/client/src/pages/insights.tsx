@@ -12,6 +12,7 @@ import { Calendar, ArrowRight, Clock, Search, Filter } from "lucide-react";
 import dynamic from "next/dynamic";
 const NewsletterModal = dynamic(() => import("@/components/newsletter-modal"), { ssr: false });
 import Image from "next/image";
+import { InsightCover } from "@/components/bmk/insight-cover";
 import type { InsightItem } from "@/lib/content/types";
 import {
   AmpButton,
@@ -224,16 +225,24 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
                         <Link href={`/insights/${article.slug}`} key={article.id} className="amp-focus-ring-on-light group block" data-testid={`card-featured-${article.slug}`}>
                           <div className="h-full overflow-hidden rounded border border-[#E5E3EE] bg-white transition-all duration-300 hover:border-[#C8C4D8]">
                             <div className="relative h-[280px] overflow-hidden">
-                              <Image
-                                src={content.image || "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"}
-                                alt={article.title}
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                data-testid={`img-featured-${article.slug}`}
-                                priority
-                                fetchPriority="high"
-                              />
+                              {content.image ? (
+                                <Image
+                                  src={content.image}
+                                  alt=""
+                                  fill
+                                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 600px"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                  data-testid={`img-featured-${article.slug}`}
+                                  priority
+                                  fetchPriority="high"
+                                />
+                              ) : (
+                                <InsightCover
+                                  slug={article.slug}
+                                  category={content.type}
+                                  className="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-105"
+                                />
+                              )}
                               <div className="absolute inset-0 bg-gradient-to-t from-[#181F4F]/70 via-transparent to-transparent" />
                               <div className="absolute top-5 left-5">
                                 <span className="rounded bg-[#181F4F] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-white">
@@ -305,15 +314,23 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
                         <Link href={`/insights/${article.slug}`} key={article.id} className="amp-focus-ring-on-light group block h-full" data-testid={`link-insight-${article.slug}`}>
                           <div className="amp-border-cell amp-equal-card flex h-full flex-col transition-all duration-200 hover:bg-[#F9F8FC]">
                             <div className="relative h-[200px] overflow-hidden">
-                              <Image
-                                src={content.image || "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"}
-                                alt={article.title}
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
-                                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                                data-testid={`img-insight-${article.slug}`}
-                                loading="lazy"
-                              />
+                              {content.image ? (
+                                <Image
+                                  src={content.image}
+                                  alt=""
+                                  fill
+                                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+                                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                  data-testid={`img-insight-${article.slug}`}
+                                  loading="lazy"
+                                />
+                              ) : (
+                                <InsightCover
+                                  slug={article.slug}
+                                  category={content.type}
+                                  className="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-105"
+                                />
+                              )}
                               {content.type && (
                                 <div className="absolute top-4 left-4">
                                   <span className="rounded bg-[#181F4F] px-2 py-1 font-mono text-xs uppercase tracking-[0.08em] text-white">
