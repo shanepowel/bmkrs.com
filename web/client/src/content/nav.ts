@@ -2,7 +2,6 @@
  * The one source of truth for site navigation. The desktop menu, mobile menu and
  * footer are all built from this list, so they always match.
  */
-import { brand } from "@/lib/brand";
 
 export type NavItem = { tag?: string; name: string; desc: string; href: string };
 export type NavMenu = {
@@ -66,16 +65,15 @@ export const navMenus: NavMenu[] = [
   },
   {
     id: "company",
-    label: "Company",
-    width: "md:w-[300px]",
+    label: "About",
+    width: "md:w-[360px]",
     align: "center",
     items: [
-      { name: `About ${brand.name}`, desc: "Who we are and how we think", href: "/about" },
-      { name: "How we work", desc: "Sketch, make, ship, grow", href: "/how-we-work" },
-      { name: "Careers", desc: "Make things with us", href: "/careers" },
-      { name: "Press and brand kit", desc: "Logos, colours and key facts", href: "/press" },
-      { name: "Contact", desc: "Start a conversation", href: "/contact" },
+      { tag: "01", name: "Who we are", desc: "Five senior makers, and why we started", href: "/about" },
+      { tag: "02", name: "How we work", desc: "Assess, build, hand over", href: "/how-we-work" },
+      { tag: "03", name: "Join us", desc: "Roles and our freelance network", href: "/careers" },
     ],
+    footer: { label: "Press and brand kit", value: "Logos, colours, facts", href: "/press" },
   },
   {
     id: "who",

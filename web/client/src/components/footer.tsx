@@ -15,7 +15,17 @@ const byId = Object.fromEntries(navMenus.map((m) => [m.id, m]));
 const footerColumns = [
   { label: byId.what.label, items: [{ name: "Overview", href: "/services", desc: "" }, ...byId.what.items] },
   { label: byId.ai.label, items: byId.ai.items },
-  { label: "Studio", items: [...byId.work.items, ...byId.company.items] },
+  {
+    label: "Studio",
+    items: [
+      ...byId.work.items,
+      { name: `About ${brand.name}`, href: "/about", desc: "" },
+      { name: "How we work", href: "/how-we-work", desc: "" },
+      { name: "Careers", href: "/careers", desc: "" },
+      { name: "Press and brand kit", href: "/press", desc: "" },
+      { name: "Contact", href: "/contact", desc: "" },
+    ],
+  },
   { label: byId.who.label, items: byId.who.items },
 ];
 

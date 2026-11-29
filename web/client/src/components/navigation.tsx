@@ -142,7 +142,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
               <NavigationMenuList className="gap-0 xl:gap-1">
                 {navMenus.map((menu) => {
                   const active =
-                    menu.items.some((i) => pathname === i.href) || (menu.feature && pathname === menu.feature.href);
+                    menu.items.some((i) => pathname === i.href) || (menu.feature && pathname === menu.feature.href) || (menu.footer && pathname === menu.footer.href);
                   return (
                     <NavigationMenuItem key={menu.id} value={menu.id}>
                       <NavigationMenuTrigger
@@ -236,7 +236,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                     <Accordion
                       type="single"
                       collapsible
-                      defaultValue={navMenus.find((m) => m.items.some((i) => pathname === i.href))?.id}
+                      defaultValue={navMenus.find((m) => m.items.some((i) => pathname === i.href) || m.footer?.href === pathname)?.id}
                     >
                       {navMenus.map((menu) => (
                         <AccordionItem key={menu.id} value={menu.id} className="border-white/10">
