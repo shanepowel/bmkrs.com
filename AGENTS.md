@@ -23,4 +23,4 @@ npm run seed:sanity
 - Navigation is defined once in `web/client/src/content/nav.ts`; never hard-code menu links elsewhere.
 - Use the shadcn/ui primitives in `web/client/src/components/ui/` and the bmkrs wrappers in `web/client/src/components/bmk/ui.tsx` (SpecTag, BmkCard, BmkFaq) rather than one-off markup.
 - Content pages are data: add or change them in `web/client/src/content/bmk-pages-*.ts` and Sanity, not in JSX.
-- Client work is anonymised (descriptions, not names).
+- Client work is anonymised (descriptions, not names). The only exceptions are Podcast Studio London and Kaizen Ed, who have agreed to be named and shown, including screenshots of their sites. Ask before naming any other client.
