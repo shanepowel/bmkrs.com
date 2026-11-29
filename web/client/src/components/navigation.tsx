@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { Menu, ChevronDown, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { AmpButton, Container } from "@/components/system";
 import {
   NavigationMenu,
@@ -18,13 +18,12 @@ import {
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
-import { navMenus, isMenuActive, type NavItem, type NavMenu, type NavSection } from "@/content/nav";
+import { navMenus, isMenuActive, type NavItem, type NavSection } from "@/content/nav";
 
 interface NavigationProps {
   onOpenConsultation: () => void;
 }
 
-const panel = "absolute top-full z-50 overflow-hidden border border-white/10 bg-[#141a44] shadow-2xl shadow-black/40";
 const itemCls =
   "group/navitem flex items-start gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-white/[0.05] focus:outline-none focus-visible:bg-white/[0.07]";
 
@@ -39,25 +38,19 @@ function MenuItems({
   items,
   onNavigate,
   inMenu,
-  compact,
 }: {
   items: NavItem[];
   onNavigate?: () => void;
   inMenu?: boolean;
-  compact?: boolean;
 }) {
-  const cls = compact ? `${itemCls} !py-2` : itemCls;
+  const cls = `${itemCls} !py-2`;
   return (
     <>
       {items.map((item) => {
         const link = (
         <Link key={item.href + item.name} href={item.href} className={inMenu ? undefined : cls} onClick={onNavigate}>
-          {item.tag && (
-            <span className="w-12 flex-shrink-0 pt-0.5 font-mono text-xs tracking-[0.08em] text-[#F85C70]">{item.tag}</span>
-          )}
           <span className="min-w-0">
             <span className="block text-sm font-semibold text-white group-hover/navitem:text-[#F85C70] group-focus-visible/navitem:text-[#F85C70]">{item.name}</span>
-            {item.desc && <span className="mt-0.5 block text-xs text-white/55">{item.desc}</span>}
           </span>
         </Link>
         );
@@ -74,44 +67,24 @@ function MenuItems({
 }
 
 /** A wider dropdown split into titled columns; stacked when there isn't room (mobile). */
-function MenuSections({ sections, onNavigate, inMenu }: { sections: NavSection[]; onNavigate?: () => void; inMenu?: boolean }) {
+function MenuSections({
+  sections,
+  onNavigate,
+  inMenu,
+}: {
+  sections: NavSection[];
+  onNavigate?: () => void;
+  inMenu?: boolean;
+}) {
   return (
     <div className={inMenu ? "grid grid-cols-3 divide-x divide-white/10" : "space-y-2"}>
       {sections.map((section) => (
-        <div key={section.title} className={inMenu ? "p-2" : undefined}>
+        <div key={section.title} className={inMenu ? "p-1.5" : undefined}>
           <p className="px-3 pb-1 pt-2 font-mono text-xs uppercase tracking-[0.14em] text-white/60">{section.title}</p>
           <MenuItems items={section.items} onNavigate={onNavigate} inMenu={inMenu} />
         </div>
       ))}
     </div>
-  );
-}
-
-const featureCls = "group/navfeat block border-b border-white/10 bg-[#181F4F] px-5 py-4 transition-colors hover:bg-[#60266A]/40";
-
-function Feature({ feature, onNavigate, inMenu }: { feature: NonNullable<NavMenu["feature"]>; onNavigate?: () => void; inMenu?: boolean }) {
-  const link = (
-    <Link
-      href={feature.href}
-      onClick={onNavigate}
-      className={inMenu ? undefined : featureCls}
-    >
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="mb-1 font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">{feature.eyebrow}</p>
-          <p className="text-sm font-semibold text-white">{feature.title}</p>
-          <p className="mt-0.5 text-xs text-white/55">{feature.desc}</p>
-        </div>
-        <ArrowRight className="mt-1 h-4 w-4 flex-shrink-0 text-[#F85C70] transition-transform group-hover/navfeat:translate-x-1" />
-      </div>
-    </Link>
-  );
-  return inMenu ? (
-    <NavigationMenuLink asChild className={`${menuLinkReset} ${featureCls} focus:bg-[#60266A]/40 hover:bg-[#60266A]/40`}>
-      {link}
-    </NavigationMenuLink>
-  ) : (
-    link
   );
 }
 
@@ -180,7 +153,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                         <NavigationMenuLink
                           asChild
                           active={active}
-                          className={`inline-flex h-9 items-center rounded-none bg-transparent px-2.5 outline-none hover:bg-transparent focus:bg-transparent focus-visible:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F85C70] data-[active=true]:bg-transparent data-[active=true]:text-[#F85C70] xl:px-3 ${barText}`}
+                          className={`inline-flex h-9 flex-row items-center rounded-none bg-transparent px-2.5 outline-none hover:bg-transparent focus:bg-transparent focus-visible:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F85C70] data-[active=true]:bg-transparent data-[active=true]:text-[#F85C70] xl:px-3 ${barText}`}
                         >
                           <Link href={menu.href} data-testid={`nav-${menu.id}`} aria-current={active ? "page" : undefined}>
                             {menu.label}
@@ -214,24 +187,12 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                         }`}
                       >
                         <div className="h-[2px] w-full bg-[#F85C70]" aria-hidden />
-                        {menu.feature && <Feature feature={menu.feature} inMenu />}
                         {menu.sections ? (
                           <MenuSections sections={menu.sections} inMenu />
                         ) : (
-                          <div className={menu.compact ? "p-1.5" : "p-2"}>
-                            <MenuItems items={menu.items ?? []} inMenu compact={menu.compact} />
+                          <div className="p-1.5">
+                            <MenuItems items={menu.items ?? []} inMenu />
                           </div>
-                        )}
-                        {menu.footer && (
-                          <NavigationMenuLink
-                            asChild
-                            className={`${menuLinkReset} items-center justify-between border-t border-white/10 px-5 py-3 transition-colors hover:bg-white/[0.04]`}
-                          >
-                            <Link href={menu.footer.href}>
-                              <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
-                              <span className="text-xs font-semibold text-[#F85C70]">{menu.footer.value}</span>
-                            </Link>
-                          </NavigationMenuLink>
                         )}
                       </NavigationMenuContent>
                     </NavigationMenuItem>
@@ -307,25 +268,10 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                             {menu.label}
                           </AccordionTrigger>
                           <AccordionContent className="pb-3">
-                            {menu.feature && (
-                              <div className="mb-1">
-                                <Feature feature={menu.feature} onNavigate={() => setIsOpen(false)} />
-                              </div>
-                            )}
                             {menu.sections ? (
                               <MenuSections sections={menu.sections} onNavigate={() => setIsOpen(false)} />
                             ) : (
-                              <MenuItems items={menu.items ?? []} onNavigate={() => setIsOpen(false)} compact={menu.compact} />
-                            )}
-                            {menu.footer && (
-                              <Link
-                                href={menu.footer.href}
-                                onClick={() => setIsOpen(false)}
-                                className="mt-1 flex items-center justify-between border-t border-white/10 px-3 pt-3"
-                              >
-                                <span className="font-mono text-xs uppercase tracking-[0.12em] text-white/60">{menu.footer.label}</span>
-                                <span className="text-xs font-semibold text-[#F85C70]">{menu.footer.value}</span>
-                              </Link>
+                              <MenuItems items={menu.items ?? []} onNavigate={() => setIsOpen(false)} />
                             )}
                           </AccordionContent>
                         </AccordionItem>
