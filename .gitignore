@@ -53,6 +53,7 @@ logs/
 # Build outputs (if implementing build process later)
 dist/
 build/
+!web/app/services/build/
 out/
 
 # PHP
