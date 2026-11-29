@@ -29,9 +29,9 @@ interface HomeProps {
 /* ------------------------------------------------------------------ */
 
 const heroFigures: { img: StaticImageData; label: string; alt: string }[] = [
-  { img: imgVr, label: "FIG. 01 / AI", alt: "Person exploring a virtual reality interface" },
-  { img: imgMegaphone, label: "FIG. 02 / BRAND", alt: "Person shouting through a megaphone against a yellow wall" },
-  { img: imgLaptop, label: "FIG. 03 / PRODUCT", alt: "Hands holding an open laptop" },
+  { img: imgVr, label: "AI", alt: "Person exploring a virtual reality interface" },
+  { img: imgMegaphone, label: "Brand", alt: "Person shouting through a megaphone against a yellow wall" },
+  { img: imgLaptop, label: "Product", alt: "Hands holding an open laptop" },
 ];
 
 const ownProducts = [
@@ -369,9 +369,6 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#181F4F]/60" aria-hidden />
-              <span className="absolute left-0 top-0 bg-[#181F4F]/85 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85">
-                FIG. 04 / THE WORK
-              </span>
             </div>
             <div className="flex items-center px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
               <div className="max-w-xl">
@@ -532,9 +529,6 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
                 </Text>
                 <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden lg:block">
                   <Image src={imgMesh} alt="Abstract violet data mesh" fill sizes="40vw" className="object-cover" />
-                  <span className="absolute left-0 top-0 bg-[#181F4F]/85 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85">
-                    FIG. 05 / SIGNAL
-                  </span>
                 </div>
               </div>
               <div className="lg:col-span-7">
@@ -577,9 +571,6 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
               <div className="lg:col-span-4">
                 <div className="relative aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-square lg:max-h-none">
                   <Image src={imgPortrait} alt="Smiling person in an orange jumper against a purple wall" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
-                  <span className="absolute left-0 top-0 bg-[#181F4F]/85 px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/85">
-                    FIG. 06 / YOU, LAUNCH DAY
-                  </span>
                 </div>
               </div>
               <div className="lg:col-span-7 lg:col-start-6">
@@ -618,10 +609,11 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           <Container className="relative z-10 text-center" >
             <div style={revealStyle(ctaVisible)}>
               <Eyebrow className="mb-8">Got an idea, or an AI pilot that&apos;s stuck?</Eyebrow>
-              <p className="font-display text-5xl font-black uppercase leading-[0.88] tracking-[-0.03em] [font-stretch:125%] sm:text-7xl lg:text-[7.5rem]">
+              {/* Sized below the home h1, and never broken mid-word on a phone */}
+              <h2 className="font-display text-[clamp(1.6rem,7.6vw,4rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
                 <span className="bmk-outline-text block">Let&apos;s build</span>
                 <span className="block text-[#F85C70]">something.</span>
-              </p>
+              </h2>
               <Text variant="lead" tone="white-75" className="mx-auto mt-10 max-w-xl">
                 No pitch deck. A 30-minute call, an honest view of where to start, and a rough
                 price before you hang up.

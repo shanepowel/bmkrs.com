@@ -27,9 +27,9 @@ const Footer = memo(function Footer() {
           cols="12"
           gap="lg"
           equal={false}
-          className="mb-10 border-b border-[#60266A]/30 pb-10 lg:grid-cols-6"
+          className="mb-10 grid-cols-2 gap-x-6 border-b border-[#60266A]/30 pb-10 lg:grid-cols-6"
         >
-          <div className="lg:col-span-2">
+          <div className="col-span-2">
             <Link
               href="/"
               aria-label={`${brand.name}, return to homepage`}

@@ -17,6 +17,7 @@ import {
   BorderCell,
   BorderGrid,
   BreadcrumbBar,
+  Container,
   CtaBand,
   Eyebrow,
   Grid,
@@ -114,7 +115,7 @@ const Contact = memo(function Contact({ onOpenConsultation }: ContactProps) {
           className="pointer-events-none absolute inset-0"
           style={{ background: "radial-gradient(circle at 85% 15%, rgba(96, 38, 106, 0.35) 0%, transparent 55%)" }}
         />
-        <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pb-20 lg:pt-16">
+        <Container className="relative z-10 pb-16 pt-12 lg:pb-20 lg:pt-16">
           <div className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
             <span className="text-white/60">BMK / CONTACT</span>
             <span className="h-px w-8 bg-[#F85C70]" aria-hidden />
@@ -164,10 +165,10 @@ const Contact = memo(function Contact({ onOpenConsultation }: ContactProps) {
               </div>
             ))}
           </dl>
-        </div>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        </Container>
+        <Container>
           <div className="bmk-ruler" aria-hidden />
-        </div>
+        </Container>
       </section>
 
       <Section tone="transparent" padding="lg" id="contact-form" className="bg-[#FAFAF9]">
@@ -322,7 +323,6 @@ const Contact = memo(function Contact({ onOpenConsultation }: ContactProps) {
 
               <AmpButton
                 type="submit"
-                variant="navy"
                 disabled={mutation.isPending}
                 fullWidth
                 className="h-12 justify-center"
