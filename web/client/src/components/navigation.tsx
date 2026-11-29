@@ -165,7 +165,7 @@ const Navigation = memo(function Navigation(_props: NavigationProps) {
                         <NavigationMenuLink
                           asChild
                           active={active}
-                          className={`inline-flex h-9 items-center rounded-none bg-transparent px-2.5 hover:bg-transparent focus:bg-transparent data-[active=true]:bg-transparent data-[active=true]:text-[#F85C70] xl:px-3 ${barText}`}
+                          className={`inline-flex h-9 items-center rounded-none bg-transparent px-2.5 outline-none hover:bg-transparent focus:bg-transparent focus-visible:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F85C70] data-[active=true]:bg-transparent data-[active=true]:text-[#F85C70] xl:px-3 ${barText}`}
                         >
                           <Link href={menu.href} data-testid={`nav-${menu.id}`} aria-current={active ? "page" : undefined}>
                             {menu.label}
