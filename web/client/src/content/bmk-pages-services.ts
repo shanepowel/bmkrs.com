@@ -580,7 +580,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
           "Viralyz is our own product. It scores short-form video and ad creative before it goes live, so you spend on the work most likely to land.",
           "We use it on client campaigns, which means less guesswork and fewer wasted budgets.",
         ],
-        image: "headphones",
+        image: "workViralyz",
         figLabel: "FIG. 02 / VIRALYZ",
       },
       {

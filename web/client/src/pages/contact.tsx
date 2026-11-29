@@ -152,7 +152,7 @@ const Contact = memo(function Contact({ onOpenConsultation }: ContactProps) {
               { label: "First call", value: "30 minutes, no deck" },
             ].map((f) => (
               <div key={f.label} className="bg-[#181F4F] p-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
+                <dt className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
                 <dd className="mt-1.5 text-sm font-semibold">
                   {f.href ? (
                     <a href={f.href} className="text-[#F85C70] hover:underline" data-testid="text-email-hello">

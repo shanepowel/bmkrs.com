@@ -82,7 +82,7 @@ function CopyButton({ text }: { text: string }) {
           /* clipboard unavailable: text is still selectable */
         }
       }}
-      className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F85C70] hover:text-white"
+      className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] hover:text-white"
     >
       {done ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
       {done ? "Copied" : "Copy"}
@@ -149,7 +149,7 @@ export default function Press() {
               <dl className="grid grid-cols-1 gap-px self-start border border-white/10 bg-white/10 sm:grid-cols-2 lg:col-span-6">
                 {facts.map((f) => (
                   <div key={f.label} className="bg-[#181F4F] p-5">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
                     <dd className="mt-1.5 text-sm font-semibold">
                       {f.value.includes("@") ? (
                         <a href={`mailto:${f.value}`} className="text-[#F85C70] hover:underline">
@@ -219,11 +219,11 @@ export default function Press() {
                       {l.use}
                     </Text>
                     <div className="mt-4 flex gap-3">
-                      <a href={`/brand/${l.svg}`} download className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F85C70] hover:text-white">
+                      <a href={`/brand/${l.svg}`} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] hover:text-white">
                         <Download className="h-3 w-3" /> SVG
                       </a>
                       {l.png && (
-                        <a href={`/brand/${l.png}`} download className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#F85C70] hover:text-white">
+                        <a href={`/brand/${l.png}`} download className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] hover:text-white">
                           <Download className="h-3 w-3" /> PNG
                         </a>
                       )}

@@ -16,6 +16,16 @@ const imageOptions = [
   { title: 'Portrait, orange jumper', value: 'portrait' },
   { title: 'Hands holding laptop', value: 'laptop' },
   { title: 'Team workshop, sticky notes', value: 'workshop' },
+  { title: 'Work: Podcast Studio London site', value: 'workPsl' },
+  { title: 'Work: Podcast Studio London site, phone', value: 'workPslMobile' },
+  { title: 'Work: Kaizen Ed site', value: 'workKaizened' },
+  { title: 'Work: Kaizen Ed site, phone', value: 'workKaizenedMobile' },
+  { title: 'Work: EmberNest site', value: 'workEmbernest' },
+  { title: 'Work: EmberNest site, phone', value: 'workEmbernestMobile' },
+  { title: 'Work: Viralyz site', value: 'workViralyz' },
+  { title: 'Work: Viralyz site, phone', value: 'workViralyzMobile' },
+  { title: 'Work: FreelanceNearMe site', value: 'workFnm' },
+  { title: 'Work: FreelanceNearMe site, phone', value: 'workFnmMobile' },
 ];
 
 const imageKey = (name: string, title = 'Image') =>
@@ -54,6 +64,7 @@ export const bmkGrid = defineType({
       of: [
         titleBody('gridItem', 'Card', [
           defineField({ name: 'code', title: 'Code', type: 'string' }),
+          imageKey('image', 'Thumbnail'),
           defineField({ name: 'tags', title: 'Tags', type: 'array', of: [{ type: 'string' }] }),
           defineField({ name: 'href', title: 'Link', type: 'string' }),
           defineField({ name: 'external', title: 'External link', type: 'boolean' }),

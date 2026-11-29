@@ -20,8 +20,19 @@ import imgMesh from "@assets/52_1760470651176.webp";
 import imgPortrait from "@assets/59_1760471391711.webp";
 import imgLaptop from "@assets/66_1760470632126.webp";
 import imgWorkshop from "@assets/68_1760470836673.webp";
+import imgWorkPsl from "@assets/work/psl-desktop.webp";
+import imgWorkPslMobile from "@assets/work/psl-mobile.webp";
+import imgWorkKaizened from "@assets/work/kaizened-desktop.webp";
+import imgWorkKaizenedMobile from "@assets/work/kaizened-mobile.webp";
+import imgWorkEmbernest from "@assets/work/embernest-desktop.webp";
+import imgWorkEmbernestMobile from "@assets/work/embernest-mobile.webp";
+import imgWorkViralyz from "@assets/work/viralyz-desktop.webp";
+import imgWorkViralyzMobile from "@assets/work/viralyz-mobile.webp";
+import imgWorkFnm from "@assets/work/fnm-desktop.webp";
+import imgWorkFnmMobile from "@assets/work/fnm-mobile.webp";
 
-const images: Record<BmkImageKey, { src: StaticImageData; alt: string }> = {
+/** `top`: a screenshot, so crop from the top of the page rather than the centre. */
+const images: Record<BmkImageKey, { src: StaticImageData; alt: string; top?: boolean }> = {
   vr: { src: imgVr, alt: "Person exploring a virtual reality interface" },
   megaphone: { src: imgMegaphone, alt: "Person shouting through a megaphone against a yellow wall" },
   speakers: { src: imgSpeakers, alt: "Loudspeakers on a pole against a violet sky" },
@@ -30,7 +41,17 @@ const images: Record<BmkImageKey, { src: StaticImageData; alt: string }> = {
   mesh: { src: imgMesh, alt: "Abstract violet data mesh" },
   portrait: { src: imgPortrait, alt: "Smiling person in an orange jumper against a purple wall" },
   laptop: { src: imgLaptop, alt: "Hands holding an open laptop" },
-  workshop: { src: imgWorkshop, alt: "A team mapping ideas on sticky notes on a glass wall" },
+  workshop: { src: imgWorkshop, alt: "A team mapping ideas on sticky notes on a glass wall", top: true },
+  workPsl: { src: imgWorkPsl, alt: "Podcast Studio London website, home page", top: true },
+  workPslMobile: { src: imgWorkPslMobile, alt: "Podcast Studio London website on a phone", top: true },
+  workKaizened: { src: imgWorkKaizened, alt: "Kaizen Ed website, home page", top: true },
+  workKaizenedMobile: { src: imgWorkKaizenedMobile, alt: "Kaizen Ed website on a phone", top: true },
+  workEmbernest: { src: imgWorkEmbernest, alt: "EmberNest website, home page", top: true },
+  workEmbernestMobile: { src: imgWorkEmbernestMobile, alt: "EmberNest website on a phone", top: true },
+  workViralyz: { src: imgWorkViralyz, alt: "Viralyz website, home page", top: true },
+  workViralyzMobile: { src: imgWorkViralyzMobile, alt: "Viralyz website on a phone", top: true },
+  workFnm: { src: imgWorkFnm, alt: "FreelanceNearMe website, home page", top: true },
+  workFnmMobile: { src: imgWorkFnmMobile, alt: "FreelanceNearMe website on a phone", top: true },
 };
 
 function SmartLink({
@@ -112,7 +133,7 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
               <dl className="mt-12 grid grid-cols-2 gap-px border border-white/10 bg-white/10 sm:grid-cols-3">
                 {hero.facts.map((f) => (
                   <div key={f.label} className="bg-[#181F4F] p-4">
-                    <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
+                    <dt className="font-mono text-xs uppercase tracking-[0.14em] text-white/60">{f.label}</dt>
                     <dd className="mt-1.5 text-sm font-semibold text-white">{f.value}</dd>
                   </div>
                 ))}
@@ -128,7 +149,7 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className={`object-cover transition-transform duration-700 group-hover:scale-[1.04] ${img.top ? "object-top" : ""}`}
                 />
                 <Corners />
               </figure>
@@ -148,18 +169,38 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
 function GridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>; alt: boolean }) {
   const [ref, visible] = useReveal();
   const cols = block.cols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
+  // When any card has a thumbnail, every card gets the same image area so the row stays even.
+  const withThumbs = block.items.some((item) => item.image);
   return (
     <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <div className={`grid grid-cols-1 border-l border-t border-white/10 ${cols}`}>
           {block.items.map((item, i) => {
+            const thumb = item.image ? images[item.image] : undefined;
             const inner = (
               <>
                 <span
                   aria-hidden
-                  className="absolute left-0 top-0 h-[2px] w-0 bg-[#F85C70] transition-all duration-500 group-hover:w-full"
+                  className="absolute left-0 top-0 z-10 h-[2px] w-0 bg-[#F85C70] transition-all duration-500 group-hover:w-full"
                 />
+                {withThumbs && (
+                  <div className="relative -mx-8 -mt-8 mb-8 aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#10153a] lg:-mx-10 lg:-mt-10">
+                    {thumb ? (
+                      <Image
+                        src={thumb.src}
+                        alt={thumb.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 600px"
+                        className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                      />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center font-display text-3xl font-black uppercase tracking-[-0.02em] text-white/15 [font-stretch:120%]" aria-hidden>
+                        {item.title}
+                      </span>
+                    )}
+                  </div>
+                )}
                 {item.code && <span className="font-mono text-xs tracking-[0.14em] text-[#F85C70]">{item.code}</span>}
                 <h3 className="mt-4 font-display text-2xl font-bold tracking-[-0.01em] [font-stretch:110%]">{item.title}</h3>
                 <Text variant="small" tone="white-70" className="mt-3 flex-1">
@@ -205,7 +246,7 @@ function StepsBlock({ block, alt }: { block: Extract<BmkBlock, { type: "steps" }
                 </span>
                 {i < block.items.length - 1 && <SnapLine className="hidden flex-1 lg:block" />}
               </div>
-              <h3 className="font-display text-2xl font-extrabold uppercase tracking-[-0.02em] [font-stretch:115%] lg:text-[1.7rem]">
+              <h3 className="font-display text-2xl font-extrabold tracking-[-0.02em] [font-stretch:115%] lg:text-[1.7rem]">
                 {m.title}
               </h3>
               <Text variant="small" tone="white-70" className="mt-2 max-w-[18rem]">
@@ -243,13 +284,13 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
           <div className={`lg:col-span-5 ${block.reverse ? "lg:order-1" : "lg:col-start-8"}`}>
             {img && (
               <figure className="relative mb-8 aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
-                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className="object-cover" />
+                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className={`object-cover ${img.top ? "object-top" : ""}`} />
               </figure>
             )}
             {block.list && (
               <div className="border border-white/10 p-7">
                 {block.listTitle && (
-                  <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{block.listTitle}</p>
+                  <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-white/60">{block.listTitle}</p>
                 )}
                 <ul className="space-y-3">
                   {block.list.map((l) => (
@@ -280,7 +321,7 @@ function LedgerBlock({ block, alt }: { block: Extract<BmkBlock, { type: "ledger"
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="sm:col-span-7">
-                <h3 className="font-display text-xl font-extrabold uppercase tracking-[-0.01em] [font-stretch:112%] transition-colors group-hover:text-[#F85C70] lg:text-2xl">
+                <h3 className="font-display text-xl font-extrabold tracking-[-0.01em] [font-stretch:112%] transition-colors group-hover:text-[#F85C70] lg:text-2xl">
                   {r.title}
                 </h3>
                 <Text variant="small" tone="white-70" className="mt-2">
@@ -296,7 +337,7 @@ function LedgerBlock({ block, alt }: { block: Extract<BmkBlock, { type: "ledger"
           ))}
         </ul>
         {block.footnote && (
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">{block.footnote}</p>
+          <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">{block.footnote}</p>
         )}
       </Container>
     </section>
@@ -311,7 +352,7 @@ function StatsBlock({ block, alt }: { block: Extract<BmkBlock, { type: "stats" }
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <StatGrid items={block.items} visible={visible} />
         {block.footnote && (
-          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">{block.footnote}</p>
+          <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">{block.footnote}</p>
         )}
       </Container>
     </section>
@@ -425,7 +466,7 @@ function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people"
                   </span>
                   <div>
                     <h3 className="font-display text-xl font-bold [font-stretch:108%]">{p.name}</h3>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#F85C70]">{p.role}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70]">{p.role}</p>
                   </div>
                 </div>
                 <Text variant="small" tone="white-70" className="mt-5 flex-1">
@@ -434,7 +475,7 @@ function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people"
                 {p.focus && p.focus.length > 0 && (
                   <ul className="mt-5 flex flex-wrap gap-2" aria-label={`${p.name} focuses on`}>
                     {p.focus.map((f) => (
-                      <li key={f} className="border border-white/15 px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.1em] text-white/70">
+                      <li key={f} className="border border-white/15 px-2.5 py-1 font-mono text-xs uppercase tracking-[0.1em] text-white/70">
                         {f}
                       </li>
                     ))}

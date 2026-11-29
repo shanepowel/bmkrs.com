@@ -19,6 +19,8 @@ export type NavMenu = {
   /** Columns in a wider dropdown. Stacked on mobile. */
   sections?: NavSection[];
   footer?: { label: string; value: string; href: string };
+  /** A short list of single-line links, with no descriptions. */
+  compact?: boolean;
 };
 
 export const serviceItems: NavItem[] = [
@@ -49,9 +51,28 @@ export const aiItems: NavItem[] = [
 ];
 
 export const aboutItems: NavItem[] = [
-  { tag: "01", name: "Who we are", desc: "Five senior makers, and why we started", href: "/about" },
-  { tag: "02", name: "How we work", desc: "Assess, build, hand over", href: "/how-we-work" },
-  { tag: "03", name: "Join us", desc: "Roles and our freelance network", href: "/careers" },
+  { name: "Who we are", desc: "", href: "/about" },
+  { name: "How we work", desc: "", href: "/how-we-work" },
+  { name: "Join us", desc: "", href: "/careers" },
+  { name: "Press kit", desc: "", href: "/press" },
+];
+
+/** The footer's What we do column: the overview page, then each service. */
+export const servicesFooterItems: NavItem[] = [
+  { name: "Overview", desc: "", href: "/services" },
+  ...serviceItems,
+];
+
+/** The footer's Studio column: work, company and contact pages, in one list. */
+export const studioFooterItems: NavItem[] = [
+  { name: "What we've made", desc: "", href: "/our-work" },
+  { name: "Track record", desc: "", href: "/case-studies" },
+  { name: "Insights", desc: "", href: "/insights" },
+  { name: "About bmkrs", desc: "", href: "/about" },
+  { name: "How we work", desc: "", href: "/how-we-work" },
+  { name: "Careers", desc: "", href: "/careers" },
+  { name: "Press and brand kit", desc: "", href: "/press" },
+  { name: "Contact", desc: "", href: "/contact" },
 ];
 
 export const navMenus: NavMenu[] = [
@@ -85,10 +106,10 @@ export const navMenus: NavMenu[] = [
   {
     id: "about",
     label: "About",
-    width: "md:w-[360px]",
+    width: "md:w-[220px]",
     align: "right",
+    compact: true,
     items: aboutItems,
-    footer: { label: "Press and brand kit", value: "Logos, colours, facts", href: "/press" },
   },
 ];
 

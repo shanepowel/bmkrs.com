@@ -7,26 +7,14 @@ import { SiInstagram } from "react-icons/si";
 import { Container, Eyebrow, Grid, Stack, Text } from "@/components/system";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
-import { serviceItems, aiItems, audienceItems, legalLinks } from "@/content/nav";
+import { servicesFooterItems, aiItems, audienceItems, studioFooterItems, legalLinks } from "@/content/nav";
 import { openCookieSettings } from "@/lib/consent";
 
 /** Footer columns use the same link lists as the header menu, so they always match. */
 const footerColumns = [
-  { label: "What we do", items: [{ name: "Overview", href: "/services", desc: "" }, ...serviceItems] },
+  { label: "What we do", items: servicesFooterItems },
   { label: "AI", items: aiItems },
-  {
-    label: "Studio",
-    items: [
-      { name: "What we've made", href: "/our-work", desc: "" },
-      { name: "Track record", href: "/case-studies", desc: "" },
-      { name: "Insights", href: "/insights", desc: "" },
-      { name: `About ${brand.name}`, href: "/about", desc: "" },
-      { name: "How we work", href: "/how-we-work", desc: "" },
-      { name: "Careers", href: "/careers", desc: "" },
-      { name: "Press and brand kit", href: "/press", desc: "" },
-      { name: "Contact", href: "/contact", desc: "" },
-    ],
-  },
+  { label: "Studio", items: studioFooterItems },
   { label: "Who we work with", items: audienceItems },
 ];
 
