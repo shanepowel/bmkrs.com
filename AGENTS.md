@@ -24,3 +24,4 @@ npm run seed:sanity
 - Use the shadcn/ui primitives in `web/client/src/components/ui/` and the bmkrs wrappers in `web/client/src/components/bmk/ui.tsx` (SpecTag, BmkCard, BmkFaq) rather than one-off markup.
 - Content pages are data: add or change them in `web/client/src/content/bmk-pages-*.ts` and Sanity, not in JSX.
 - Client work is anonymised (descriptions, not names). The only exceptions are Podcast Studio London and Kaizen Ed, who have agreed to be named and shown, including screenshots of their sites. Ask before naming any other client.
+- Commits must use the GitHub no-reply author email `58983370+shanepowel@users.noreply.github.com`. Vercel blocks deployments for commits whose author email it cannot match to a GitHub account.
