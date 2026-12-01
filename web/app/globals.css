@@ -1274,3 +1274,45 @@ select:focus {
 @media (prefers-reduced-motion: reduce) {
   .bmk-snap::before { transition: none; transform: scaleX(1); }
 }
+
+/* ------------------------------------------------------------------ */
+/* Snap-cut: the brand's signature image crop. Two opposite corners   */
+/* are cut on the diagonal and marked with a coral snap line, so every */
+/* image carries the bmkrs mark without a word being read.             */
+/* ------------------------------------------------------------------ */
+.bmk-cut {
+  --cut: 28px;
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+.bmk-cut-sm { --cut: 18px; }
+.bmk-cut-lg { --cut: 44px; }
+.bmk-cut::before,
+.bmk-cut::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  width: var(--cut);
+  height: var(--cut);
+  pointer-events: none;
+}
+.bmk-cut::before {
+  top: 0;
+  right: 0;
+  background: linear-gradient(to bottom left, transparent calc(50% - 1.5px), #F85C70 calc(50% - 1.5px), #F85C70 calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+.bmk-cut::after {
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(to top right, transparent calc(50% - 1.5px), #F85C70 calc(50% - 1.5px), #F85C70 calc(50% + 1.5px), transparent calc(50% + 1.5px));
+}
+@media (max-width: 640px) {
+  .bmk-cut { --cut: 18px; }
+  .bmk-cut-lg { --cut: 28px; }
+}

@@ -18,6 +18,15 @@ const footerColumns = [
   { label: "Who we work with", items: audienceItems },
 ];
 
+/** Commitments we can actually stand behind; keep these true. */
+const trustPoints = [
+  `Part of ${brand.legalName}`,
+  "Remote-first, UK based",
+  "You own the code and accounts",
+  "WCAG 2.2 AA as standard",
+  "Client work anonymised unless agreed",
+];
+
 const Footer = memo(function Footer() {
   return (
     <footer className="border-t border-[#60266A]/40 bg-[#181F4F] font-sans">
@@ -66,6 +75,24 @@ const Footer = memo(function Footer() {
             </div>
           ))}
         </Grid>
+
+        {/* Trust row: the commitments a buyer checks before signing, in one line. */}
+        <div className="mb-8 flex flex-col gap-4 border-b border-[#60266A]/30 pb-8 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {trustPoints.map((t) => (
+              <li key={t} className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-white/70">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-[#F85C70]" />
+                {t}
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/about"
+            className="inline-block shrink-0 py-1 text-sm text-white/70 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+          >
+            How we work responsibly
+          </Link>
+        </div>
 
         <Stack direction="row-responsive" gap="md" justify="between" align="center" className="flex-wrap">
           <Text variant="caption" className="text-white/60">

@@ -18,7 +18,9 @@ import shotEmbernest from "@assets/work/embernest-desktop.webp";
 import shotViralyz from "@assets/work/viralyz-desktop.webp";
 import shotFnm from "@assets/work/fnm-desktop.webp";
 import imgMesh from "@assets/52_1760470651176.webp";
-import imgPortrait from "@assets/59_1760471391711.webp";
+import imgWorkshop from "@assets/68_1760470836673.webp";
+import shotPslDesktop from "@assets/work/psl-desktop.webp";
+import shotKaizenedDesktop from "@assets/work/kaizened-desktop.webp";
 
 interface HomeProps {
   onOpenConsultation: (serviceType?: string) => void;
@@ -36,6 +38,11 @@ const heroFigures: { img: StaticImageData; label: string; alt: string; href: str
   { img: shotKaizenedMobile, label: "Brand / Kaizen Ed", alt: "Kaizen Ed website on a phone", href: "/our-work/kaizened" },
   { img: shotPslMobile, label: "Web / Podcast Studio London", alt: "Podcast Studio London website on a phone", href: "/our-work/podcast-studio-london" },
 ];
+
+/** Proof without names: the sectors we've delivered in, plus the two clients who've agreed to be named. */
+const proofSectors = ["Online retail", "Energy", "Housebuilding", "Media and advertising", "Broadband", "Higher education"];
+const proofNamed = ["Podcast Studio London", "Kaizen Ed"];
+const proofPromises = ["WCAG 2.2 AA as standard", "You own the code and accounts", "UK based, remote-first"];
 
 const ownProducts = [
   {
@@ -218,7 +225,7 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
                     <Link
                       key={f.label}
                       href={f.href}
-                      className={`bmk-tile group relative block overflow-hidden ${i === 0 ? "col-span-3 sm:col-span-1 sm:row-span-1" : "hidden sm:block"}`}
+                      className={`bmk-tile bmk-cut bmk-cut-sm group relative block overflow-hidden ${i === 0 ? "col-span-3 sm:col-span-1 sm:row-span-1" : "hidden sm:block"}`}
                     >
                       <figure className="absolute inset-0 m-0">
                         <Image
@@ -242,6 +249,35 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           </Container>
           <Container className="relative z-10">
             <div className="bmk-ruler" aria-hidden />
+          </Container>
+        </section>
+
+        {/* ========================= PROOF STRIP ========================= */}
+        <section aria-label="Where we've delivered" className="border-b border-white/10 bg-[#141a44]">
+          <Container className="py-7 lg:py-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/60 lg:col-span-2">Delivered for</p>
+              <ul className="flex flex-wrap gap-x-6 gap-y-3 lg:col-span-7">
+                {proofSectors.map((s) => (
+                  <li key={s} className="font-display text-base font-bold tracking-[-0.01em] text-white/85 [font-stretch:110%]">
+                    {s}
+                  </li>
+                ))}
+                {proofNamed.map((s) => (
+                  <li key={s} className="font-display text-base font-bold tracking-[-0.01em] text-[#F85C70] [font-stretch:110%]">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <ul className="flex flex-col gap-2 border-t border-white/10 pt-5 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                {proofPromises.map((s) => (
+                  <li key={s} className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.1em] text-white/70">
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-[#F85C70]" />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </Container>
         </section>
 
@@ -473,13 +509,48 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           </Container>
         </section>
 
+        {/* ======================== SEE THE WORK ======================== */}
+        <section className="border-t border-white/10 py-16 lg:py-20">
+          <Container>
+            <Link
+              href="/our-work"
+              className="bmk-cut bmk-cut-lg group relative block h-[320px] overflow-hidden sm:h-[380px] lg:h-[440px]"
+              data-testid="link-see-the-work"
+            >
+              <div className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2">
+                <div className="relative">
+                  <Image src={shotPslDesktop} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+                <div className="relative hidden sm:block">
+                  <Image src={shotKaizenedDesktop} alt="" fill sizes="50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
+                </div>
+              </div>
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#181F4F] via-[#181F4F]/70 to-[#181F4F]/10" />
+              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-7 sm:flex-row sm:items-end sm:justify-between lg:p-12">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">Our work</p>
+                  <p className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] [font-stretch:115%] lg:text-5xl">
+                    See what we&apos;ve made
+                  </p>
+                  <p className="mt-3 max-w-md text-base text-white/80">
+                    Live sites, platforms and our own products, from Podcast Studio London to EmberNest.
+                  </p>
+                </div>
+                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center border border-white/40 transition-all group-hover:border-[#F85C70] group-hover:bg-[#F85C70]">
+                  <ArrowRight className="h-5 w-5" aria-hidden />
+                </span>
+              </div>
+            </Link>
+          </Container>
+        </section>
+
         {/* =========================== WHY ============================= */}
         <section className="border-t border-white/10 bg-[#141a44] py-20 lg:py-24">
           <Container>
             <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <div className="relative aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-square lg:max-h-none">
-                  <Image src={imgPortrait} alt="Smiling person in an orange jumper against a purple wall" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
+                <div className="bmk-cut relative aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-square lg:max-h-none">
+                  <Image src={imgWorkshop} alt="A small team working through ideas on sticky notes on a glass wall" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
                 </div>
               </div>
               <div className="lg:col-span-7 lg:col-start-6">

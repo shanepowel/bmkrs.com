@@ -142,7 +142,7 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
           </div>
           {img && (
             <div className="min-w-0 lg:col-span-5" style={revealStyle(visible, 0.15)}>
-              <figure className="bmk-tile group relative aspect-[16/9] max-h-[380px] w-full overflow-hidden lg:aspect-auto lg:h-[460px] lg:max-h-none">
+              <figure className="bmk-tile bmk-cut bmk-cut-lg group relative aspect-[16/9] max-h-[380px] w-full overflow-hidden lg:aspect-auto lg:h-[460px] lg:max-h-none">
                 <Image
                   src={img.src}
                   alt={img.alt}
@@ -283,7 +283,7 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
           </div>
           <div className={`lg:col-span-5 ${block.reverse ? "lg:order-1" : "lg:col-start-8"}`}>
             {img && (
-              <figure className="relative mb-8 aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
+              <figure className="bmk-cut relative mb-8 aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
                 <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className={`object-cover ${img.top ? "object-top" : ""}`} />
               </figure>
             )}
