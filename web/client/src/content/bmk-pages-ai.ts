@@ -4,11 +4,13 @@ import { marketStats, statsFootnote } from "./market-stats";
 export const aiPages: Record<string, BmkPageContent> = {
   ai: {
     id: "ai",
+    style: "data",
     path: "/ai",
     metaTitle: "AI and automation | Practical AI that earns its keep | bmkrs",
     metaDescription:
       "bmkrs builds practical AI: assistants, agents, automation and AI features in your products, designed so the cost per outcome makes sense and the work stays governed.",
     hero: {
+      visual: "readout",
       code: "BMK 04",
       eyebrow: "AI and automation",
       title: "AI that earns",
@@ -26,16 +28,8 @@ export const aiPages: Record<string, BmkPageContent> = {
     },
     blocks: [
       {
-        type: "stats",
-        code: "§ 01",
-        eyebrow: "Why most AI stalls",
-        title: "Trying AI is easy. Getting paid for it isn't.",
-        lead: "The research keeps saying the same thing: the problem is rarely the model. It's picking the wrong job, skipping the integration work and not measuring what comes back.",
-        items: [marketStats.valueGap, marketStats.pilotToProduction, marketStats.agentsCancelled],
-        footnote: statsFootnote,
-      },
-      {
         type: "grid",
+        layout: "list",
         code: "§ 02",
         eyebrow: "What we build",
         title: "Six places AI usually pays for itself.",
@@ -133,11 +127,13 @@ export const aiPages: Record<string, BmkPageContent> = {
 
   "ai-tokenomics": {
     id: "ai-tokenomics",
+    style: "data",
     path: "/ai/tokenomics",
     metaTitle: "AI tokenomics | Cut AI and LLM token costs | bmkrs",
     metaDescription:
       "AI tokenomics from bmkrs: measure the cost per outcome of your AI, cut LLM token spend with model routing, caching and leaner prompts, and set budgets that hold.",
     hero: {
+      visual: "costBars",
       code: "BMK 05",
       eyebrow: "AI tokenomics",
       title: "AI tokenomics.",
@@ -313,11 +309,13 @@ export const aiPages: Record<string, BmkPageContent> = {
 
   "ai-embernest": {
     id: "ai-embernest",
+    style: "data",
     path: "/ai/embernest",
     metaTitle: "EmberNest with bmkrs | Governed AI-assisted delivery",
     metaDescription:
       "EmberNest is the governed delivery layer for AI-assisted software development. bmkrs helps teams set it up, assess their codebase and turn improvements into scoped, approved, evidenced work.",
     hero: {
+      visual: "pipeline",
       code: "BMK / EMBERNEST",
       eyebrow: "Governed AI delivery",
       title: "Speed from AI.",

@@ -200,11 +200,13 @@ export const companyPages: Record<string, BmkPageContent> = {
   /* ------------------------------ COMPANY ----------------------------- */
   about: {
     id: "about",
+    style: "people",
     path: "/about",
     metaTitle: "About bmkrs | The people behind the studio",
     metaDescription:
       "Meet the bmkrs team: Claire, Duncan, Marcelo, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
     hero: {
+      visual: "team",
       code: "BMK / ABOUT",
       eyebrow: "About us",
       title: "We're makers.",
@@ -233,29 +235,6 @@ export const companyPages: Record<string, BmkPageContent> = {
         type: "statement",
         text: "Most consultancies were built for one type of organisation.",
         accent: "We weren't.",
-      },
-      {
-        type: "grid",
-        code: "§ 02",
-        eyebrow: "Who we're built for",
-        title: "Two kinds of client. One way of working.",
-        cols: 2,
-        items: [
-          { title: "Programmes with rules to keep", body: "A delivery director at a utility, a bank or a public body who wants AI and modern delivery without losing programme governance. Stage gates, PMO reporting and contract structures are non-negotiable, and we treat them as part of the design, not obstacles.", href: "/services/delivery" },
-          { title: "Founders and growing businesses", body: "A founder or a growing team who needs a brand, a product or a platform that actually converts, built quickly by people who have run products of their own.", href: "/for/founders" },
-        ],
-      },
-      {
-        type: "steps",
-        code: "§ 03",
-        eyebrow: "How an engagement runs",
-        title: "Assess. Build. Hand over.",
-        lead: "Whatever the size of the work, it runs through the same three phases, with outputs and a success measure agreed before each one starts.",
-        items: [
-          { title: "Assess", body: "We start by understanding what's actually there. Before we build anything we look at what exists: for AI and delivery work, readiness, governance and capability; for growth work, how the site, product and channels are performing and where people drop off." },
-          { title: "Build", body: "With you, not for you. We work inside your team, your tools and your constraints, not in a parallel workstream that disappears at the end of the contract. You see working progress every fortnight." },
-          { title: "Hand over", body: "So you don't need us again. The measure of a good engagement is whether your team can own it a year later. Every one ends with documentation, training and a clean handover." },
-        ],
       },
       {
         type: "people",
@@ -299,6 +278,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       },
       {
         type: "grid",
+        layout: "list",
         code: "§ 05",
         eyebrow: "What we believe",
         title: "Eight rules we work by.",
@@ -508,11 +488,13 @@ export const companyPages: Record<string, BmkPageContent> = {
   /* -------------------------------- WORK ------------------------------ */
   "our-work": {
     id: "our-work",
+    style: "portfolio",
     path: "/our-work",
     metaTitle: "Our work | Products we've made and run | bmkrs",
     metaDescription:
       "Products bmkrs has designed, built and runs, including EmberNest, Viralyz, FreelanceNearMe and OneScope, plus programmes our team has led.",
     hero: {
+      visual: "mosaic",
       code: "BMK / WORK",
       eyebrow: "What we've made",
       title: "Our work",
@@ -695,6 +677,7 @@ export const companyPages: Record<string, BmkPageContent> = {
 
   "case-studies": {
     id: "case-studies",
+    style: "portfolio",
     path: "/case-studies",
     metaTitle: "Track record | bmkrs",
     metaDescription:
