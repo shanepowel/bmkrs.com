@@ -66,6 +66,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
     blocks: [
       {
         type: "grid",
+        layout: "list",
         code: "§ 01",
         eyebrow: "Capabilities",
         title: "What we make.",

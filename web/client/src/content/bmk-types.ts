@@ -66,6 +66,8 @@ export type BmkBlock =
       title: string;
       lead?: string;
       cols?: 2 | 3;
+      /** "list" shows full-width rows that read top to bottom, for menus of pages and longer lists. */
+      layout?: "cards" | "list";
       items: BmkGridItem[];
     }
   | {

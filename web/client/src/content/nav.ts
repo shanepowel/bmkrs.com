@@ -10,8 +10,8 @@ export type NavMenu = {
   label: string;
   /** A plain link in the bar, with no dropdown. */
   href?: string;
-  /** Extra paths that should light this tab up, e.g. "/our-work" for its case studies. */
-  activePrefix?: string;
+  /** Paths that light this tab up, including every page beneath them. */
+  activePrefix?: string | string[];
   width?: string;
   align?: "center" | "right";
   items?: NavItem[];
@@ -73,38 +73,56 @@ export const studioFooterItems: NavItem[] = [
 ];
 
 /**
- * Every dropdown uses the same compact style: single-line links, with titled columns where a
- * menu has more than one group. Descriptions and codes stay in the data for other uses.
+ * The header is five plain links, no dropdowns. Each section's own pages are reached
+ * from the section bar on its pages (sectionNavs below), so the header stays simple
+ * and every hub page does the job a dropdown used to.
  */
 export const navMenus: NavMenu[] = [
+  { id: "services", label: "Services", href: "/services", activePrefix: ["/services", "/for"] },
+  { id: "ai", label: "AI", href: "/ai", activePrefix: "/ai" },
+  { id: "work", label: "Work", href: "/our-work", activePrefix: ["/our-work", "/case-studies"] },
+  { id: "insights", label: "Insights", href: "/insights", activePrefix: "/insights" },
+  { id: "about", label: "About", href: "/about", activePrefix: ["/about", "/how-we-work", "/careers", "/press"] },
+];
+
+/** The section bar shown under the hero on every page in a section. */
+export type SectionNav = { id: string; label: string; groups: { title?: string; items: { name: string; href: string }[] }[] };
+
+export const sectionNavs: SectionNav[] = [
   {
     id: "services",
     label: "Services",
-    width: "md:w-[620px]",
-    align: "center",
-    sections: [
-      { title: "What we make", items: servicesFooterItems },
-      { title: "Ways to start", items: engagementItems },
-      { title: "Who it's for", items: audienceItems },
+    groups: [
+      { items: [{ name: "Overview", href: "/services" }, ...serviceItems.map(({ name, href }) => ({ name, href }))] },
+      { title: "Ways to start", items: engagementItems.map(({ name, href }) => ({ name: name.split(" · ")[0], href })) },
     ],
+  },
+  {
+    id: "audiences",
+    label: "Who we work with",
+    groups: [{ title: "Who we work with", items: audienceItems.map(({ name, href }) => ({ name, href })) }],
   },
   {
     id: "ai",
     label: "AI",
-    width: "md:w-[240px]",
-    align: "center",
-    items: aiItems,
+    groups: [{ items: [{ name: "Overview", href: "/ai" }, { name: "AI tokenomics", href: "/ai/tokenomics" }, { name: "EmberNest", href: "/ai/embernest" }] }],
   },
-  { id: "work", label: "Work", href: "/our-work", activePrefix: "/our-work" },
-  { id: "insights", label: "Insights", href: "/insights", activePrefix: "/insights" },
   {
     id: "about",
     label: "About",
-    width: "md:w-[220px]",
-    align: "right",
-    items: aboutItems,
+    groups: [{ items: aboutItems.map(({ name, href }) => ({ name, href })) }],
+  },
+  {
+    id: "work",
+    label: "Work",
+    groups: [{ items: [{ name: "What we've made", href: "/our-work" }, { name: "Track record", href: "/case-studies" }] }],
   },
 ];
+
+/** The section bar for a path, if the path sits in a section. */
+export function sectionNavFor(pathname: string): SectionNav | undefined {
+  return sectionNavs.find((s) => s.groups.some((g) => g.items.some((i) => i.href === pathname || (i.href !== "/" && pathname.startsWith(`${i.href}/`)))));
+}
 
 /** Every path a menu links to, so a tab lights up on any page inside it. */
 export function menuPaths(menu: NavMenu): string[] {
@@ -116,7 +134,8 @@ export function menuPaths(menu: NavMenu): string[] {
 }
 
 export function isMenuActive(menu: NavMenu, pathname: string): boolean {
-  if (menu.activePrefix && (pathname === menu.activePrefix || pathname.startsWith(`${menu.activePrefix}/`))) return true;
+  const prefixes = menu.activePrefix ? ([] as string[]).concat(menu.activePrefix) : [];
+  if (prefixes.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return true;
   return menuPaths(menu).includes(pathname);
 }
 

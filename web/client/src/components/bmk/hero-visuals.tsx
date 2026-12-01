@@ -171,11 +171,11 @@ function TeamIndex({ visible, people }: { visible: boolean; people: BmkPerson[] 
 function Mosaic({ visible }: { visible: boolean }) {
   const shots = [
     { src: shotPsl, alt: "Podcast Studio London website", cls: "left-0 top-0 w-[72%] z-10" },
-    { src: shotKaizened, alt: "Kaizen Ed website", cls: "right-0 top-[22%] w-[62%] z-20" },
-    { src: shotEmbernest, alt: "EmberNest website", cls: "bottom-0 left-[12%] w-[58%] z-30" },
+    { src: shotKaizened, alt: "Kaizen Ed website", cls: "right-0 top-[20%] w-[62%] z-20" },
+    { src: shotEmbernest, alt: "EmberNest website", cls: "top-[46%] left-[10%] w-[58%] z-30" },
   ];
   return (
-    <div className="relative h-[300px] sm:h-[380px] lg:h-[460px]">
+    <div className="relative h-[250px] sm:h-[380px] lg:h-[460px]">
       {shots.map((s, i) => (
         <figure
           key={s.alt}

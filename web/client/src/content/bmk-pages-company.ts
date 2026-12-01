@@ -237,29 +237,6 @@ export const companyPages: Record<string, BmkPageContent> = {
         accent: "We weren't.",
       },
       {
-        type: "grid",
-        code: "§ 02",
-        eyebrow: "Who we're built for",
-        title: "Two kinds of client. One way of working.",
-        cols: 2,
-        items: [
-          { title: "Programmes with rules to keep", body: "A delivery director at a utility, a bank or a public body who wants AI and modern delivery without losing programme governance. Stage gates, PMO reporting and contract structures are non-negotiable, and we treat them as part of the design, not obstacles.", href: "/services/delivery" },
-          { title: "Founders and growing businesses", body: "A founder or a growing team who needs a brand, a product or a platform that actually converts, built quickly by people who have run products of their own.", href: "/for/founders" },
-        ],
-      },
-      {
-        type: "steps",
-        code: "§ 03",
-        eyebrow: "How an engagement runs",
-        title: "Assess. Build. Hand over.",
-        lead: "Whatever the size of the work, it runs through the same three phases, with outputs and a success measure agreed before each one starts.",
-        items: [
-          { title: "Assess", body: "We start by understanding what's actually there. Before we build anything we look at what exists: for AI and delivery work, readiness, governance and capability; for growth work, how the site, product and channels are performing and where people drop off." },
-          { title: "Build", body: "With you, not for you. We work inside your team, your tools and your constraints, not in a parallel workstream that disappears at the end of the contract. You see working progress every fortnight." },
-          { title: "Hand over", body: "So you don't need us again. The measure of a good engagement is whether your team can own it a year later. Every one ends with documentation, training and a clean handover." },
-        ],
-      },
-      {
         type: "people",
         code: "§ 04",
         eyebrow: "The people",
@@ -301,6 +278,7 @@ export const companyPages: Record<string, BmkPageContent> = {
       },
       {
         type: "grid",
+        layout: "list",
         code: "§ 05",
         eyebrow: "What we believe",
         title: "Eight rules we work by.",

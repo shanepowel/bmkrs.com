@@ -11,6 +11,7 @@ import { Corners, SectionHead, SnapLine, revealStyle } from "./primitives";
 import { BmkCard, BmkFaq, SpecTags } from "./ui";
 import { StatGrid } from "./stat-grid";
 import { HeroVisual } from "./hero-visuals";
+import { SectionNav } from "./section-nav";
 import type { BmkPerson } from "@/content/bmk-types";
 
 import imgVr from "@assets/56_1760470571209.webp";
@@ -175,8 +176,54 @@ function Hero({ hero, people }: { hero: BmkPageContent["hero"]; people?: BmkPers
 
 /* ------------------------------------------------------------------ */
 
+/** Full-width rows: number, title and one line, then the link. Reads like a contents page. */
+function ListGridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>; alt: boolean }) {
+  const [ref, visible] = useReveal();
+  return (
+    <section ref={ref} className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
+      <Container>
+        <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
+        <ul className="border-t border-white/10">
+          {block.items.map((item, i) => {
+            const row = (
+              <>
+                <span className="font-mono text-xs tracking-[0.14em] text-white/50 sm:pt-2">{String(i + 1).padStart(2, "0")}</span>
+                <span className="min-w-0">
+                  <span className="block font-display text-2xl font-extrabold tracking-[-0.015em] [font-stretch:112%] transition-colors group-hover:text-[#F85C70] lg:text-3xl">
+                    {item.title}
+                  </span>
+                  <span className="mt-2 block max-w-2xl text-base leading-relaxed text-white/75">{item.body}</span>
+                  {item.tags?.length ? <SpecTags tags={item.tags} className="mt-4" /> : null}
+                </span>
+                {item.href && (
+                  <span aria-hidden className="hidden h-11 w-11 shrink-0 items-center justify-center border border-white/20 transition-all group-hover:border-[#F85C70] group-hover:bg-[#F85C70] sm:flex">
+                    {item.external ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                  </span>
+                )}
+              </>
+            );
+            const cls = "group grid grid-cols-1 gap-3 py-7 sm:grid-cols-[3rem_1fr_auto] sm:items-start sm:gap-6 lg:py-8";
+            return (
+              <li key={item.title} className="border-b border-white/10" style={revealStyle(visible, i * 0.04)}>
+                {item.href ? (
+                  <SmartLink href={item.href} external={item.external} className={cls}>
+                    {row}
+                  </SmartLink>
+                ) : (
+                  <div className={cls}>{row}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
 function GridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>; alt: boolean }) {
   const [ref, visible] = useReveal();
+  if (block.layout === "list") return <ListGridBlock block={block} alt={alt} />;
   const cols = block.cols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   // When any card has a thumbnail, every card gets the same image area so the row stays even.
   const withThumbs = block.items.some((item) => item.image);
@@ -279,7 +326,7 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
           <SnapLine className="flex-1" />
         </div>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-          <div className={`lg:col-span-6 ${block.reverse ? "lg:order-2 lg:col-start-7" : ""}`}>
+          <div className={`${img ? "lg:col-span-6" : "lg:col-span-9"} ${block.reverse && img ? "lg:order-2 lg:col-start-7" : ""}`}>
             <Eyebrow className="mb-4">{block.eyebrow}</Eyebrow>
             <Text variant="h2" tone="white" className="text-3xl md:text-4xl lg:text-[2.6rem]">
               {block.title}
@@ -289,22 +336,15 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
                 {p}
               </Text>
             ))}
-          </div>
-          <div className={`lg:col-span-5 ${block.reverse ? "lg:order-1" : "lg:col-start-8"}`}>
-            {img && (
-              <figure className="bmk-cut relative mb-8 aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
-                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className={`object-cover ${img.top ? "object-top" : ""}`} />
-              </figure>
-            )}
             {block.list && (
-              <div className="border border-white/10 p-7">
+              <div className="mt-9 border-t border-white/10 pt-7">
                 {block.listTitle && (
-                  <p className="mb-4 font-mono text-xs uppercase tracking-[0.14em] text-white/60">{block.listTitle}</p>
+                  <p className="mb-5 font-mono text-xs uppercase tracking-[0.14em] text-white/60">{block.listTitle}</p>
                 )}
-                <ul className="space-y-3">
+                <ul className={`grid grid-cols-1 gap-x-8 gap-y-3 ${img ? "" : "sm:grid-cols-2"}`}>
                   {block.list.map((l) => (
-                    <li key={l} className="flex items-start gap-3 text-sm text-white/85">
-                      <span className="mt-2.5 h-px w-4 shrink-0 bg-[#F85C70]" aria-hidden />
+                    <li key={l} className="flex items-start gap-3 text-base text-white/85">
+                      <span className="mt-[0.6rem] h-px w-4 shrink-0 bg-[#F85C70]" aria-hidden />
                       {l}
                     </li>
                   ))}
@@ -312,6 +352,13 @@ function SplitBlock({ block, alt }: { block: Extract<BmkBlock, { type: "split" }
               </div>
             )}
           </div>
+          {img && (
+            <div className={`lg:col-span-5 ${block.reverse ? "lg:order-1" : "lg:col-start-8"}`}>
+              <figure className="bmk-cut relative aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-[4/3] lg:max-h-none">
+                <Image src={img.src} alt={img.alt} fill sizes="(max-width: 1024px) 100vw, 40vw" className={`object-cover ${img.top ? "object-top" : ""}`} />
+              </figure>
+            </div>
+          )}
         </div>
       </Container>
     </section>
@@ -329,19 +376,19 @@ function LedgerBlock({ block, alt }: { block: Extract<BmkBlock, { type: "ledger"
               <span className="font-mono text-xs tracking-[0.14em] text-white/60 sm:col-span-1">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <div className="sm:col-span-7">
+              <div className="sm:col-span-11">
                 <h3 className="font-display text-xl font-extrabold tracking-[-0.01em] [font-stretch:112%] transition-colors group-hover:text-[#F85C70] lg:text-2xl">
                   {r.title}
                 </h3>
-                <Text variant="small" tone="white-70" className="mt-2">
+                <Text variant="body" tone="white-75" className="mt-2 max-w-2xl">
                   {r.body}
                 </Text>
+                {r.meta && (
+                  <p className="mt-4 inline-flex items-center gap-2 border-l-2 border-[#F85C70] pl-3 font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-[#F85C70]">
+                    {r.meta}
+                  </p>
+                )}
               </div>
-              {r.meta && (
-                <p className="self-center font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-[#F85C70] sm:col-span-4 sm:text-right">
-                  {r.meta}
-                </p>
-              )}
             </li>
           ))}
         </ul>
@@ -373,7 +420,7 @@ function CalloutBlock({ block }: { block: Extract<BmkBlock, { type: "callout" }>
     <section className="border-t border-white/10 py-14 lg:py-16">
       <Container>
         <SmartLink href={block.href} external={block.external} className="group block">
-          <BmkCard className="flex flex-col gap-6 overflow-hidden border-[#F85C70]/40 p-8 lg:flex-row lg:items-center lg:justify-between lg:p-12">
+          <BmkCard className="flex flex-col gap-6 overflow-hidden border-[#F85C70]/40 p-8 lg:p-12">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 opacity-60"
@@ -388,7 +435,7 @@ function CalloutBlock({ block }: { block: Extract<BmkBlock, { type: "callout" }>
               {block.body}
             </Text>
           </div>
-          <span className="relative inline-flex shrink-0 items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] transition-all group-hover:gap-3">
+          <span className="relative inline-flex w-fit shrink-0 items-center gap-2 border border-[#F85C70]/60 px-4 py-3 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] transition-all group-hover:gap-3 group-hover:bg-[#F85C70] group-hover:text-[#181F4F]">
             {block.linkLabel} {block.external ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
           </span>
           </BmkCard>
@@ -646,6 +693,7 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
       />
       <div className="bg-[#181F4F] text-white">
         <Hero hero={page.hero} people={page.blocks.flatMap((b) => (b.type === "people" ? b.items : []))} />
+        <SectionNav />
         {numberSections(page.blocks).map((block, i) => {
           if (block.type !== "callout" && block.type !== "statement") alt = !alt;
           const key = `${block.type}-${i}`;

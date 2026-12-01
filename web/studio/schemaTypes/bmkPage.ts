@@ -58,6 +58,13 @@ export const bmkGrid = defineType({
     defineField({ name: 'lead', title: 'Lead', type: 'text', rows: 2 }),
     defineField({ name: 'cols', title: 'Columns', type: 'number', options: { list: [2, 3] }, initialValue: 3 }),
     defineField({
+      name: 'layout',
+      title: 'Layout',
+      type: 'string',
+      description: 'Cards (default) or a list of full-width rows, which reads better for menus of pages.',
+      options: { list: [{ title: 'Cards', value: 'cards' }, { title: 'List', value: 'list' }], layout: 'radio' },
+    }),
+    defineField({
       name: 'items',
       title: 'Cards',
       type: 'array',

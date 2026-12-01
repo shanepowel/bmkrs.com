@@ -28,16 +28,8 @@ export const aiPages: Record<string, BmkPageContent> = {
     },
     blocks: [
       {
-        type: "stats",
-        code: "§ 01",
-        eyebrow: "Why most AI stalls",
-        title: "Trying AI is easy. Getting paid for it isn't.",
-        lead: "The research keeps saying the same thing: the problem is rarely the model. It's picking the wrong job, skipping the integration work and not measuring what comes back.",
-        items: [marketStats.valueGap, marketStats.pilotToProduction, marketStats.agentsCancelled],
-        footnote: statsFootnote,
-      },
-      {
         type: "grid",
+        layout: "list",
         code: "§ 02",
         eyebrow: "What we build",
         title: "Six places AI usually pays for itself.",
