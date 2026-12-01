@@ -4,11 +4,13 @@ import { marketStats, statsFootnote } from "./market-stats";
 export const aiPages: Record<string, BmkPageContent> = {
   ai: {
     id: "ai",
+    style: "data",
     path: "/ai",
     metaTitle: "AI and automation | Practical AI that earns its keep | bmkrs",
     metaDescription:
       "bmkrs builds practical AI: assistants, agents, automation and AI features in your products, designed so the cost per outcome makes sense and the work stays governed.",
     hero: {
+      visual: "readout",
       code: "BMK 04",
       eyebrow: "AI and automation",
       title: "AI that earns",
@@ -133,11 +135,13 @@ export const aiPages: Record<string, BmkPageContent> = {
 
   "ai-tokenomics": {
     id: "ai-tokenomics",
+    style: "data",
     path: "/ai/tokenomics",
     metaTitle: "AI tokenomics | Cut AI and LLM token costs | bmkrs",
     metaDescription:
       "AI tokenomics from bmkrs: measure the cost per outcome of your AI, cut LLM token spend with model routing, caching and leaner prompts, and set budgets that hold.",
     hero: {
+      visual: "costBars",
       code: "BMK 05",
       eyebrow: "AI tokenomics",
       title: "AI tokenomics.",
@@ -313,11 +317,13 @@ export const aiPages: Record<string, BmkPageContent> = {
 
   "ai-embernest": {
     id: "ai-embernest",
+    style: "data",
     path: "/ai/embernest",
     metaTitle: "EmberNest with bmkrs | Governed AI-assisted delivery",
     metaDescription:
       "EmberNest is the governed delivery layer for AI-assisted software development. bmkrs helps teams set it up, assess their codebase and turn improvements into scoped, approved, evidenced work.",
     hero: {
+      visual: "pipeline",
       code: "BMK / EMBERNEST",
       eyebrow: "Governed AI delivery",
       title: "Speed from AI.",

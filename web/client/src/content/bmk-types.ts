@@ -134,8 +134,19 @@ export type BmkBlock =
       note?: string;
     };
 
+/**
+ * How a page looks, so pages are not all the same template.
+ * data: AI pages, led by figures and charts. people: About, led by the team.
+ * portfolio: services and work, led by screenshots of real work.
+ */
+export type BmkPageStyle = "data" | "people" | "portfolio";
+
+/** A drawn hero visual that replaces the photo. */
+export type BmkHeroVisual = "readout" | "costBars" | "pipeline" | "team" | "mosaic";
+
 export interface BmkPageContent {
   id: string;
+  style?: BmkPageStyle;
   path: string;
   metaTitle: string;
   metaDescription: string;
@@ -146,6 +157,8 @@ export interface BmkPageContent {
     accent?: string;
     lead: string;
     image?: BmkImageKey;
+    /** Shown instead of the image when set. */
+    visual?: BmkHeroVisual;
     figLabel?: string;
     primaryCta?: { label: string; href: string };
     secondaryCta?: { label: string; href: string; external?: boolean };

@@ -1316,3 +1316,34 @@ select:focus {
   .bmk-cut { --cut: 18px; }
   .bmk-cut-lg { --cut: 28px; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Paper: the light section tone. Flips the dark-first components to   */
+/* navy-on-chalk so pages get light and dark beats without new markup. */
+/* .bmk-dark marks an island inside paper that stays dark (e.g. image  */
+/* overlays).                                                          */
+/* ------------------------------------------------------------------ */
+.bmk-paper {
+  --coral-text: #C23A4F;
+  background-color: #F4F1EA;
+  color: #181F4F;
+  background-image:
+    linear-gradient(rgba(24, 31, 79, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24, 31, 79, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+.bmk-paper :where(.text-white):not(.bmk-dark *) { color: #181F4F; }
+.bmk-paper :where([class*="text-white/"]):not(.bmk-dark *) { color: rgba(24, 31, 79, 0.78); }
+.bmk-paper :where(.text-\[\#F85C70\]):not(.bmk-dark *) { color: #C23A4F; }
+.bmk-paper :where([class*="border-white"], .bmk-tile):not(.bmk-dark, .bmk-dark *) { border-color: rgba(24, 31, 79, 0.16); }
+.bmk-paper :where([class*="bg-white/"]):not(.bmk-dark *) { background-color: rgba(24, 31, 79, 0.04); }
+.bmk-paper :where(.bg-\[\#181F4F\], .bg-\[\#10153a\], .bg-\[\#141a44\]):not(.bmk-dark, .bmk-dark *) { background-color: #FBF9F5; }
+.bmk-paper .bmk-dark { color: #fff; }
+
+/* Keyboard focus on snap-cut links: the global ring sits outside the box and the
+   clip-path would hide it, so draw it inside instead. */
+.bmk-cut:focus-visible {
+  outline: 3px solid #F85C70 !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 6px rgba(24, 31, 79, 0.85) !important;
+}

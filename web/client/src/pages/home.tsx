@@ -3,21 +3,17 @@
 import { memo } from "react";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useReveal } from "@/hooks/use-intersection-observer";
 import { AmpButton, Container, Eyebrow, PageShell, Text } from "@/components/system";
 import { BmkCard } from "@/components/bmk/ui";
-import { Corners, SectionHead, SnapLine, revealStyle } from "@/components/bmk/primitives";
+import { Corners, SectionHead, revealStyle } from "@/components/bmk/primitives";
 import { StatGrid } from "@/components/bmk/stat-grid";
 import { marketStats, statsFootnote } from "@/content/market-stats";
 
 import shotEmbernestMobile from "@assets/work/embernest-mobile.webp";
 import shotKaizenedMobile from "@assets/work/kaizened-mobile.webp";
 import shotPslMobile from "@assets/work/psl-mobile.webp";
-import shotEmbernest from "@assets/work/embernest-desktop.webp";
-import shotViralyz from "@assets/work/viralyz-desktop.webp";
-import shotFnm from "@assets/work/fnm-desktop.webp";
-import imgMesh from "@assets/52_1760470651176.webp";
 import imgWorkshop from "@assets/68_1760470836673.webp";
 import shotPslDesktop from "@assets/work/psl-desktop.webp";
 import shotKaizenedDesktop from "@assets/work/kaizened-desktop.webp";
@@ -44,40 +40,6 @@ const proofSectors = ["Online retail", "Energy", "Housebuilding", "Media and adv
 const proofNamed = ["Podcast Studio London", "Kaizen Ed"];
 const proofPromises = ["WCAG 2.2 AA as standard", "You own the code and accounts", "UK based, remote-first"];
 
-const ownProducts = [
-  {
-    code: "MADE 01",
-    name: "EmberNest",
-    shot: shotEmbernest,
-    kind: "AI delivery",
-    body: "The governed delivery layer for AI-assisted software development. It assesses a codebase and turns improvements into scoped, approved and evidenced work.",
-    href: "https://embernest.ai",
-  },
-  {
-    code: "MADE 02",
-    name: "Viralyz",
-    shot: shotViralyz,
-    kind: "Creator tools",
-    body: "Scores short-form video and ad creative before it goes live, so creators and brands know what will land and why.",
-    href: "https://viralyz.com",
-  },
-  {
-    code: "MADE 03",
-    name: "FreelanceNearMe",
-    shot: shotFnm,
-    display: <>Freelance<wbr />NearMe</>,
-    kind: "Marketplace",
-    body: "Connects people with local freelancers across the UK and beyond. Now being rebuilt as a proper SaaS platform.",
-    href: "https://freelancenearme.com",
-  },
-  {
-    code: "MADE 04",
-    name: "OneScope",
-    kind: "Fintech",
-    body: "Portfolio tracking, insights and risk controls for people who trade crypto across several exchanges.",
-    href: "https://onescope.io",
-  },
-];
 
 const landscape = [
   marketStats.valueGap,
@@ -119,39 +81,7 @@ const gaps = [
   },
 ];
 
-const offers = [
-  {
-    code: "MK 01",
-    name: "Sprint",
-    href: "/services/sprint",
-    duration: "2 weeks",
-    body: "From a loose idea to something you can click, test and put in front of your board. Brand direction, product shape and a working prototype.",
-    youGet: ["Clickable prototype", "Brand direction", "Build plan and costs"],
-  },
-  {
-    code: "MK 02",
-    name: "Build",
-    href: "/services/build",
-    duration: "6 to 12 weeks",
-    body: "We design, engineer and launch the first real version: an AI tool, a product, a website or a brand, live and in the hands of real users, with its running costs known.",
-    youGet: ["Live product or site", "Design system", "Handover your team can run"],
-  },
-  {
-    code: "MK 03",
-    name: "Crew",
-    href: "/services/crew",
-    duration: "Monthly",
-    body: "A small senior team that keeps shipping after launch. Product, design, engineering and growth on a steady monthly rhythm.",
-    youGet: ["Fortnightly releases", "Growth experiments", "One accountable lead"],
-  },
-];
 
-const trackRecord = [
-  { client: "Online wine retailer", what: "Customer website rebuilt on React and Node across several agencies.", result: "Faster checkout, 20% more sales" },
-  { client: "UK energy supplier", what: "A new payments platform with a better customer experience.", result: "£250k a year saved, 38% fewer payment errors" },
-  { client: "National housebuilder", what: "Photoreal AI that lets buyers place catalogue furniture into any room.", result: "AI in the sales journey" },
-  { client: "Global outdoor advertising group", what: "A new advertising platform built end to end and wired into Google analytics.", result: "Full lifecycle, one team" },
-];
 
 /* ------------------------------------------------------------------ */
 /* Small building blocks                                               */
@@ -159,18 +89,13 @@ const trackRecord = [
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 
-const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomeProps) {
-  const short = variant === "short";
-  /** Section numbers follow the sections actually shown, so the short version has no gaps. */
-  const codes = short
-    ? { picture: "§ 01", gaps: "§ 02", offers: "§ 03", made: "", record: "§ 04" }
-    : { picture: "§ 01", gaps: "§ 02", offers: "§ 03", made: "§ 04", record: "§ 05" };
+const Home = memo(function Home({ variant = "full" }: HomeProps) {
+  /** The full and /home-short versions are now the same lean page; variant is kept so the test route still builds. */
+  void variant;
+  const codes = { picture: "§ 01", gaps: "§ 02" };
   const [heroRef, heroVisible] = useReveal(0.05);
   const [statsRef, statsVisible] = useReveal();
   const [gapsRef, gapsVisible] = useReveal();
-  const [madeRef, madeVisible] = useReveal();
-  const [offersRef, offersVisible] = useReveal();
-  const [recordRef, recordVisible] = useReveal();
   const [ctaRef, ctaVisible] = useReveal();
 
   return (
@@ -282,7 +207,7 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
         </section>
 
         {/* ===================== THE PICTURE RIGHT NOW ===================== */}
-        <section id="picture" ref={statsRef} className="border-b border-white/10 bg-[#141a44] py-20 lg:py-28">
+        <section id="picture" ref={statsRef} className="bmk-paper py-20 lg:py-28">
           <Container>
             <SectionHead
               code={codes.picture}
@@ -325,196 +250,12 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           </Container>
         </section>
 
-        {/* ======================== THREE WAYS IN ======================= */}
-        <section ref={offersRef} className="border-t border-white/10 bg-[#141a44] py-20 lg:py-28">
-          <Container>
-            <SectionHead
-              code={codes.offers}
-              eyebrow="Three ways to start"
-              title={<>Pick a size. We&apos;ll pick up the tools.</>}
-              lead="Every engagement ends with something you can use, not a report about something you might do."
-            />
-            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {offers.map((o, i) => (
-                <BmkCard
-                  key={o.code}
-                  className="flex flex-col p-8 lg:p-10"
-                  style={revealStyle(offersVisible, i * 0.08)}
-                >
-                  <div className="mb-8 flex items-baseline justify-between font-mono text-xs uppercase tracking-[0.14em]">
-                    <span className="text-white/60">{o.code}</span>
-                    <span className="text-[#F85C70]">{o.duration}</span>
-                  </div>
-                  <h3 className="bmk-outline-text whitespace-nowrap font-display text-5xl font-black uppercase leading-none tracking-[-0.03em] [font-stretch:120%] transition-colors duration-300 group-hover:text-white lg:text-[3.25rem] xl:text-6xl">
-                    {o.name}
-                  </h3>
-                  <Text variant="body" tone="white-75" className="mt-6 flex-1">
-                    {o.body}
-                  </Text>
-                  <div className="mt-8 border-t border-white/10 pt-5">
-                    <p className="mb-3 font-mono text-xs uppercase tracking-[0.14em] text-white/60">You walk away with</p>
-                    <ul className="space-y-2">
-                      {o.youGet.map((g) => (
-                        <li key={g} className="flex items-center gap-3 text-sm text-white/85">
-                          <span className="h-px w-4 bg-[#F85C70]" aria-hidden />
-                          {g}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
-                    <button
-                      type="button"
-                      onClick={() => onOpenConsultation(o.name)}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-[#F85C70] transition-all hover:gap-3"
-                    >
-                      Start a {o.name} <ArrowRight className="h-4 w-4" />
-                    </button>
-                    <Link
-                      href={o.href}
-                      className="text-sm text-white/75 underline-offset-4 hover:text-white hover:underline"
-                    >
-                      How a {o.name} works<span className="sr-only"> ({o.duration})</span>
-                    </Link>
-                  </div>
-                </BmkCard>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {!short && (
-          <>
-        {/* ===================== THINGS WE'VE MADE ===================== */}
-        <section id="made" ref={madeRef} className="border-t border-white/10 py-20 lg:py-28">
-          <Container>
-            <SectionHead
-              code={codes.made}
-              eyebrow="On the bench"
-              title={<>We build our own products too.</>}
-              lead="The best way to stay sharp is to have skin in the game. These are ours: designed, built and run by the same people who work on yours, so we live with the same costs and trade-offs you do."
-            />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {ownProducts.map((p, i) => {
-                const inner = (
-                  <BmkCard
-                    className="flex h-full flex-col p-7 lg:p-8"
-                    style={revealStyle(madeVisible, i * 0.08)}
-                  >
-                    <div className="relative -mx-7 -mt-7 mb-7 aspect-[16/10] overflow-hidden border-b border-white/10 bg-[#10153a] lg:-mx-8 lg:-mt-8">
-                      {"shot" in p && p.shot ? (
-                        <Image
-                          src={p.shot}
-                          alt={`${p.name} website`}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 300px"
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-                        />
-                      ) : (
-                        <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-2xl font-black uppercase text-white/15 [font-stretch:120%]">
-                          {p.name}
-                        </span>
-                      )}
-                    </div>
-                    <div className="mb-6 flex items-center justify-between font-mono text-xs uppercase tracking-[0.14em]">
-                      <span className="text-[#F85C70]">{p.code}</span>
-                      <span className="text-white/60">{p.kind}</span>
-                    </div>
-                    <h3 className="font-display text-2xl font-extrabold tracking-[-0.01em] [font-stretch:110%] lg:text-3xl">
-                      {"display" in p && p.display ? p.display : p.name}
-                    </h3>
-                    <Text variant="small" tone="white-70" className="mt-4 flex-1">
-                      {p.body}
-                    </Text>
-                    <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-colors group-hover:text-[#F85C70]">
-                      {p.href ? (
-                        <>
-                          Visit {p.href.replace("https://", "")} <ArrowUpRight className="h-3.5 w-3.5" />
-                        </>
-                      ) : (
-                        <>Rebuild in progress</>
-                      )}
-                    </span>
-                  </BmkCard>
-                );
-                return p.href ? (
-                  <a key={p.name} href={p.href} target="_blank" rel="noopener noreferrer" className="group block">
-                    {inner}
-                  </a>
-                ) : (
-                  <div key={p.name} className="group">
-                    {inner}
-                  </div>
-                );
-              })}
-            </div>
-          </Container>
-        </section>
-
-          </>
-        )}
-
-        {/* ======================== TRACK RECORD ======================== */}
-        <section ref={recordRef} className="border-t border-white/10 py-20 lg:py-28">
-          <Container>
-            <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div className="mb-8 flex items-center gap-4">
-                  <span className="font-mono text-xs tracking-[0.12em] text-white/60">{codes.record}</span>
-                  <SnapLine className="flex-1" />
-                </div>
-                <Eyebrow className="mb-4">Where we&apos;ve shipped before</Eyebrow>
-                <Text variant="h2" tone="white" className="text-3xl md:text-4xl lg:text-5xl">
-                  Big programmes, live and proven.
-                </Text>
-                <Text variant="lead" tone="white-70" className="mt-5">
-                  Before bmkrs, people on this team led delivery for well-known names in
-                  retail, energy, housebuilding and media. Different sectors, same habit: get it
-                  built, get it live, prove it worked.
-                </Text>
-                <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden lg:block">
-                  <Image src={imgMesh} alt="Abstract violet data mesh" fill sizes="40vw" className="object-cover" />
-                </div>
-              </div>
-              <div className="lg:col-span-7">
-                <ul className="border-t border-white/10">
-                  {trackRecord.map((r, i) => (
-                    <li
-                      key={r.client}
-                      className="group grid grid-cols-1 gap-3 border-b border-white/10 py-8 sm:grid-cols-12 sm:gap-6"
-                      style={revealStyle(recordVisible, i * 0.08)}
-                    >
-                      <span className="font-mono text-xs tracking-[0.14em] text-white/60 sm:col-span-1">
-                        0{i + 1}
-                      </span>
-                      <div className="sm:col-span-6">
-                        <h3 className="font-display text-2xl font-extrabold tracking-[-0.01em] [font-stretch:112%] transition-colors group-hover:text-[#F85C70]">
-                          {r.client}
-                        </h3>
-                        <Text variant="small" tone="white-70" className="mt-2">
-                          {r.what}
-                        </Text>
-                      </div>
-                      <p className="self-center font-mono text-xs uppercase leading-relaxed tracking-[0.1em] text-[#F85C70] sm:col-span-5 sm:text-right">
-                        {r.result}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">
-                  Programmes led by members of the bmkrs team in previous roles.
-                </p>
-              </div>
-            </div>
-          </Container>
-        </section>
-
         {/* ======================== SEE THE WORK ======================== */}
-        <section className="border-t border-white/10 py-16 lg:py-20">
+        <section className="bmk-paper py-16 lg:py-24">
           <Container>
             <Link
               href="/our-work"
-              className="bmk-cut bmk-cut-lg group relative block h-[320px] overflow-hidden sm:h-[380px] lg:h-[440px]"
+              className="bmk-dark bmk-cut bmk-cut-lg group relative block h-[320px] overflow-hidden sm:h-[380px] lg:h-[440px]"
               data-testid="link-see-the-work"
             >
               <div className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2">
@@ -529,7 +270,7 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-7 sm:flex-row sm:items-end sm:justify-between lg:p-12">
                 <div>
                   <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">Our work</p>
-                  <p className="mt-3 font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-[-0.02em] [font-stretch:115%] lg:text-5xl">
+                  <p className="mt-3 font-display text-3xl font-extrabold leading-[1] tracking-[-0.02em] text-white [font-stretch:115%] lg:text-5xl">
                     See what we&apos;ve made
                   </p>
                   <p className="mt-3 max-w-md text-base text-white/80">
@@ -590,7 +331,7 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
             <div style={revealStyle(ctaVisible)}>
               <Eyebrow className="mb-8">Got an idea, or an AI pilot that&apos;s stuck?</Eyebrow>
               {/* Sized below the home h1, and never broken mid-word on a phone */}
-              <h2 className="font-display text-[clamp(1.6rem,7.6vw,4rem)] font-black uppercase leading-[0.9] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
+              <h2 className="font-display text-[clamp(1.6rem,7.6vw,4rem)] font-black leading-[0.9] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
                 <span className="bmk-outline-text block">Let&apos;s build</span>
                 <span className="block text-[#F85C70]">something.</span>
               </h2>

@@ -282,6 +282,18 @@ export const bmkPage = defineType({
       validation: (r) => r.required(),
     }),
     defineField({ name: 'path', title: 'URL path', type: 'string', readOnly: true }),
+    defineField({
+      name: 'style',
+      title: 'Page style',
+      type: 'string',
+      group: 'hero',
+      description: 'Leave empty to use the style set in code.',
+      options: { list: [
+        { title: 'Data (AI pages: figures and charts)', value: 'data' },
+        { title: 'People (About: led by the team)', value: 'people' },
+        { title: 'Portfolio (services and work: screenshots)', value: 'portfolio' },
+      ] },
+    }),
     defineField({ name: 'metaTitle', title: 'Meta title', type: 'string', group: 'seo' }),
     defineField({ name: 'metaDescription', title: 'Meta description', type: 'text', rows: 3, group: 'seo' }),
     defineField({
@@ -296,6 +308,13 @@ export const bmkPage = defineType({
         defineField({ name: 'accent', title: 'Coral second line', type: 'string' }),
         defineField({ name: 'lead', title: 'Lead', type: 'text', rows: 3 }),
         imageKey('image'),
+        defineField({
+          name: 'visual',
+          title: 'Drawn visual (replaces the image)',
+          type: 'string',
+          description: 'Leave empty to use the visual set in code, if any.',
+          options: { list: ['readout', 'costBars', 'pipeline', 'team', 'mosaic'] },
+        }),
         defineField({ name: 'figLabel', title: 'Image label', type: 'string' }),
         defineField({
           name: 'primaryCta',

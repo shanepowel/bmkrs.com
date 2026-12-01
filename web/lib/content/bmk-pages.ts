@@ -66,6 +66,7 @@ export function fromSanity(doc: Loose): BmkPageContent | null {
     metaTitle: (doc.metaTitle as string) ?? '',
     metaDescription: (doc.metaDescription as string) ?? '',
     hero: clean(doc.hero) as BmkPageContent['hero'],
+    style: (doc.style as BmkPageContent['style']) ?? undefined,
     blocks,
     cta: doc.cta ? (clean(doc.cta) as BmkPageContent['cta']) : undefined,
   };
@@ -79,6 +80,7 @@ export function toSanityDoc(page: BmkPageContent) {
     _type: 'bmkPage',
     pageId: page.id,
     path: page.path,
+    style: page.style,
     metaTitle: page.metaTitle,
     metaDescription: page.metaDescription,
     hero: {
@@ -106,7 +108,13 @@ export function toSanityDoc(page: BmkPageContent) {
 export async function getBmkPage(id: string): Promise<BmkPageContent | null> {
   const doc = await sanityFetch<Loose | null>(BMK_PAGE_QUERY, { id });
   const fromCms = doc ? fromSanity(doc) : null;
-  return fromCms ?? bmkPages[id] ?? null;
+  const bundled = bmkPages[id];
+  if (fromCms && bundled) {
+    // Look and feel are set in code unless an editor has chosen otherwise in Sanity.
+    fromCms.style = fromCms.style ?? bundled.style;
+    fromCms.hero = { ...fromCms.hero, visual: fromCms.hero.visual ?? bundled.hero.visual };
+  }
+  return fromCms ?? bundled ?? null;
 }
 
 export async function getBmkMetadata(id: string): Promise<Metadata> {

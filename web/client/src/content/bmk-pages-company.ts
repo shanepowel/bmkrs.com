@@ -200,11 +200,13 @@ export const companyPages: Record<string, BmkPageContent> = {
   /* ------------------------------ COMPANY ----------------------------- */
   about: {
     id: "about",
+    style: "people",
     path: "/about",
     metaTitle: "About bmkrs | The people behind the studio",
     metaDescription:
       "Meet the bmkrs team: Claire, Duncan, Marcelo, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
     hero: {
+      visual: "team",
       code: "BMK / ABOUT",
       eyebrow: "About us",
       title: "We're makers.",
@@ -508,11 +510,13 @@ export const companyPages: Record<string, BmkPageContent> = {
   /* -------------------------------- WORK ------------------------------ */
   "our-work": {
     id: "our-work",
+    style: "portfolio",
     path: "/our-work",
     metaTitle: "Our work | Products we've made and run | bmkrs",
     metaDescription:
       "Products bmkrs has designed, built and runs, including EmberNest, Viralyz, FreelanceNearMe and OneScope, plus programmes our team has led.",
     hero: {
+      visual: "mosaic",
       code: "BMK / WORK",
       eyebrow: "What we've made",
       title: "Our work",
@@ -695,6 +699,7 @@ export const companyPages: Record<string, BmkPageContent> = {
 
   "case-studies": {
     id: "case-studies",
+    style: "portfolio",
     path: "/case-studies",
     metaTitle: "Track record | bmkrs",
     metaDescription:

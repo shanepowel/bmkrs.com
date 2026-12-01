@@ -46,11 +46,13 @@ const threeWays = {
 export const servicesPages: Record<string, BmkPageContent> = {
   services: {
     id: "services",
+    style: "portfolio",
     path: "/services",
     metaTitle: "What we make | Brand, products and AI | bmkrs",
     metaDescription:
       "bmkrs designs, builds and launches brands, websites, digital products and practical AI. Small, senior team. Real things shipped.",
     hero: {
+      visual: "mosaic",
       code: "BMK / SERVICES",
       eyebrow: "What we make",
       title: "Brands, products and AI.",
@@ -416,6 +418,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
 
   "services-websites": {
     id: "services-websites",
+    style: "portfolio",
     path: "/services/websites",
     metaTitle: "Websites and platforms | bmkrs",
     metaDescription:
@@ -486,6 +489,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
 
   "services-products": {
     id: "services-products",
+    style: "portfolio",
     path: "/services/products",
     metaTitle: "Digital products | Apps, portals and marketplaces | bmkrs",
     metaDescription:

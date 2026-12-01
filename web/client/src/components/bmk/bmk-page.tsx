@@ -10,6 +10,8 @@ import type { BmkBlock, BmkImageKey, BmkPageContent } from "@/content/bmk-types"
 import { Corners, SectionHead, SnapLine, revealStyle } from "./primitives";
 import { BmkCard, BmkFaq, SpecTags } from "./ui";
 import { StatGrid } from "./stat-grid";
+import { HeroVisual } from "./hero-visuals";
+import type { BmkPerson } from "@/content/bmk-types";
 
 import imgVr from "@assets/56_1760470571209.webp";
 import imgMegaphone from "@assets/36_1760470798015.webp";
@@ -83,9 +85,11 @@ function SmartLink({
 
 /* ------------------------------------------------------------------ */
 
-function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
+function Hero({ hero, people }: { hero: BmkPageContent["hero"]; people?: BmkPerson[] }) {
   const [ref, visible] = useReveal(0.05);
-  const img = hero.image ? images[hero.image] : null;
+  const visual = hero.visual;
+  const img = !visual && hero.image ? images[hero.image] : null;
+  const side = Boolean(visual || img);
   return (
     <section ref={ref} className="bmk-chalk-grid relative overflow-hidden">
       <div
@@ -97,8 +101,8 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
         }}
       />
       <Container className="relative z-10 pb-14 pt-12 lg:pb-20 lg:pt-16">
-        <div className={`grid grid-cols-1 items-end gap-12 ${img ? "lg:grid-cols-12" : ""}`}>
-          <div className={`min-w-0 ${img ? "lg:col-span-7" : "max-w-4xl"}`} style={revealStyle(visible)}>
+        <div className={`grid grid-cols-1 gap-12 ${side ? "lg:grid-cols-12" : ""} ${visual ? "items-center" : "items-end"}`}>
+          <div className={`min-w-0 ${side ? "lg:col-span-7" : "max-w-4xl"}`} style={revealStyle(visible)}>
             <div className="mb-8 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em]">
               <span className="text-white/60">{hero.code}</span>
               <span className="h-px w-8 bg-[#F85C70]" aria-hidden />
@@ -140,6 +144,11 @@ function Hero({ hero }: { hero: BmkPageContent["hero"] }) {
               </dl>
             )}
           </div>
+          {visual && (
+            <div className="min-w-0 lg:col-span-5" style={revealStyle(visible, 0.1)}>
+              <HeroVisual visual={visual} visible={visible} people={people} />
+            </div>
+          )}
           {img && (
             <div className="min-w-0 lg:col-span-5" style={revealStyle(visible, 0.15)}>
               <figure className="bmk-tile bmk-cut bmk-cut-lg group relative aspect-[16/9] max-h-[380px] w-full overflow-hidden lg:aspect-auto lg:h-[460px] lg:max-h-none">
@@ -372,7 +381,7 @@ function CalloutBlock({ block }: { block: Extract<BmkBlock, { type: "callout" }>
           />
           <div className="relative max-w-2xl">
             <Eyebrow className="mb-3">{block.eyebrow}</Eyebrow>
-            <h2 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-[-0.015em] [font-stretch:112%] lg:text-4xl">
+            <h2 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.015em] [font-stretch:112%] lg:text-4xl">
               {block.title}
             </h2>
             <Text variant="body" tone="white-75" className="mt-4">
@@ -393,7 +402,7 @@ function StatementBlock({ block }: { block: Extract<BmkBlock, { type: "statement
   return (
     <section className="bmk-chalk-grid border-t border-white/10 py-20 lg:py-28">
       <Container>
-        <p className="max-w-5xl font-display text-3xl font-extrabold uppercase leading-[0.98] tracking-[-0.02em] [font-stretch:116%] sm:text-4xl lg:text-6xl">
+        <p className="max-w-5xl font-display text-3xl font-extrabold leading-[0.98] tracking-[-0.02em] [font-stretch:116%] sm:text-4xl lg:text-6xl">
           {block.text} {block.accent && <span className="text-[#F85C70]">{block.accent}</span>}
         </p>
       </Container>
@@ -515,7 +524,7 @@ function CtaSection({ cta, onOpen }: { cta: NonNullable<BmkPageContent["cta"]>; 
       />
       <Container className="relative z-10 text-center">
         {/* A closing h2, sized below the page's h1, and never broken mid-word on a phone */}
-        <h2 className="font-display text-[clamp(1.6rem,7.6vw,3.25rem)] font-black uppercase leading-[0.92] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
+        <h2 className="font-display text-[clamp(1.6rem,7.6vw,3.25rem)] font-black leading-[0.92] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
           <span className="bmk-outline-text block">{cta.title}</span>
           {cta.accent && <span className="block text-[#F85C70]">{cta.accent}</span>}
         </h2>
@@ -636,10 +645,39 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pageJsonLd(page)) }}
       />
       <div className="bg-[#181F4F] text-white">
-        <Hero hero={page.hero} />
+        <Hero hero={page.hero} people={page.blocks.flatMap((b) => (b.type === "people" ? b.items : []))} />
         {numberSections(page.blocks).map((block, i) => {
           if (block.type !== "callout" && block.type !== "statement") alt = !alt;
           const key = `${block.type}-${i}`;
+          const rendered = renderBlock(block, key, alt);
+          return isPaper(block, page.style) ? (
+            <div key={key} className="bmk-paper">
+              {rendered}
+            </div>
+          ) : (
+            rendered
+          );
+        })}
+        <CtaSection cta={page.cta ?? defaultCta} onOpen={openConsultation} />
+      </div>
+    </PageShell>
+  );
+}
+
+/**
+ * Which sections sit on light paper, by page style, so each kind of page has its
+ * own rhythm: figures on AI pages, the team and story on About, the work itself on
+ * portfolio pages. Stats are always light, so the sourced figures stand out.
+ */
+function isPaper(block: BmkBlock, style: BmkPageContent["style"]): boolean {
+  if (block.type === "stats") return true;
+  if (style === "data") return block.type === "ledger";
+  if (style === "people") return block.type === "people" || block.type === "split";
+  if (style === "portfolio") return block.type === "grid" && block.items.some((it) => it.image);
+  return false;
+}
+
+function renderBlock(block: BmkBlock, key: string, alt: boolean) {
           switch (block.type) {
             case "grid":
               return <GridBlock key={key} block={block} alt={!alt} />;
@@ -664,9 +702,4 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
             default:
               return null;
           }
-        })}
-        <CtaSection cta={page.cta ?? defaultCta} onOpen={openConsultation} />
-      </div>
-    </PageShell>
-  );
 }
