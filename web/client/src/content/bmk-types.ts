@@ -20,7 +20,8 @@ export type BmkImageKey =
   | "workViralyz"
   | "workViralyzMobile"
   | "workFnm"
-  | "workFnmMobile";
+  | "workFnmMobile"
+  | "workOnescope";
 
 export interface BmkGridItem {
   code?: string;
@@ -31,6 +32,16 @@ export interface BmkGridItem {
   tags?: string[];
   href?: string;
   external?: boolean;
+  /** Showcase layout only: the filter this card sits under, e.g. "Our products". */
+  group?: string;
+}
+
+/** A card that sits inside a showcase grid and asks for a conversation. */
+export interface BmkPromo {
+  eyebrow?: string;
+  title: string;
+  body: string;
+  label: string;
 }
 
 export interface BmkPerson {
@@ -66,8 +77,13 @@ export type BmkBlock =
       title: string;
       lead?: string;
       cols?: 2 | 3;
-      /** "list" shows full-width rows that read top to bottom, for menus of pages and longer lists. */
-      layout?: "cards" | "list";
+      /**
+       * "list" shows full-width rows that read top to bottom, for menus of pages and longer lists.
+       * "showcase" shows big cover cards with filters built from each card's group, for portfolios.
+       */
+      layout?: "cards" | "list" | "showcase";
+      /** Showcase layout only: a card placed inside the grid that opens the call form. */
+      promo?: BmkPromo;
       items: BmkGridItem[];
     }
   | {

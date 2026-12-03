@@ -26,6 +26,7 @@ const imageOptions = [
   { title: 'Work: Viralyz site, phone', value: 'workViralyzMobile' },
   { title: 'Work: FreelanceNearMe site', value: 'workFnm' },
   { title: 'Work: FreelanceNearMe site, phone', value: 'workFnmMobile' },
+  { title: 'Work: OneScope site', value: 'workOnescope' },
 ];
 
 const imageKey = (name: string, title = 'Image') =>
@@ -61,8 +62,28 @@ export const bmkGrid = defineType({
       name: 'layout',
       title: 'Layout',
       type: 'string',
-      description: 'Cards (default) or a list of full-width rows, which reads better for menus of pages.',
-      options: { list: [{ title: 'Cards', value: 'cards' }, { title: 'List', value: 'list' }], layout: 'radio' },
+      description:
+        'Cards (default), a list of full-width rows (reads better for menus of pages), or a showcase: big cover cards with filters built from each card\'s group, for portfolios.',
+      options: {
+        list: [
+          { title: 'Cards', value: 'cards' },
+          { title: 'List', value: 'list' },
+          { title: 'Showcase', value: 'showcase' },
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
+      name: 'promo',
+      title: 'Promo card (showcase only)',
+      type: 'object',
+      description: 'A card placed inside the showcase grid that opens the call form.',
+      fields: [
+        defineField({ name: 'eyebrow', title: 'Eyebrow', type: 'string' }),
+        defineField({ name: 'title', title: 'Title', type: 'string' }),
+        defineField({ name: 'body', title: 'Body', type: 'text', rows: 2 }),
+        defineField({ name: 'label', title: 'Button label', type: 'string' }),
+      ],
     }),
     defineField({
       name: 'items',
@@ -75,6 +96,12 @@ export const bmkGrid = defineType({
           defineField({ name: 'tags', title: 'Tags', type: 'array', of: [{ type: 'string' }] }),
           defineField({ name: 'href', title: 'Link', type: 'string' }),
           defineField({ name: 'external', title: 'External link', type: 'boolean' }),
+          defineField({
+            name: 'group',
+            title: 'Filter group (showcase only)',
+            type: 'string',
+            description: 'Cards with the same group share a filter, e.g. Our products or Client work.',
+          }),
         ]),
       ],
     }),

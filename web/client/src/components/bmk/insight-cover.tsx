@@ -105,7 +105,8 @@ function Wave({ seed }: { seed: string }) {
   const phase = r() * Math.PI * 2;
   for (let i = 0; i < n; i++) {
     const env = Math.sin((i / (n - 1)) * Math.PI);
-    const h = 18 + env * (90 + 160 * Math.abs(Math.sin(i * 0.55 + phase))) * (0.6 + r() * 0.4);
+    // Rounded so the server and the browser agree: Math.sin can differ in the last digits between engines.
+    const h = Math.round((18 + env * (90 + 160 * Math.abs(Math.sin(i * 0.55 + phase))) * (0.6 + r() * 0.4)) * 100) / 100;
     const mid = Math.abs(i - centre) < 3.5;
     bars.push(
       <rect key={i} x={i * step + step * 0.25} y={H / 2 - h / 2} width={step * 0.5} height={h} rx={step * 0.25} fill={mid ? CORAL : "rgba(255,255,255,0.22)"} />,
