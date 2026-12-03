@@ -46,7 +46,9 @@ const nextConfig: NextConfig = {
       r('/network', '/about'),
       r('/work', '/our-work'),
       r('/work/:slug(freelance-near-me|viralyz|three18-media|data-deep-clean|kaizened|podcast-studio-london)', '/our-work'),
-      r('/work/:slug*', '/case-studies'),
+      r('/work/:slug*', '/our-work'),
+      // Track record now lives on the Work page.
+      r('/case-studies', '/our-work'),
       r('/journal', '/insights'),
       r('/journal/feed.xml', '/insights'),
       r('/journal/category/:slug*', '/insights'),

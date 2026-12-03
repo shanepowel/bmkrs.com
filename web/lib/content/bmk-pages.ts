@@ -14,6 +14,7 @@ export const blockTypeMap: Record<BmkBlock['type'], string> = {
   ledger: 'bmkLedger',
   callout: 'bmkCallout',
   statement: 'bmkStatement',
+  quote: 'bmkQuote',
   faq: 'bmkFaq',
   links: 'bmkLinks',
   people: 'bmkPeople',

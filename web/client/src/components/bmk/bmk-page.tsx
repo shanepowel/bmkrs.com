@@ -3,14 +3,16 @@
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { useReveal } from "@/hooks/use-intersection-observer";
 import { useConsultation } from "@/lib/consultation-context";
 import { AmpButton, Container, Eyebrow, PageShell, Text } from "@/components/system";
 import type { BmkBlock, BmkImageKey, BmkPageContent } from "@/content/bmk-types";
 import { Corners, SectionHead, SnapLine, revealStyle } from "./primitives";
-import { BmkCard, BmkFaq, SpecTags } from "./ui";
+import { BmkCard, BmkFaq, FilterChips, SpecTags, filterOptions } from "./ui";
 import { StatGrid } from "./stat-grid";
 import { HeroVisual } from "./hero-visuals";
+import { PersonMark } from "./person-mark";
 import { SectionNav } from "./section-nav";
 import type { BmkPerson } from "@/content/bmk-types";
 
@@ -33,6 +35,7 @@ import imgWorkViralyz from "@assets/work/viralyz-desktop.webp";
 import imgWorkViralyzMobile from "@assets/work/viralyz-mobile.webp";
 import imgWorkFnm from "@assets/work/fnm-desktop.webp";
 import imgWorkFnmMobile from "@assets/work/fnm-mobile.webp";
+import imgWorkOnescope from "@assets/work/onescope-desktop.webp";
 
 /** `top`: a screenshot, so crop from the top of the page rather than the centre. */
 const images: Record<BmkImageKey, { src: StaticImageData; alt: string; top?: boolean }> = {
@@ -55,6 +58,7 @@ const images: Record<BmkImageKey, { src: StaticImageData; alt: string; top?: boo
   workViralyzMobile: { src: imgWorkViralyzMobile, alt: "Viralyz website on a phone", top: true },
   workFnm: { src: imgWorkFnm, alt: "FreelanceNearMe website, home page", top: true },
   workFnmMobile: { src: imgWorkFnmMobile, alt: "FreelanceNearMe website on a phone", top: true },
+  workOnescope: { src: imgWorkOnescope, alt: "OneScope website, home page", top: true },
 };
 
 function SmartLink({
@@ -221,9 +225,140 @@ function ListGridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid"
   );
 }
 
+/* ------------------------------------------------------------------ */
+
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+/**
+ * Portfolio index: big cover cards, filter chips built from each card's group, a live
+ * count, and a promo card inside the grid. The filter is kept in the address (?show=),
+ * so a filtered view can be shared and survives the back button.
+ */
+function ShowcaseBlock({ block }: { block: Extract<BmkBlock, { type: "grid" }> }) {
+  const [ref, visible] = useReveal(0.05);
+  const { openConsultation } = useConsultation();
+  const options = useMemo(() => filterOptions(block.items, (it) => it.group, "All work"), [block.items]);
+  const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("show");
+    const match = options.find((o) => o.value !== "all" && slugify(o.value) === wanted);
+    if (match) setFilter(match.value);
+  }, [options]);
+
+  const choose = (value: string) => {
+    setFilter(value);
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("show");
+    else url.searchParams.set("show", slugify(value));
+    window.history.replaceState(null, "", url);
+  };
+
+  const shown = filter === "all" ? block.items : block.items.filter((it) => it.group === filter);
+  // The promo is a full-width band, so card rows always pair up: after the fourth card
+  // when more follow, otherwise at the end.
+  const promoAt = block.promo ? (shown.length > 4 ? 4 : shown.length) : -1;
+  const noun = shown.length === 1 ? "project" : "projects";
+
+  return (
+    <section ref={ref} className="border-t border-white/10 py-20 lg:py-24">
+      <Container>
+        <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
+        {options.length > 2 && (
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <FilterChips label="Filter the work" options={options} value={filter} onChange={choose} />
+            <p aria-live="polite" className="shrink-0 font-mono text-xs uppercase tracking-[0.14em] text-white/60">
+              {shown.length} {noun}
+            </p>
+          </div>
+        )}
+        <ul key={filter} className="grid grid-cols-1 gap-x-8 gap-y-14 animate-in fade-in duration-500 md:grid-cols-2">
+          {shown.map((item, i) => {
+            const thumb = item.image ? images[item.image] : undefined;
+            const tag = item.tags?.[0];
+            const card = (
+              <li key={item.title} style={revealStyle(visible, Math.min(i, 4) * 0.06)}>
+                <SmartLink href={item.href ?? "#"} external={item.external} className="group block">
+                  <figure className="bmk-cut bmk-cut-sm relative aspect-[16/10] overflow-hidden bg-[#E9E5DC]">
+                    {thumb ? (
+                      <Image
+                        src={thumb.src}
+                        alt={thumb.alt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035] ${thumb.top ? "object-top" : ""}`}
+                      />
+                    ) : (
+                      <span aria-hidden className="absolute inset-0 flex items-center justify-center font-display text-4xl font-black uppercase text-[#181F4F]/15 [font-stretch:120%]">
+                        {item.title}
+                      </span>
+                    )}
+                    {tag && (
+                      <span className="bmk-dark absolute left-4 top-4 bg-[#181F4F]/90 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white backdrop-blur-sm">
+                        {tag}
+                      </span>
+                    )}
+                  </figure>
+                  <div className="mt-6 flex items-start justify-between gap-6">
+                    <div className="min-w-0">
+                      <h3 className="font-display text-2xl font-extrabold tracking-[-0.015em] [font-stretch:112%] lg:text-[1.75rem]">
+                        <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
+                          {item.title}
+                        </span>
+                      </h3>
+                      <p className="mt-2.5 max-w-[34rem] text-base leading-relaxed text-white/75">{item.body}</p>
+                      {item.group && (
+                        <p className="mt-4 font-mono text-xs uppercase tracking-[0.14em] text-white/55">{item.group}</p>
+                      )}
+                    </div>
+                    {item.href && (
+                      <span aria-hidden className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 transition-all duration-300 group-hover:border-[#F85C70] group-hover:bg-[#F85C70] group-hover:text-white">
+                        {item.external ? <ArrowUpRight className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
+                      </span>
+                    )}
+                  </div>
+                  {item.external && <span className="sr-only"> (opens in a new tab)</span>}
+                </SmartLink>
+              </li>
+            );
+            if (i !== promoAt - 1 || !block.promo) return card;
+            return [card, <PromoCard key="promo" promo={block.promo} onOpen={openConsultation} />];
+          })}
+          {block.promo && promoAt === 0 && <PromoCard promo={block.promo} onOpen={openConsultation} />}
+        </ul>
+      </Container>
+    </section>
+  );
+}
+
+function PromoCard({ promo, onOpen }: { promo: NonNullable<Extract<BmkBlock, { type: "grid" }>["promo"]>; onOpen: (s?: string) => void }) {
+  return (
+    <li className="bmk-dark bmk-cut bmk-cut-sm relative overflow-hidden bg-[#181F4F] p-8 text-white md:col-span-2 lg:px-12 lg:py-11">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(circle at 100% 0%, rgba(248, 92, 112, 0.3) 0%, transparent 50%)" }}
+      />
+      <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="max-w-2xl">
+          {promo.eyebrow && <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">{promo.eyebrow}</p>}
+          <p className="mt-4 font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] [font-stretch:115%] lg:text-4xl">
+            {promo.title}
+          </p>
+          <p className="mt-3 text-base leading-relaxed text-white/75">{promo.body}</p>
+        </div>
+        <AmpButton size="md" onClick={() => onOpen()} className="shrink-0 self-start lg:self-auto">
+          {promo.label} <ArrowRight className="h-4 w-4" />
+        </AmpButton>
+      </div>
+    </li>
+  );
+}
+
 function GridBlock({ block, alt }: { block: Extract<BmkBlock, { type: "grid" }>; alt: boolean }) {
   const [ref, visible] = useReveal();
   if (block.layout === "list") return <ListGridBlock block={block} alt={alt} />;
+  if (block.layout === "showcase") return <ShowcaseBlock block={block} />;
   const cols = block.cols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   // When any card has a thumbnail, every card gets the same image area so the row stays even.
   const withThumbs = block.items.some((item) => item.image);
@@ -457,6 +592,30 @@ function StatementBlock({ block }: { block: Extract<BmkBlock, { type: "statement
   );
 }
 
+/** A client's own words: big, on light paper, with a coral rule and their name. */
+function QuoteBlock({ block }: { block: Extract<BmkBlock, { type: "quote" }> }) {
+  const [ref, visible] = useReveal();
+  return (
+    <section ref={ref} className="bmk-paper border-t border-white/10 py-20 lg:py-28">
+      <Container>
+        <figure className="max-w-4xl" style={revealStyle(visible)}>
+          <span aria-hidden className="block font-display text-7xl font-black leading-none text-[#F85C70]">&ldquo;</span>
+          <blockquote className="mt-2 font-display text-2xl font-bold leading-[1.25] tracking-[-0.01em] [font-stretch:108%] sm:text-3xl lg:text-4xl">
+            {block.text}
+          </blockquote>
+          <figcaption className="mt-8 flex items-center gap-4">
+            <span aria-hidden className="h-px w-10 bg-[#F85C70]" />
+            <span>
+              <span className="block font-semibold">{block.name}</span>
+              {block.role && <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/60">{block.role}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      </Container>
+    </section>
+  );
+}
+
 function FaqBlock({ block, alt }: { block: Extract<BmkBlock, { type: "faq" }>; alt: boolean }) {
   return (
     <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
@@ -498,28 +657,16 @@ function LinksBlock({ block, alt }: { block: Extract<BmkBlock, { type: "links" }
 }
 
 function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people" }>; alt: boolean }) {
-  const initials = (name: string) =>
-    name
-      .split(/\s+/)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
   return (
     <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {block.items.map((p) => (
+          {block.items.map((p, i) => (
             <li key={p.name}>
               <BmkCard className="flex h-full flex-col p-7">
-                <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#F85C70]/40 bg-[#F85C70]/10 font-display text-lg font-bold text-[#F85C70] [font-stretch:110%]"
-                  >
-                    {initials(p.name)}
-                  </span>
+                <div className="flex items-center gap-5">
+                  <PersonMark name={p.name} hair={p.portrait} index={i} size={76} />
                   <div>
                     <h3 className="font-display text-xl font-bold [font-stretch:108%]">{p.name}</h3>
                     <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70]">{p.role}</p>
@@ -695,7 +842,7 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
         <Hero hero={page.hero} people={page.blocks.flatMap((b) => (b.type === "people" ? b.items : []))} />
         <SectionNav />
         {numberSections(page.blocks).map((block, i) => {
-          if (block.type !== "callout" && block.type !== "statement") alt = !alt;
+          if (block.type !== "callout" && block.type !== "statement" && block.type !== "quote") alt = !alt;
           const key = `${block.type}-${i}`;
           const rendered = renderBlock(block, key, alt);
           return isPaper(block, page.style) ? (
@@ -739,6 +886,8 @@ function renderBlock(block: BmkBlock, key: string, alt: boolean) {
               return <CalloutBlock key={key} block={block} />;
             case "statement":
               return <StatementBlock key={key} block={block} />;
+            case "quote":
+              return <QuoteBlock key={key} block={block} />;
             case "faq":
               return <FaqBlock key={key} block={block} alt={!alt} />;
             case "links":
