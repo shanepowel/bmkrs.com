@@ -1,4 +1,5 @@
 'use client';
+import { PersonMark } from "./person-mark";
 
 import Image from "next/image";
 import type { BmkHeroVisual, BmkPerson } from "@/content/bmk-types";
@@ -151,11 +152,12 @@ function TeamIndex({ visible, people }: { visible: boolean; people: BmkPerson[] 
       {people.map((p, i) => (
         <div
           key={p.name}
-          className="group flex items-baseline justify-between gap-4 border-b border-white/15 py-4 lg:py-5"
+          className="group flex items-center justify-between gap-4 border-b border-white/15 py-4 lg:py-5"
           style={revealStyle(visible, 0.1 + i * 0.08)}
         >
-          <span className="flex items-baseline gap-4">
+          <span className="flex items-center gap-4">
             <span className="font-mono text-xs text-white/50">0{i + 1}</span>
+            <PersonMark name={p.name} hair={p.portrait} index={i} size={40} className="hidden sm:block" />
             <span className="font-display text-3xl font-black tracking-[-0.03em] text-white transition-colors [font-stretch:118%] group-hover:text-[#F85C70] lg:text-4xl">
               {p.name}
             </span>

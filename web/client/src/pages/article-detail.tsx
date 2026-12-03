@@ -63,6 +63,65 @@ interface ArticleDetailProps {
   onOpenConsultation: (serviceType?: string) => void;
   /** Article fetched on the server, so the full text is in the first HTML for search engines and AI crawlers. */
   initialArticle?: ArticleContent | null;
+  /** Up to three further reads, same topic first, chosen on the server. */
+  related?: RelatedRead[];
+}
+
+export interface RelatedRead {
+  slug: string;
+  title: string;
+  type?: string;
+  date?: string;
+  readTime?: string;
+}
+
+/** "More on this topic": keeps a reader moving to the next article instead of leaving. */
+function MoreReads({ reads, topic }: { reads: RelatedRead[]; topic?: string }) {
+  if (!reads.length) return null;
+  const sameTopic = topic && reads.every((r) => r.type === topic);
+  // "Brand and identity" reads as "brand and identity" mid-sentence; "AI tokenomics" keeps its capitals.
+  const inline = (t: string) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
+  return (
+    <Section tone="transparent" padding="md" className="border-t border-[#E5E3EE] py-16 lg:py-20">
+      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <Eyebrow tone="coralOnLight" className="mb-3">Keep reading</Eyebrow>
+          <Text variant="h2">{sameTopic ? `More on ${inline(topic!)}` : "More from the studio"}</Text>
+        </div>
+        <Link
+          href={topic ? `/insights?topic=${topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : "/insights"}
+          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#C23A4F] hover:gap-3 transition-all"
+        >
+          {topic ? `All ${inline(topic)} notes` : "All notes"} <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+      <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
+        {reads.map((r) => (
+          <li key={r.slug}>
+            <Link href={`/insights/${r.slug}`} className="amp-focus-ring-on-light group block">
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E5DC]">
+                <InsightCover slug={r.slug} category={r.type} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.035]" />
+                {r.type && (
+                  <span className="absolute left-4 top-4 bg-[#181F4F]/90 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white">
+                    {r.type}
+                  </span>
+                )}
+              </div>
+              <h3 className="mt-5 font-display text-xl font-bold leading-snug tracking-[-0.01em] text-[#181F4F] [font-stretch:108%]">
+                <span className="bg-[linear-gradient(#F85C70,#F85C70)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
+                  {r.title}
+                </span>
+              </h3>
+              <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-[#5B5E72]">
+                {r.date ? new Date(r.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "Recent"}
+                {r.readTime ? ` · ${r.readTime}` : ""}
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
 }
 
 function formatArticleContent(content: string): string {
@@ -168,7 +227,7 @@ function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
   );
 }
 
-export default function ArticleDetail({ onOpenConsultation, initialArticle }: ArticleDetailProps) {
+export default function ArticleDetail({ onOpenConsultation, initialArticle, related = [] }: ArticleDetailProps) {
   const params = useParams<{ slug: string }>();
   const slug = params?.slug;
   const [article, setArticle] = useState<ArticleContent | null>(initialArticle ?? null);
@@ -448,6 +507,8 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle }: Ar
           )}
         </Container>
       </Section>
+
+      <MoreReads reads={related} topic={article.content?.type} />
 
       <CtaBand
         title="Want to put this to work?"

@@ -204,7 +204,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/about",
     metaTitle: "About bmkrs | The people behind the studio",
     metaDescription:
-      "Meet the bmkrs team: Claire, Duncan, Marcelo, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
+      "Meet the bmkrs team: Chloe, Duncan, Pedro, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
     hero: {
       visual: "team",
       code: "BMK / ABOUT",
@@ -244,32 +244,37 @@ export const companyPages: Record<string, BmkPageContent> = {
         lead: "Five people, all senior and all hands-on, each owning a part of the work. Nobody here manages from a distance: the people in your first meeting are the people who do the work.",
         items: [
           {
-            name: "Claire",
-            role: "Design lead",
-            bio: "Leads brand and product design, from identity to interface. Makes complex products, including AI ones, feel obvious to the people using them.",
+            name: "Chloe",
+            portrait: "long",
+            role: "Brand and product design",
+            bio: "Owns brand and product design, from identity to interface. Makes complex products, including AI ones, feel obvious to the people using them.",
             focus: ["Brand identity", "Product design", "UX"],
           },
           {
             name: "Duncan",
-            role: "Technical lead · EmberNest",
+            portrait: "crop",
+            role: "Platform engineering · EmberNest",
             bio: "Built EmberNest, the governed delivery layer for AI-assisted software development. Decides what the platform can and can't do, and makes sure AI coding effort goes on work that ships.",
             focus: ["EmberNest", "AI-assisted engineering", "Architecture"],
           },
           {
-            name: "Marcelo",
-            role: "Engineering lead",
+            name: "Pedro",
+            portrait: "wave",
+            role: "Product engineering",
             bio: "Builds the products, platforms and AI features we ship, and the plumbing behind them that keeps them fast, safe and affordable to run.",
             focus: ["Product engineering", "AI integration", "Platforms"],
           },
           {
             name: "Shane",
-            role: "Delivery and AI economics lead",
-            bio: "Leads delivery and our AI tokenomics work: keeping programmes with several teams and suppliers pointed the same way, and turning AI spend into a cost per outcome a board can act on.",
-            focus: ["Delivery leadership", "AI tokenomics", "AI governance"],
+            portrait: "side",
+            role: "Product and delivery",
+            bio: "Runs product and delivery, and our AI tokenomics work: deciding what gets built and in what order, keeping programmes with several teams and suppliers pointed the same way, and turning AI spend into a cost per outcome a board can act on.",
+            focus: ["Product", "Delivery", "AI tokenomics"],
           },
           {
             name: "Simon",
-            role: "Commercial lead",
+            portrait: "crop",
+            role: "Commercial",
             bio: "Runs the commercial side: proposals, pricing and partnerships, including how EmberNest is taken to market. Makes sure what we sell is what we can deliver.",
             focus: ["Commercial", "Partnerships", "EmberNest"],
           },
@@ -503,7 +508,6 @@ export const companyPages: Record<string, BmkPageContent> = {
       image: "workViralyzMobile",
       figLabel: "FIG. 01 / ON THE BENCH",
       primaryCta: { label: "Ask for a call", href: "/contact" },
-      secondaryCta: { label: "Track record", href: "/case-studies" },
     },
     blocks: [
       {
@@ -539,6 +543,8 @@ export const companyPages: Record<string, BmkPageContent> = {
           { title: "UK energy supplier", body: "A new payments platform with a better customer experience.", meta: "£250k a year saved, 38% fewer errors" },
           { title: "National housebuilder", body: "Photoreal AI that lets buyers place catalogue furniture into any room.", meta: "AI in the sales journey" },
           { title: "Global outdoor advertising group", body: "A new advertising platform built end to end and wired into Google analytics.", meta: "Full lifecycle" },
+          { title: "London broadband provider", body: "Customer portal delivered by four scrum teams across two locations.", meta: "4 teams, 1 plan" },
+          { title: "UK university", body: "Programme-level migration from on-premise systems to the cloud.", meta: "Cloud migration" },
         ],
       },
     ],
@@ -671,49 +677,5 @@ export const companyPages: Record<string, BmkPageContent> = {
       label: "Ask for a call",
       serviceType: "Brand",
     },
-  },
-
-  "case-studies": {
-    id: "case-studies",
-    style: "portfolio",
-    path: "/case-studies",
-    metaTitle: "Track record | bmkrs",
-    metaDescription:
-      "Programmes led by members of the bmkrs team for retailers, energy suppliers, housebuilders, media groups and more.",
-    hero: {
-      code: "BMK / RECORD",
-      eyebrow: "Track record",
-      title: "Big programmes,",
-      accent: "live and proven.",
-      lead: "Different sectors, same habit: get it built, get it live, prove it worked. These are programmes people on our team have led.",
-      image: "mesh",
-      figLabel: "FIG. 01 / RESULTS",
-      primaryCta: { label: "Ask for a call", href: "/contact" },
-    },
-    blocks: [
-      {
-        type: "ledger",
-        code: "§ 01",
-        eyebrow: "Selected programmes",
-        title: "Results, not slideware.",
-        footnote: "Programmes led by members of the bmkrs team in previous roles.",
-        items: [
-          { title: "Online wine retailer", body: "Customer-facing website replatformed onto React and Node, with several agencies, pricing and technical decisions to manage.", meta: "Faster checkout, 20% more sales" },
-          { title: "UK energy supplier", body: "A new payments platform with a better customer experience and fewer things going wrong.", meta: "£250k a year saved, 38% fewer errors" },
-          { title: "National housebuilder", body: "A photoreal AI platform letting buyers place catalogue furniture into any room.", meta: "AI in the sales journey" },
-          { title: "Global outdoor advertising group", body: "A new advertising platform built end to end and integrated with Google's analytics tools.", meta: "Full lifecycle, one team" },
-          { title: "London broadband provider", body: "Customer portal delivered by four scrum teams across two locations.", meta: "4 teams, 1 plan" },
-          { title: "UK university", body: "Programme-level migration from on-premise systems to the cloud.", meta: "Cloud migration" },
-        ],
-      },
-      {
-        type: "callout",
-        eyebrow: "Our own products",
-        title: "See what we build for ourselves.",
-        body: "EmberNest, Viralyz, FreelanceNearMe and OneScope: designed, built and run by bmkrs.",
-        href: "/our-work",
-        linkLabel: "What we've made",
-      },
-    ],
   },
 };

@@ -63,7 +63,6 @@ export const servicesFooterItems: NavItem[] = [
 /** The footer's Studio column: work, company and contact pages, in one list. */
 export const studioFooterItems: NavItem[] = [
   { name: "What we've made", desc: "", href: "/our-work" },
-  { name: "Track record", desc: "", href: "/case-studies" },
   { name: "Insights", desc: "", href: "/insights" },
   { name: "About bmkrs", desc: "", href: "/about" },
   { name: "How we work", desc: "", href: "/how-we-work" },
@@ -80,7 +79,7 @@ export const studioFooterItems: NavItem[] = [
 export const navMenus: NavMenu[] = [
   { id: "services", label: "Services", href: "/services", activePrefix: ["/services", "/for"] },
   { id: "ai", label: "AI", href: "/ai", activePrefix: "/ai" },
-  { id: "work", label: "Work", href: "/our-work", activePrefix: ["/our-work", "/case-studies"] },
+  { id: "work", label: "Work", href: "/our-work", activePrefix: ["/our-work"] },
   { id: "insights", label: "Insights", href: "/insights", activePrefix: "/insights" },
   { id: "about", label: "About", href: "/about", activePrefix: ["/about", "/how-we-work", "/careers", "/press"] },
 ];
@@ -111,11 +110,6 @@ export const sectionNavs: SectionNav[] = [
     id: "about",
     label: "About",
     groups: [{ items: aboutItems.map(({ name, href }) => ({ name, href })) }],
-  },
-  {
-    id: "work",
-    label: "Work",
-    groups: [{ items: [{ name: "What we've made", href: "/our-work" }, { name: "Track record", href: "/case-studies" }] }],
   },
 ];
 

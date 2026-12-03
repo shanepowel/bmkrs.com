@@ -47,6 +47,8 @@ export interface BmkPromo {
 export interface BmkPerson {
   name: string;
   role: string;
+  /** Hair shape for the illustrated portrait. */
+  portrait?: "crop" | "side" | "long" | "bun" | "wave";
   bio: string;
   focus?: string[];
   linkedin?: string;
@@ -128,6 +130,13 @@ export type BmkBlock =
       type: "statement";
       text: string;
       accent?: string;
+    }
+  | {
+      /** A client's own words, with their permission. */
+      type: "quote";
+      text: string;
+      name: string;
+      role?: string;
     }
   | {
       type: "faq";

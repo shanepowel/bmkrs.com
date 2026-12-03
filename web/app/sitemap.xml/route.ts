@@ -31,7 +31,6 @@ const pages: { path: string; lastmod?: string }[] = [
   { path: '/for/marketing-teams' },
   { path: '/for/ctos' },
   { path: '/our-work' },
-  { path: '/case-studies' },
   { path: '/about' },
   { path: '/how-we-work' },
   { path: '/insights' },

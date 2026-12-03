@@ -12,6 +12,7 @@ import { Corners, SectionHead, SnapLine, revealStyle } from "./primitives";
 import { BmkCard, BmkFaq, FilterChips, SpecTags, filterOptions } from "./ui";
 import { StatGrid } from "./stat-grid";
 import { HeroVisual } from "./hero-visuals";
+import { PersonMark } from "./person-mark";
 import { SectionNav } from "./section-nav";
 import type { BmkPerson } from "@/content/bmk-types";
 
@@ -591,6 +592,30 @@ function StatementBlock({ block }: { block: Extract<BmkBlock, { type: "statement
   );
 }
 
+/** A client's own words: big, on light paper, with a coral rule and their name. */
+function QuoteBlock({ block }: { block: Extract<BmkBlock, { type: "quote" }> }) {
+  const [ref, visible] = useReveal();
+  return (
+    <section ref={ref} className="bmk-paper border-t border-white/10 py-20 lg:py-28">
+      <Container>
+        <figure className="max-w-4xl" style={revealStyle(visible)}>
+          <span aria-hidden className="block font-display text-7xl font-black leading-none text-[#F85C70]">&ldquo;</span>
+          <blockquote className="mt-2 font-display text-2xl font-bold leading-[1.25] tracking-[-0.01em] [font-stretch:108%] sm:text-3xl lg:text-4xl">
+            {block.text}
+          </blockquote>
+          <figcaption className="mt-8 flex items-center gap-4">
+            <span aria-hidden className="h-px w-10 bg-[#F85C70]" />
+            <span>
+              <span className="block font-semibold">{block.name}</span>
+              {block.role && <span className="block font-mono text-xs uppercase tracking-[0.12em] text-white/60">{block.role}</span>}
+            </span>
+          </figcaption>
+        </figure>
+      </Container>
+    </section>
+  );
+}
+
 function FaqBlock({ block, alt }: { block: Extract<BmkBlock, { type: "faq" }>; alt: boolean }) {
   return (
     <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
@@ -632,28 +657,16 @@ function LinksBlock({ block, alt }: { block: Extract<BmkBlock, { type: "links" }
 }
 
 function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people" }>; alt: boolean }) {
-  const initials = (name: string) =>
-    name
-      .split(/\s+/)
-      .map((w) => w[0])
-      .join("")
-      .slice(0, 2)
-      .toUpperCase();
   return (
     <section className={`border-t border-white/10 py-20 lg:py-24 ${alt ? "bg-[#10153a]" : ""}`}>
       <Container>
         <SectionHead code={block.code} eyebrow={block.eyebrow} title={block.title} lead={block.lead} />
         <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {block.items.map((p) => (
+          {block.items.map((p, i) => (
             <li key={p.name}>
               <BmkCard className="flex h-full flex-col p-7">
-                <div className="flex items-center gap-4">
-                  <span
-                    aria-hidden
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#F85C70]/40 bg-[#F85C70]/10 font-display text-lg font-bold text-[#F85C70] [font-stretch:110%]"
-                  >
-                    {initials(p.name)}
-                  </span>
+                <div className="flex items-center gap-5">
+                  <PersonMark name={p.name} hair={p.portrait} index={i} size={76} />
                   <div>
                     <h3 className="font-display text-xl font-bold [font-stretch:108%]">{p.name}</h3>
                     <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70]">{p.role}</p>
@@ -829,7 +842,7 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
         <Hero hero={page.hero} people={page.blocks.flatMap((b) => (b.type === "people" ? b.items : []))} />
         <SectionNav />
         {numberSections(page.blocks).map((block, i) => {
-          if (block.type !== "callout" && block.type !== "statement") alt = !alt;
+          if (block.type !== "callout" && block.type !== "statement" && block.type !== "quote") alt = !alt;
           const key = `${block.type}-${i}`;
           const rendered = renderBlock(block, key, alt);
           return isPaper(block, page.style) ? (
@@ -873,6 +886,8 @@ function renderBlock(block: BmkBlock, key: string, alt: boolean) {
               return <CalloutBlock key={key} block={block} />;
             case "statement":
               return <StatementBlock key={key} block={block} />;
+            case "quote":
+              return <QuoteBlock key={key} block={block} />;
             case "faq":
               return <FaqBlock key={key} block={block} alt={!alt} />;
             case "links":

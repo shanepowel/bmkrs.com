@@ -20,7 +20,7 @@ const groups: { title: string; filter: string; params?: Record<string, unknown> 
   { title: 'Who we work with', filter: '_type == "bmkPage" && path match "/for*"' },
   {
     title: 'Our work and case studies',
-    filter: '_type == "bmkPage" && (path match "/our-work*" || path == "/case-studies")',
+    filter: '_type == "bmkPage" && (path match "/our-work*")',
   },
   {
     title: 'Company',

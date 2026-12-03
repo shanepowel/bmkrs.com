@@ -1347,3 +1347,20 @@ select:focus {
   outline-offset: -3px !important;
   box-shadow: inset 0 0 0 6px rgba(24, 31, 79, 0.85) !important;
 }
+
+/* Team portraits: rings turn slowly and a coral dot orbits. Still for reduced motion. */
+.bmk-person-mark .bmk-pm-rings,
+.bmk-person-mark .bmk-pm-orbit {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+}
+.bmk-person-mark .bmk-pm-orbit { transform: rotate(var(--pm-start, 0deg)); }
+@media (prefers-reduced-motion: no-preference) {
+  .bmk-person-mark .bmk-pm-rings { animation: bmk-pm-spin linear infinite; }
+  .bmk-person-mark .bmk-pm-orbit { animation: bmk-pm-orbit linear infinite; }
+}
+@keyframes bmk-pm-spin { to { transform: rotate(360deg); } }
+@keyframes bmk-pm-orbit {
+  from { transform: rotate(var(--pm-start, 0deg)); }
+  to { transform: rotate(calc(var(--pm-start, 0deg) + 360deg)); }
+}
