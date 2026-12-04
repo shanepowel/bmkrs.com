@@ -708,7 +708,9 @@ function PeopleBlock({ block, alt }: { block: Extract<BmkBlock, { type: "people"
   );
 }
 
-function CtaSection({ cta, onOpen }: { cta: NonNullable<BmkPageContent["cta"]>; onOpen: (s?: string) => void }) {
+type ClosingAction = { href: string; label: string };
+
+function CtaSection({ cta, onOpen, action }: { cta: NonNullable<BmkPageContent["cta"]>; onOpen: (s?: string) => void; action?: ClosingAction }) {
   return (
     <section className="bmk-chalk-grid relative overflow-hidden border-t border-white/10 py-20 lg:py-28">
       <div
@@ -726,9 +728,15 @@ function CtaSection({ cta, onOpen }: { cta: NonNullable<BmkPageContent["cta"]>; 
           {cta.lead}
         </Text>
         <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <AmpButton size="md" onClick={() => onOpen(cta.serviceType)}>
-            {cta.label ?? "Ask for a call"} <ArrowRight className="h-4 w-4" />
-          </AmpButton>
+          {action ? (
+            <AmpButton asChild size="md">
+              <Link href={action.href}>{action.label} <ArrowRight className="h-4 w-4" /></Link>
+            </AmpButton>
+          ) : (
+            <AmpButton size="md" onClick={() => onOpen(cta.serviceType)}>
+              {cta.label ?? "Ask for a call"} <ArrowRight className="h-4 w-4" />
+            </AmpButton>
+          )}
           <a
             href="mailto:hello@bmkrs.com"
             className="font-mono text-sm uppercase tracking-[0.12em] text-white/70 underline-offset-4 hover:text-white hover:underline"
@@ -829,7 +837,7 @@ function pageJsonLd(page: BmkPageContent) {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-export function BmkPage({ page }: { page: BmkPageContent }) {
+export function BmkPage({ page, closingAction }: { page: BmkPageContent; closingAction?: ClosingAction }) {
   const { openConsultation } = useConsultation();
   let alt = false;
   return (
@@ -853,7 +861,7 @@ export function BmkPage({ page }: { page: BmkPageContent }) {
             rendered
           );
         })}
-        <CtaSection cta={page.cta ?? defaultCta} onOpen={openConsultation} />
+        <CtaSection cta={page.cta ?? defaultCta} onOpen={openConsultation} action={closingAction} />
       </div>
     </PageShell>
   );
