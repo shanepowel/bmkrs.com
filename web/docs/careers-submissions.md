@@ -26,6 +26,14 @@ The receipt does not quote the note, include a link or add the submitter to a ma
 
 Run mocked request-handler cases from the root with `node --test web/lib/careers/submission.test.mjs`. The harness does not send mail or touch the database.
 
+### Receipt recovery gate
+
+Before enabling the form, confirm someone at the studio can reconcile a submission that reached the review inbox but did not get a receipt. The current form reports that partial success to the applicant and does not ask them to resubmit. It does not currently provide a studio recovery record.
+
+- In an isolated preview, use only approved test addresses and induce receipt rejection and an ambiguous timeout separately after the studio copy is accepted. Check that the studio still has the work and that a named reviewer can locate the receipt outcome using a shared submission reference. Check a normal accepted send in the test recipient's inbox.
+- If the preview does not expose the outcome, add a minimal internal record or alert keyed by the submission reference. Retain only the outcome, timestamp and available provider message IDs; do not duplicate the applicant's address, note or work link. Distinguish accepted by Resend from delivered by the recipient's mail system. Treat a timeout as unknown, not as a confirmed rejection.
+- Before any manual acknowledgement, check provider status and the studio's sent mail, then record any manual send once. Do not resend solely because a delivery event is delayed or the local call timed out. Resend idempotency keys expire after 24 hours; do not rely on replay after that point.
+
 ## Email submissions and TalentHR remain separate
 
 - Keep the original email workflow for applicants using `hello@bmkrs.com` or any verified legacy recipient, including applicants who do not use the form. Do not send a blanket auto-reply from a general services/support inbox.
