@@ -26,6 +26,14 @@ The receipt does not quote the note, include a link or add the submitter to a ma
 
 Run mocked request-handler cases from the root with `node --test web/lib/careers/submission.test.mjs`. The harness does not send mail or touch the database.
 
+### Candidate privacy gate
+
+Before activating the form, have the studio approve a short recruitment and portfolio section in the public privacy notice. Do not apply the sales consultation retention period by default. Make the finished section easy to reach from the website form and careers email invitation, before people provide their details. Keep Bench and TalentHR disclosures accurate to their distinct workflows.
+
+Suggested opening for review: “When you send work through our careers form or by email, we use your contact details, work samples and any note you include to assess your submission and respond.”
+
+Confirm the controller and privacy contact, lawful basis and purpose, who reviews submissions and which service providers handle them, retention period or criteria and deletion owner, any transfers as applicable, and whether anything is kept for future roles or freelance work. Align the actual mailbox, provider and other applicable retention settings with the notice. Do not publish a retention or future-use promise the studio has not agreed and cannot implement. See the [ICO right-to-be-informed guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-be-informed/) and [ICO recruitment guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/employment/recruitment-and-selection).
+
 ### Receipt recovery gate
 
 Before enabling the form, confirm someone at the studio can reconcile a submission that reached the review inbox but did not get a receipt. The current form reports that partial success to the applicant and does not ask them to resubmit. It does not currently provide a studio recovery record.
