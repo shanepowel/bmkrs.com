@@ -23,6 +23,8 @@ export const brand = {
   ctaSecondary: "See what we've made",
   social: {
     linkedin: "https://www.linkedin.com/company/bmkrs",
-    instagram: "https://instagram.com/bmkrs.global",
+    instagram: "https://www.instagram.com/bmkrs.global",
+    facebook: "https://www.facebook.com/bmkrs.global",
+    threads: "https://www.threads.com/@bmkrs.global",
   },
 } as const;

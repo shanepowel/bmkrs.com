@@ -79,7 +79,7 @@ const organisationJsonLd = {
           { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Crew' } },
         ],
       },
-      sameAs: [brand.social.linkedin, brand.social.instagram],
+      sameAs: Object.values(brand.social),
     },
     {
       '@type': 'WebSite',

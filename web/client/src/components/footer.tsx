@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { memo } from "react";
 import { Linkedin, Mail } from "lucide-react";
-import { SiInstagram } from "react-icons/si";
+import { SiFacebook, SiInstagram, SiThreads } from "react-icons/si";
 import { Container, Eyebrow, Grid, Stack, Text } from "@/components/system";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
@@ -123,6 +123,8 @@ const Footer = memo(function Footer() {
               {[
                 { href: brand.social.linkedin, label: "LinkedIn", icon: <Linkedin className="h-4 w-4" /> },
                 { href: brand.social.instagram, label: "Instagram", icon: <SiInstagram className="h-4 w-4" /> },
+                { href: brand.social.threads, label: "Threads", icon: <SiThreads className="h-4 w-4" /> },
+                { href: brand.social.facebook, label: "Facebook", icon: <SiFacebook className="h-4 w-4" /> },
                 { href: `mailto:${brand.email}`, label: "Email", icon: <Mail className="h-4 w-4" /> },
               ].map((s) => (
                 <a
