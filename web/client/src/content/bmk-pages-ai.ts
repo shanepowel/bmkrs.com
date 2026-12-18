@@ -313,7 +313,7 @@ export const aiPages: Record<string, BmkPageContent> = {
     path: "/ai/embernest",
     metaTitle: "EmberNest with bmkrs | Governed AI-assisted delivery",
     metaDescription:
-      "EmberNest is the governed delivery layer for AI-assisted software development. bmkrs helps teams set it up, assess their codebase and turn improvements into scoped, approved, evidenced work.",
+      "EmberNest is the governed delivery layer for AI-assisted software development. bmkrs helps teams set it up and turn improvements into scoped, evidenced work.",
     hero: {
       visual: "pipeline",
       code: "BMK / EMBERNEST",

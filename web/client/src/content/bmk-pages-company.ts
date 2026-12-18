@@ -157,7 +157,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/for/ctos",
     metaTitle: "For CTOs and digital leads | bmkrs",
     metaDescription:
-      "bmkrs helps CTOs and digital leads ship faster with AI while keeping control: governed AI-assisted delivery with EmberNest, AI tokenomics and senior delivery leadership.",
+      "bmkrs helps CTOs ship faster with AI while keeping control: governed AI-assisted delivery with EmberNest, AI tokenomics and senior delivery leadership.",
     hero: {
       code: "FOR / 04",
       eyebrow: "CTOs and digital leads",
@@ -204,7 +204,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/about",
     metaTitle: "About bmkrs | The people behind the studio",
     metaDescription:
-      "Meet the bmkrs team: Chloe, Duncan, Pedro, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
+      "Meet the bmkrs team: five senior people across design, engineering, AI-assisted delivery and commercial, making practical AI, products and brands. Part of LRC Labs.",
     hero: {
       visual: "team",
       code: "BMK / ABOUT",
@@ -403,7 +403,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/careers",
     metaTitle: "Careers | Make things with bmkrs",
     metaDescription:
-      "bmkrs is a small, senior studio. We're always keen to meet designers, engineers, AI builders, strategists, marketers, product thinkers and delivery leads who like shipping real things, and freelancers for our wider network.",
+      "Careers at bmkrs, a small, senior UK studio. We like meeting designers, engineers, AI builders, strategists and delivery leads who ship real things.",
     hero: {
       code: "BMK / CAREERS",
       eyebrow: "Careers",

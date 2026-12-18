@@ -18,7 +18,7 @@ export const brand = {
     "bmkrs is a small team of senior makers. We design, build and run practical AI, digital products and brands, and make sure each one earns its keep in cost, quality and results. We work in short, visible cycles so you can see the thing taking shape from week one.",
   metaTitle: "bmkrs | Practical AI, AI tokenomics and digital products",
   metaDescription:
-    "bmkrs helps organisations get real results from AI: pilots into production, AI-built software that stays solid, AI costs under control with tokenomics, and the products and brands around it. Small, senior, UK based.",
+    "bmkrs helps organisations get real results from AI: pilots into production, solid AI-built software and AI costs under control. Small, senior, UK based.",
   ctaPrimary: "Let's build something",
   ctaSecondary: "See what we've made",
   social: {
