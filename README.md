@@ -40,4 +40,4 @@ To reload the bundled copy into Sanity: `SANITY_API_WRITE_TOKEN=... npm run seed
 
 ## Other folders
 
-`apps/portal` and `packages/ui` are separate apps; `archive/` is legacy. The previous site lives in git history on `master`.
+The Bench (app.bmkrs.com) lives in its own repo, `shanepowel/bmkrs-bench`; `archive/` is legacy. The previous site lives in git history on `master`.
