@@ -1,4 +1,4 @@
-/** bmkrs brand constants: a small team of senior makers for practical AI, digital products and brands. */
+/** bmkrs brand constants: a small team of senior makers for digital products, with AI implemented and governed properly. */
 export const brand = {
   name: "bmkrs",
   nameDisplay: "bmkrs.",
@@ -12,13 +12,13 @@ export const brand = {
   url: "https://www.bmkrs.com",
   location: "UK based, working wherever the work is",
   foundingYear: "2026",
-  tagline: "Practical AI, digital products and brands, made real.",
-  shortTagline: "AI is everywhere. Results aren't. We make them real.",
+  tagline: "Digital products, built to last, with AI done properly.",
+  shortTagline: "Digital products, built to last. AI, done properly.",
   description:
-    "bmkrs is a small team of senior makers. We design, build and run practical AI, digital products and brands, and make sure each one earns its keep in cost, quality and results. We work in short, visible cycles so you can see the thing taking shape from week one.",
-  metaTitle: "bmkrs | Practical AI, AI tokenomics and digital products",
+    "bmkrs is a small team of senior makers. We design, build and run digital products, and implement AI in them the way a live service needs: governed from day one, measured against real outcomes and costed to pay its way. You see working software from week one.",
+  metaTitle: "bmkrs | Digital products, AI implementation and governance",
   metaDescription:
-    "bmkrs helps organisations get real results from AI: pilots into production, solid AI-built software and AI costs under control. Small, senior, UK based.",
+    "bmkrs designs and builds digital products, then implements AI in them properly: governed from day one and costed to pay back. Small, senior, UK based.",
   ctaPrimary: "Let's build something",
   ctaSecondary: "See what we've made",
   social: {
