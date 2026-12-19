@@ -1,7 +1,7 @@
 /**
  * Cookie consent for bmkrs.com: one source of truth for the banner, the analytics loader and the footer link.
  *
- * Only one optional category exists: analytics (Google Tag Manager and Mailchimp's site script). Nothing optional
+ * Only one optional category exists: analytics (Google Analytics and Mailchimp's site script). Nothing optional
  * loads until the visitor accepts. The choice is kept for 12 months and then asked for again, and it can be changed
  * at any time from "Cookie settings" in the footer.
  */

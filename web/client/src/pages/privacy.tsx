@@ -60,7 +60,7 @@ Contact us about data protection matters at privacy@bmkrs.com.`,
     body: `We use two categories of cookies:`,
     list: [
       "Strictly necessary cookies: required for the website to function. These do not require consent and cannot be switched off.",
-      "Analytics cookies: set by Google Analytics, Google Tag Manager and Mailchimp's site script to understand how visitors use the site. These load only after you accept them in our cookie banner, and we ask again after 12 months. You can withdraw consent at any time from Cookie settings in the footer of every page.",
+      "Analytics cookies: set by Google Analytics and Mailchimp's site script to understand how visitors use the site. These load only after you accept them in our cookie banner, and we ask again after 12 months. You can withdraw consent at any time from Cookie settings in the footer of every page.",
     ],
   },
   {
