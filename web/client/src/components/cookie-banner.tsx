@@ -51,7 +51,7 @@ const CookieBanner = () => {
           Can we measure how this site is used?
         </h2>
         <p className="text-sm leading-relaxed text-white/75">
-          With your permission we load Google Tag Manager and Mailchimp&apos;s site script, which set cookies to show
+          With your permission we load Google Analytics and Mailchimp&apos;s site script, which set cookies to show
           us which pages are read. Nothing is loaded unless you accept. You can change your mind at any time from
           Cookie settings in the footer.
         </p>
@@ -73,7 +73,7 @@ const CookieBanner = () => {
                   Analytics
                 </label>
                 <p className="text-xs leading-relaxed text-white/60">
-                  Google Tag Manager and Mailchimp. Kept for 12 months, then we ask again.
+                  Google Analytics and Mailchimp. Kept for 12 months, then we ask again.
                 </p>
               </div>
               <Switch
