@@ -45,7 +45,9 @@ const nextConfig: NextConfig = {
       r('/motion', '/services'),
       r('/network', '/about'),
       r('/work', '/our-work'),
-      r('/work/:slug(freelance-near-me|viralyz|three18-media|data-deep-clean|kaizened|podcast-studio-london)', '/our-work'),
+      // Case studies that now have their own page go straight to it.
+      r('/work/:slug(viralyz|kaizened|podcast-studio-london)', '/our-work/:slug'),
+      r('/work/:slug(freelance-near-me|three18-media|data-deep-clean)', '/our-work'),
       r('/work/:slug*', '/our-work'),
       // Track record now lives on the Work page.
       r('/case-studies', '/our-work'),
@@ -69,6 +71,13 @@ const nextConfig: NextConfig = {
       r('/feed', '/insights'),
       r('/discover', '/our-work'),
       r('/bookmarklet', '/'),
+      // Files and folders from the old static site (archive/legacy-public-site).
+      r('/index.html', '/'),
+      r('/index.php', '/'),
+      r('/blog', '/insights'),
+      r('/blog/:path*', '/insights'),
+      r('/dashboard', '/'),
+      r('/dashboard/:path*', '/'),
     ];
   },
   async headers() {
