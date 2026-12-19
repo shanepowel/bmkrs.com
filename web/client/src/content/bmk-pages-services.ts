@@ -48,7 +48,7 @@ export const servicesPages: Record<string, BmkPageContent> = {
     id: "services",
     style: "portfolio",
     path: "/services",
-    metaTitle: "What we make | Brand, products and AI | bmkrs",
+    metaTitle: "What we make: brand, digital products and practical AI | bmkrs",
     metaDescription:
       "bmkrs designs, builds and launches digital products, websites and brands, with AI implemented and governed properly. Small, senior team.",
     hero: {
