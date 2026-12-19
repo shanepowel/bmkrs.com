@@ -14,7 +14,7 @@ const KIT = "/brand/bmkrs-brand-kit.zip";
 const facts = [
   { label: "Name", value: "bmkrs (always lowercase)" },
   { label: "Company", value: `${brand.legalName}, trading as bmkrs` },
-  { label: "What we do", value: "Brands, digital products and practical AI" },
+  { label: "What we do", value: "Digital products, with AI implemented and governed properly" },
   { label: "Part of", value: "LRC Labs, a UK company that builds and runs software products" },
   { label: "Based", value: "UK, working wherever the work is" },
   { label: "Press contact", value: "hello@bmkrs.com" },
@@ -23,11 +23,11 @@ const facts = [
 const boilerplates = [
   {
     label: "One line",
-    text: "bmkrs is a small, senior studio that designs, builds and launches brands, digital products and practical AI.",
+    text: "bmkrs is a small, senior studio that designs and builds digital products, with AI implemented and governed properly.",
   },
   {
     label: "Short",
-    text: "bmkrs is a small, senior studio that designs, builds and launches brands, digital products and practical AI. It works in short, visible cycles, helps organisations control what their AI costs, and runs its own products, including EmberNest, Viralyz, FreelanceNearMe and OneScope. bmkrs is part of LRC Labs, a UK company that builds and runs software products.",
+    text: "bmkrs is a small, senior studio that designs and builds digital products, with AI implemented and governed properly. It works in short, visible cycles, helps organisations control what their AI costs, and runs its own products, including EmberNest, Viralyz, FreelanceNearMe and OneScope. bmkrs is part of LRC Labs, a UK company that builds and runs software products.",
   },
 ];
 

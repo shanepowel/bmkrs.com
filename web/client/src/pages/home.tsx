@@ -42,18 +42,6 @@ type StageSlide = {
 
 const stageSlides: StageSlide[] = [
   {
-    id: "embernest",
-    tab: "EmberNest",
-    domain: "embernest.ai",
-    tag: "Our product · AI governance",
-    title: "Governed AI-assisted software delivery",
-    summary: "Scopes, approves and evidences every AI-written code change so engineering speed never turns into debt.",
-    href: "/ai/embernest",
-    ctaLabel: "Explore EmberNest",
-    img: shotEmbernestDesktop,
-    alt: "EmberNest governed AI software delivery platform",
-  },
-  {
     id: "landbank",
     tab: "Landbank",
     domain: "landbankfinance.com",
@@ -64,6 +52,18 @@ const stageSlides: StageSlide[] = [
     ctaLabel: "Read case study",
     img: shotLandbankDesktop,
     alt: "Landbank Finance UK property development appraisal platform",
+  },
+  {
+    id: "embernest",
+    tab: "EmberNest",
+    domain: "embernest.ai",
+    tag: "Our product · AI governance",
+    title: "Governed AI-assisted software delivery",
+    summary: "Scopes, approves and evidences every AI-written code change so engineering speed never turns into debt.",
+    href: "/ai/embernest",
+    ctaLabel: "Explore EmberNest",
+    img: shotEmbernestDesktop,
+    alt: "EmberNest governed AI software delivery platform",
   },
   {
     id: "lazelo",
@@ -155,35 +155,35 @@ const landscape = [
 const gaps = [
   {
     num: "01",
-    title: "From pilot to production",
-    body: "Most AI never leaves the demo. We pick the use case most likely to pay back, prove it on your real data in two weeks, then ship it with the guardrails a live service needs.",
-    tags: ["2-week AI Sprint", "Production guardrails"],
-    href: "/ai",
-    link: "Practical AI",
+    title: "Products people choose",
+    body: "We design and build apps, portals and platforms on a modern stack, with the brand, content and accessibility done properly. People pick them, use them and find them, including when AI answers first.",
+    tags: ["Product design and build", "Next.js and Sanity"],
+    href: "/services/products",
+    link: "Digital products",
   },
   {
     num: "02",
-    title: "Software that stays solid",
-    body: "AI writes code faster than teams can review it. We keep AI-assisted work scoped, approved and evidenced with EmberNest, so speed never turns into mess.",
-    tags: ["EmberNest", "Codebase governance"],
+    title: "AI implemented, not just piloted",
+    body: "Most AI never leaves the demo. We check readiness first, prove the use case on your real data in two weeks, then build it into the product with the monitoring and guardrails a live service needs.",
+    tags: ["AI readiness", "2-week AI Sprint"],
+    href: "/ai",
+    link: "AI implementation",
+  },
+  {
+    num: "03",
+    title: "Governance that keeps you moving",
+    body: "Explainability, audit trails and approval gates are built in from day one, and fit your existing assurance and stage gates rather than bypassing them. EmberNest keeps every AI-written code change scoped, approved and evidenced.",
+    tags: ["AI governance", "EmberNest"],
     href: "/ai/embernest",
     link: "Governed delivery",
   },
   {
-    num: "03",
+    num: "04",
     title: "AI costs you can defend",
     body: "Token prices keep falling while bills keep rising. We measure the cost per outcome, route work to the right models and set spend caps that hold at scale.",
     tags: ["Cost per outcome", "Model routing"],
     href: "/ai/tokenomics",
     link: "AI tokenomics",
-  },
-  {
-    num: "04",
-    title: "Found when AI answers first",
-    body: "Fewer buyers click ten blue links now. We build brands, fast platforms and clear content that people remember and AI tools cite accurately.",
-    tags: ["Brand identity", "Next.js & Sanity"],
-    href: "/services/websites",
-    link: "Brand and platforms",
   },
 ];
 
@@ -211,15 +211,16 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
               </div>
 
               <h1 className="font-display text-[clamp(2.35rem,5vw,4.15rem)] font-extrabold leading-[1.01] tracking-[-0.03em] text-[#F6F4EE] [font-stretch:106%]">
-                <span className="block">AI is everywhere.</span>
-                <span className="block">Results aren&apos;t.</span>
-                <span className="mt-1.5 block text-[#F85C70]">We make them real.</span>
+                <span className="block">Digital products,</span>
+                <span className="block">built to last.</span>
+                <span className="mt-1.5 block text-[#F85C70]">AI, done properly.</span>
               </h1>
 
               <p className="mt-6 max-w-[52ch] text-base leading-[1.68] text-[#F6F4EE]/80 sm:text-lg">
-                bmkrs is a small team of senior makers. We design, build and run practical AI,
-                digital products and brands, and make sure each one earns its keep in cost,
-                quality and commercial results. You see working progress from week one.
+                bmkrs is a small team of senior makers. We design and build digital products,
+                then implement AI in them the way a live service needs: governed from day one,
+                measured against real outcomes and costed to pay its way. You see working
+                software from week one.
               </p>
 
               <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
@@ -394,11 +395,11 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           <SectionHead
             title={
               <>
-                Adoption is racing ahead.{" "}
-                <span className="text-[#C2354B]">Results are not.</span>
+                AI is going into every product.{" "}
+                <span className="text-[#C2354B]">Few get it into production.</span>
               </>
             }
-            lead="Almost every organisation is trying AI, yet far fewer are getting profit impact, engineering trust or cost control from it. That gap is where our work sits."
+            lead="Almost every organisation is adding AI to its products and services, yet far fewer get it live, keep it governed or control what it costs. That gap is where our work sits."
           />
           <StatGrid items={landscape} visible={statsVisible} />
           <p className="mt-5 font-mono text-xs text-[#5A607A]">{statsFootnote}</p>
@@ -409,8 +410,8 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
       <section ref={gapsRef} className="border-b border-[#DCD7CA] bg-[#FCFBF8] py-20 text-[#0D122B] lg:py-28">
         <Container>
           <SectionHead
-            title="Four gaps we close."
-            lead="Each one shows up in the research above, and each one has a practical, measurable fix."
+            title="Four things we get right."
+            lead="A product people choose, with AI that is implemented, governed and costed properly. Each one has a practical, measurable fix."
           />
           <ul className="divide-y divide-[#DCD7CA] border-y border-[#DCD7CA]">
             {gaps.map((g, i) => (
@@ -573,7 +574,7 @@ const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomePr
           >
             <div className="lg:col-span-8">
               <h2 className="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F6F4EE] [font-stretch:106%]">
-                Got an idea, or an AI pilot that&apos;s stuck?{" "}
+                Got a product to build, or AI to get right?{" "}
                 <span className="text-[#F85C70]">Let&apos;s make it real.</span>
               </h2>
               <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-[#F6F4EE]/78 sm:text-lg">
