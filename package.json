@@ -7,19 +7,14 @@
     "dev": "npm run dev --prefix web",
     "install:web": "npm ci --prefix web",
     "build": "npm run build --prefix web",
-    "vercel-build": "npm run build",
     "lint": "npm run lint --prefix web",
     "start": "npm run start --prefix web",
-    "seed:sanity": "npm run seed:sanity --prefix web"
+    "seed:sanity": "npm run seed:sanity --prefix web",
+    "check": "npm run check --prefix web"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/shanepowel/bmkrs.com.git"
   },
-  "license": "UNLICENSED",
-  "dependencies": {
-    "next": "16.4.6",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
-  }
+  "license": "UNLICENSED"
 }
