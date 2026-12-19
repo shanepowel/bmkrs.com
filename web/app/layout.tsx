@@ -10,6 +10,7 @@ const archivo = Archivo({
   axes: ['wdth'],
   display: 'swap',
   variable: '--font-archivo',
+  fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
 });
 
 const plexMono = IBM_Plex_Mono({
@@ -17,6 +18,7 @@ const plexMono = IBM_Plex_Mono({
   weight: ['400', '500'],
   display: 'swap',
   variable: '--font-plex-mono',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 });
 
 const organisationJsonLd = {
@@ -125,7 +127,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" suppressHydrationWarning className={`${archivo.variable} ${plexMono.variable}`}>
-      <body className={archivo.className}>
+      <body suppressHydrationWarning className={archivo.className}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organisationJsonLd) }}

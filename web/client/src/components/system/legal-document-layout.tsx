@@ -1,10 +1,9 @@
 import * as React from "react";
 import { PageShell } from "./page-shell";
-import { PageHero } from "./page-hero";
 import { Section } from "./section";
+import { Container } from "./container";
 import { Stack } from "./stack";
 import { Grid } from "./grid";
-import { Text, Eyebrow } from "./text";
 
 export type LegalDocumentSection = {
   title: string;
@@ -16,44 +15,39 @@ export interface LegalDocumentLayoutProps {
   title: React.ReactNode;
   titleTestId?: string;
   lastUpdated: string;
-  /** Overrides the default “Last updated: …” line under the title. */
   lastUpdatedLine?: React.ReactNode;
   intro?: React.ReactNode;
   sections: LegalDocumentSection[];
-  /** Optional prose block after sections, before the company information band. */
   afterSections?: React.ReactNode;
   companyInfo: [string, string][];
 }
 
-const legalContainerClass = "max-w-[860px]";
+const legalContainerClass = "max-w-[780px]";
 
-/** Heading anchor, e.g. "Cookies" → "cookies", so other pages can link to a section. */
-const sectionId = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const sectionId = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function LegalProseBlock({ section }: { section: LegalDocumentSection }) {
   return (
     <section id={sectionId(section.title)} className="scroll-mt-28">
-      <div className="mb-5 flex items-start gap-4">
-        <div className="mt-0.5 h-7 w-0.5 flex-shrink-0 rounded bg-[#F85C70]" />
-        <Text variant="h3">{section.title}</Text>
-      </div>
+      <h2 className="font-display text-xl font-bold tracking-[-0.015em] text-[#0D122B] sm:text-2xl">
+        {section.title}
+      </h2>
       {section.body ? (
-        <div className="space-y-4 pl-[calc(0.5rem+1rem)]">
+        <div className="mt-3 space-y-4">
           {section.body.split("\n\n").map((para, i) => (
-            <Text key={i} variant="body" tone="muted">
+            <p key={i} className="text-base leading-[1.7] text-[#3E4460]">
               {para}
-            </Text>
+            </p>
           ))}
         </div>
       ) : null}
       {section.list ? (
-        <ul className="mt-3 space-y-3 pl-[calc(0.5rem+1rem)]">
+        <ul className="mt-4 space-y-2.5">
           {section.list.map((item) => (
-            <li key={item} className="flex items-start gap-3">
-              <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#F85C70]" />
-              <Text as="span" variant="body" tone="muted">
-                {item}
-              </Text>
+            <li key={item} className="flex items-start gap-3 text-base leading-[1.65] text-[#3E4460]">
+              <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2354B]" aria-hidden />
+              <span>{item}</span>
             </li>
           ))}
         </ul>
@@ -62,7 +56,6 @@ function LegalProseBlock({ section }: { section: LegalDocumentSection }) {
   );
 }
 
-/** Standard layout for legal and policy pages: navy hero, prose body, company facts band. */
 export function LegalDocumentLayout({
   title,
   titleTestId,
@@ -74,45 +67,42 @@ export function LegalDocumentLayout({
   companyInfo,
 }: LegalDocumentLayoutProps) {
   return (
-    <PageShell>
-      <PageHero
-        eyebrow="Legal"
-        title={<span data-testid={titleTestId}>{title}</span>}
-        padding="lg"
-        contentClassName={legalContainerClass}
-      >
-        {lastUpdatedLine ?? (
-          <Text variant="small" tone="white-45">
-            Last updated: {lastUpdated}
-          </Text>
-        )}
-      </PageHero>
+    <PageShell className="bg-[#F6F4EE]">
+      <header className="bg-[#0D122B] py-16 text-[#F6F4EE] lg:py-20">
+        <Container className={legalContainerClass}>
+          <h1
+            className="font-display text-[clamp(2.1rem,4.5vw,3.4rem)] font-extrabold leading-[1.04] tracking-[-0.03em] [font-stretch:105%]"
+            data-testid={titleTestId}
+          >
+            {title}
+          </h1>
+          <div className="mt-4 font-mono text-xs text-[#F6F4EE]/65">
+            {lastUpdatedLine ?? <>Last updated: {lastUpdated}</>}
+          </div>
+        </Container>
+      </header>
 
-      <Section tone="white" padding="lg" containerClassName={legalContainerClass}>
+      <Section tone="mist" padding="lg" containerClassName={legalContainerClass}>
         <Stack gap="2xl">
           {intro ? (
-            <Text variant="body" tone="muted" className="max-w-none">
-              {intro}
-            </Text>
+            <p className="text-base leading-[1.72] text-[#2A3050] sm:text-lg">{intro}</p>
           ) : null}
-          <Stack gap="2xl">
+          <div className="space-y-10 divide-y divide-[#DCD7CA] [&>section+section]:pt-10">
             {sections.map((section) => (
               <LegalProseBlock key={section.title} section={section} />
             ))}
-          </Stack>
+          </div>
           {afterSections}
         </Stack>
       </Section>
 
-      <Section tone="mist" padding="sm" containerClassName={legalContainerClass}>
-        <Eyebrow className="mb-6 text-[#5B5E72]">Company information</Eyebrow>
+      <Section tone="white" padding="sm" containerClassName={legalContainerClass} className="border-t border-[#DCD7CA]">
+        <h2 className="mb-5 font-display text-lg font-bold text-[#0D122B]">Company information</h2>
         <Grid cols={2} gap="md" equal={false}>
           {companyInfo.map(([label, value]) => (
             <div key={label}>
-              <Text variant="caption" className="mb-1 uppercase tracking-[0.08em] text-[#5B5E72]">
-                {label}
-              </Text>
-              <Text variant="small">{value}</Text>
+              <p className="font-mono text-xs text-[#5A607A]">{label}</p>
+              <p className="mt-1 text-sm font-medium text-[#0D122B]">{value}</p>
             </div>
           ))}
         </Grid>

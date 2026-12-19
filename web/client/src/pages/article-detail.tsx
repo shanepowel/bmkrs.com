@@ -3,25 +3,24 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, Calendar, Clock, Download, Share2, BookOpen, TrendingUp, Users, Shield, ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  ArrowLeft,
+  Calendar,
+  Clock,
+  Printer,
+  Share2,
+  ArrowRight,
+  ChevronDown,
+  ChevronUp,
+} from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import { InsightCover } from "@/components/bmk/insight-cover";
+import { SpecTag } from "@/components/bmk/ui";
 import { StructuredData } from "@/components/structured-data";
 import { createArticleSchema, createBreadcrumbSchema, createFAQSchema } from "@/lib/schemas";
-import DOMPurify from 'isomorphic-dompurify';
-import {
-  AmpButton,
-  BreadcrumbBar,
-  Container,
-  CtaBand,
-  Eyebrow,
-  PageShell,
-  Section,
-  Stack,
-  Surface,
-  Text,
-} from "@/components/system";
+import DOMPurify from "isomorphic-dompurify";
+import { AmpButton, BreadcrumbBar, Container, PageShell } from "@/components/system";
 
 interface FAQItem {
   question: string;
@@ -39,7 +38,6 @@ interface ArticleContent {
   title: string;
   slug: string;
   content: {
-    /** Article category, e.g. "AI tokenomics". Picks the cover motif. */
     type?: string;
     description?: string;
     body?: string;
@@ -61,9 +59,7 @@ interface ArticleContent {
 
 interface ArticleDetailProps {
   onOpenConsultation: (serviceType?: string) => void;
-  /** Article fetched on the server, so the full text is in the first HTML for search engines and AI crawlers. */
   initialArticle?: ArticleContent | null;
-  /** Up to three further reads, same topic first, chosen on the server. */
   related?: RelatedRead[];
 }
 
@@ -75,117 +71,149 @@ export interface RelatedRead {
   readTime?: string;
 }
 
-/** "More on this topic": keeps a reader moving to the next article instead of leaving. */
 function MoreReads({ reads, topic }: { reads: RelatedRead[]; topic?: string }) {
   if (!reads.length) return null;
   const sameTopic = topic && reads.every((r) => r.type === topic);
-  // "Brand and identity" reads as "brand and identity" mid-sentence; "AI tokenomics" keeps its capitals.
   const inline = (t: string) => (/^[A-Z]{2}/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1));
   return (
-    <Section tone="transparent" padding="md" className="border-t border-[#E5E3EE] py-16 lg:py-20">
-      <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <Eyebrow tone="coralOnLight" className="mb-3">Keep reading</Eyebrow>
-          <Text variant="h2">{sameTopic ? `More on ${inline(topic!)}` : "More from the studio"}</Text>
+    <section className="border-t border-[#DCD7CA] bg-[#ECE8DD]/60 py-16 lg:py-20" data-no-print="true">
+      <Container>
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0D122B] sm:text-3xl">
+            {sameTopic ? `More on ${inline(topic!)}` : "More from the studio"}
+          </h2>
+          <Link
+            href={topic ? `/insights?topic=${topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : "/insights"}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2354B] hover:text-[#0D122B]"
+          >
+            {topic ? `All ${inline(topic)} notes` : "All notes"} <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
-        <Link
-          href={topic ? `/insights?topic=${topic.toLowerCase().replace(/[^a-z0-9]+/g, "-")}` : "/insights"}
-          className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#C23A4F] hover:gap-3 transition-all"
-        >
-          {topic ? `All ${inline(topic)} notes` : "All notes"} <ArrowRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-      <ul className="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
-        {reads.map((r) => (
-          <li key={r.slug}>
-            <Link href={`/insights/${r.slug}`} className="amp-focus-ring-on-light group block">
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E5DC]">
-                <InsightCover slug={r.slug} category={r.type} className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.035]" />
-                {r.type && (
-                  <span className="absolute left-4 top-4 bg-[#181F4F]/90 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white">
-                    {r.type}
-                  </span>
-                )}
-              </div>
-              <h3 className="mt-5 font-display text-xl font-bold leading-snug tracking-[-0.01em] text-[#181F4F] [font-stretch:108%]">
-                <span className="bg-[linear-gradient(#F85C70,#F85C70)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
-                  {r.title}
-                </span>
-              </h3>
-              <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-[#5B5E72]">
-                {r.date ? new Date(r.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "Recent"}
-                {r.readTime ? ` · ${r.readTime}` : ""}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Section>
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {reads.map((r) => (
+            <li key={r.slug}>
+              <Link
+                href={`/insights/${r.slug}`}
+                className="bmk-card-interactive group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#FCFBF8]"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden border-b border-[#DCD7CA] bg-[#0D122B]">
+                  <InsightCover
+                    slug={r.slug}
+                    category={r.type}
+                    className="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  {r.type && <SpecTag className="mb-3 w-fit">{r.type}</SpecTag>}
+                  <h3 className="font-display text-lg font-bold leading-snug tracking-[-0.015em] text-[#0D122B] transition-colors group-hover:text-[#C2354B]">
+                    {r.title}
+                  </h3>
+                  <p className="mt-auto pt-4 font-mono text-xs tabular-nums text-[#5A607A]">
+                    {r.date ? new Date(r.date).toLocaleDateString("en-GB", { month: "short", year: "numeric" }) : "Recent"}
+                    {r.readTime ? ` · ${r.readTime}` : ""}
+                  </p>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
   );
 }
 
+/**
+ * Safe lightweight Markdown-to-HTML formatter.
+ * Fixes previous regex bug where `/^. (.+)$/` turned any line beginning with "A " or "I " into a list bullet.
+ */
 function formatArticleContent(content: string): string {
   let html = content;
-  
-  html = html.replace(/^### (.+)$/gm, '<h3>$1</h3>');
-  html = html.replace(/^## (.+)$/gm, '<h2>$1</h2>');
-  html = html.replace(/^# (.+)$/gm, '<h1>$1</h1>');
-  html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  html = html.replace(/```([\s\S]+?)```/g, '<pre><code>$1</code></pre>');
+
+  html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
+  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  html = html.replace(/```([\s\S]+?)```/g, "<pre><code>$1</code></pre>");
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
-  
-  const lines = html.split('\n');
+
+  const lines = html.split("\n");
   const processedLines: string[] = [];
   let inUnorderedList = false;
   let inOrderedList = false;
-  
+
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const isUnorderedItem = /^. (.+)$/.test(line);
+    const isUnorderedItem = /^[-*•] (.+)$/.test(line);
     const isOrderedItem = /^\d+\. (.+)$/.test(line);
-    
+
     if (isUnorderedItem) {
-      if (inOrderedList) { processedLines.push('</ol>'); inOrderedList = false; }
-      if (!inUnorderedList) { processedLines.push('<ul>'); inUnorderedList = true; }
-      processedLines.push(line.replace(/^. (.+)$/, '<li>$1</li>'));
+      if (inOrderedList) {
+        processedLines.push("</ol>");
+        inOrderedList = false;
+      }
+      if (!inUnorderedList) {
+        processedLines.push("<ul>");
+        inUnorderedList = true;
+      }
+      processedLines.push(line.replace(/^[-*•] (.+)$/, "<li>$1</li>"));
     } else if (isOrderedItem) {
-      if (inUnorderedList) { processedLines.push('</ul>'); inUnorderedList = false; }
-      if (!inOrderedList) { processedLines.push('<ol>'); inOrderedList = true; }
-      processedLines.push(line.replace(/^\d+\. (.+)$/, '<li>$1</li>'));
+      if (inUnorderedList) {
+        processedLines.push("</ul>");
+        inUnorderedList = false;
+      }
+      if (!inOrderedList) {
+        processedLines.push("<ol>");
+        inOrderedList = true;
+      }
+      processedLines.push(line.replace(/^\d+\. (.+)$/, "<li>$1</li>"));
     } else {
-      if (inUnorderedList) { processedLines.push('</ul>'); inUnorderedList = false; }
-      if (inOrderedList) { processedLines.push('</ol>'); inOrderedList = false; }
+      if (inUnorderedList) {
+        processedLines.push("</ul>");
+        inUnorderedList = false;
+      }
+      if (inOrderedList) {
+        processedLines.push("</ol>");
+        inOrderedList = false;
+      }
       processedLines.push(line);
     }
   }
-  
-  if (inUnorderedList) processedLines.push('</ul>');
-  if (inOrderedList) processedLines.push('</ol>');
-  
-  html = processedLines.join('\n');
-  html = html.replace(/^> (.+)$/gm, '<blockquote>$1</blockquote>');
-  html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
-  html = html.split('\n\n').map(para => {
-    if (para.startsWith('<') || para.trim() === '') return para;
-    return `<p>${para.replace(/\n/g, '<br />')}</p>`;
-  }).join('\n');
-  
-  return DOMPurify.sanitize(html, {
-    ALLOWED_TAGS: ['h1', 'h2', 'h3', 'h4', 'p', 'strong', 'em', 'ul', 'ol', 'li', 'blockquote', 'code', 'pre', 'br', 'a'],
-    ALLOWED_ATTR: ['href', 'target', 'rel']
-  });
-}
 
-function getTypeIcon(type: string) {
-  switch (type.toLowerCase()) {
-    case "white paper":
-    case "research synthesis": return BookOpen;
-    case "research report": return TrendingUp;
-    case "thought leadership": return Users;
-    case "emergency guide": return Shield;
-    default: return BookOpen;
-  }
+  if (inUnorderedList) processedLines.push("</ul>");
+  if (inOrderedList) processedLines.push("</ol>");
+
+  html = processedLines.join("\n");
+  html = html.replace(/^> (.+)$/gm, "<blockquote>$1</blockquote>");
+  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+  html = html
+    .split("\n\n")
+    .map((para) => {
+      if (para.startsWith("<") || para.trim() === "") return para;
+      return `<p>${para.replace(/\n/g, "<br />")}</p>`;
+    })
+    .join("\n");
+
+  return DOMPurify.sanitize(html, {
+    ALLOWED_TAGS: [
+      "h1",
+      "h2",
+      "h3",
+      "h4",
+      "p",
+      "strong",
+      "em",
+      "ul",
+      "ol",
+      "li",
+      "blockquote",
+      "code",
+      "pre",
+      "br",
+      "a",
+    ],
+    ALLOWED_ATTR: ["href", "target", "rel"],
+  });
 }
 
 const defaultRelatedServices: RelatedService[] = [
@@ -196,38 +224,41 @@ const defaultRelatedServices: RelatedService[] = [
 ];
 
 function FAQAccordion({ faqs }: { faqs: FAQItem[] }) {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <Stack gap="sm">
+    <div className="divide-y divide-[#DCD7CA] overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#FCFBF8]">
       {faqs.map((faq, index) => (
-        <Surface key={index} variant="bordered" padding="none" radius="md" className="overflow-hidden">
+        <div key={index}>
           <button
-            className="amp-focus-ring-on-light flex w-full items-start justify-between gap-4 px-6 py-5 text-left transition-colors duration-150 hover:bg-gray-50"
+            type="button"
+            className="flex w-full items-start justify-between gap-4 px-6 py-5 text-left transition-colors hover:bg-[#ECE8DD]/40"
             onClick={() => setOpenIndex(openIndex === index ? null : index)}
             aria-expanded={openIndex === index}
           >
-            <Text as="span" variant="body" className="font-semibold leading-snug">
+            <span className="font-display text-base font-bold leading-snug text-[#0D122B] sm:text-lg">
               {faq.question}
-            </Text>
-            <span className="mt-0.5 shrink-0 text-[#F85C70]">
+            </span>
+            <span className="mt-0.5 shrink-0 text-[#C2354B]">
               {openIndex === index ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
             </span>
           </button>
           {openIndex === index && (
-            <div className="border-t border-[#E5E3EE] px-6 pb-5">
-              <Text variant="small" tone="muted" className="pt-4">
-                {faq.answer}
-              </Text>
+            <div className="border-t border-[#E7E3D7] px-6 pb-5 pt-4 text-sm leading-[1.68] text-[#464C68] sm:text-base">
+              {faq.answer}
             </div>
           )}
-        </Surface>
+        </div>
       ))}
-    </Stack>
+    </div>
   );
 }
 
-export default function ArticleDetail({ onOpenConsultation, initialArticle, related = [] }: ArticleDetailProps) {
+export default function ArticleDetail({
+  onOpenConsultation,
+  initialArticle,
+  related = [],
+}: ArticleDetailProps) {
   const params = useParams<{ slug: string }>();
   const slug = params?.slug;
   const [article, setArticle] = useState<ArticleContent | null>(initialArticle ?? null);
@@ -242,7 +273,10 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle, rela
         setIsLoading(true);
         const response = await fetch(`/api/cms/content/slug/${slug}`);
         const data = await response.json();
-        if (!data.success) { setError("Article not found"); return; }
+        if (!data.success) {
+          setError("Article not found");
+          return;
+        }
         setArticle(data.data);
       } catch (err) {
         console.error("Error fetching article:", err);
@@ -258,98 +292,164 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle, rela
   const articleFaqs = article?.content?.faq || [];
   const articleRelatedServices = article?.content?.relatedServices || defaultRelatedServices;
 
-
   const handleShare = () => {
     if (navigator.share) {
-      navigator.share({
-        title: article?.title,
-        text: article?.content?.description,
-        url: window.location.href,
-      }).catch(() => {});
+      navigator
+        .share({
+          title: article?.title,
+          text: article?.content?.description,
+          url: window.location.href,
+        })
+        .catch(() => {});
     } else {
       navigator.clipboard.writeText(window.location.href);
-      toast({ title: "Link copied", description: "Article link copied to clipboard" });
+      toast({ title: "Link copied", description: "Article link copied to your clipboard." });
     }
   };
 
-  const handleDownload = () => {
-    toast({ title: "Download initiated", description: "Your article download will begin shortly" });
+  const handlePrintPdf = () => {
+    window.print();
   };
 
   if (isLoading) {
     return (
-      <PageShell className="bg-background">
-        <Section tone="transparent" padding="md" contained={false}>
-          <Container size="narrow">
-            <div className="animate-pulse space-y-8 py-20">
-              <div className="h-8 w-1/4 rounded bg-muted" />
-              <div className="h-12 w-3/4 rounded bg-muted" />
-              <div className="h-64 rounded bg-muted" />
-              <div className="space-y-4">
-                <div className="h-4 rounded bg-muted" />
-                <div className="h-4 rounded bg-muted" />
-                <div className="h-4 w-5/6 rounded bg-muted" />
-              </div>
-            </div>
-          </Container>
-        </Section>
+      <PageShell className="bg-[#F6F4EE]">
+        <Container size="narrow" className="py-20">
+          <div className="animate-pulse space-y-6">
+            <div className="h-6 w-28 rounded bg-[#DCD7CA]" />
+            <div className="h-12 w-3/4 rounded bg-[#DCD7CA]" />
+            <div className="h-64 rounded-xl bg-[#DCD7CA]" />
+          </div>
+        </Container>
       </PageShell>
     );
   }
 
   if (error || !article) {
     return (
-      <PageShell className="bg-background">
-        <Section tone="transparent" padding="md" contained={false}>
-          <Container size="narrow" className="py-20 text-center">
-            <Text variant="h2" className="mb-4">Article Not Found</Text>
-            <Text variant="lead" tone="muted" className="mb-8">
-              The article you are looking for does not exist or has been removed.
-            </Text>
-            <AmpButton asChild data-testid="button-back-to-insights">
-              <Link href="/insights">
-                <ArrowLeft className="h-4 w-4" />
-                Back to Insights
-              </Link>
-            </AmpButton>
-          </Container>
-        </Section>
+      <PageShell className="bg-[#F6F4EE]">
+        <Container size="narrow" className="py-24 text-center">
+          <h1 className="font-display text-3xl font-bold text-[#0D122B]">Note not found</h1>
+          <p className="mt-3 text-base text-[#464C68]">
+            The article you are looking for does not exist or has moved.
+          </p>
+          <AmpButton asChild variant="navy" size="md" className="mt-8" data-testid="button-back-to-insights">
+            <Link href="/insights">
+              <ArrowLeft className="h-4 w-4" />
+              Back to Insights
+            </Link>
+          </AmpButton>
+        </Container>
       </PageShell>
     );
   }
 
-  const Icon = getTypeIcon(article.type);
   const dateIso = article.content?.date ? new Date(article.content.date).toISOString() : new Date().toISOString();
   const dateDisplay = article.content?.date
-    ? new Date(article.content.date).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
-    : '';
+    ? new Date(article.content.date).toLocaleDateString("en-GB", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      })
+    : "";
 
   const articleSchema = createArticleSchema({
     headline: article.title,
-    description: article.content?.description || '',
+    description: article.content?.description || "",
     url: `https://www.bmkrs.com/insights/${article.slug}`,
     datePublished: dateIso,
     dateModified: article.lastModified ? new Date(article.lastModified).toISOString() : dateIso,
-    authorName: article.content?.author || 'bmkrs',
+    authorName: article.content?.author || "bmkrs",
     image: article.content?.image || undefined,
-    keywords: articleTags.length > 0
-      ? articleTags
-      : ['AI', 'AI tokenomics', 'digital products', 'brand'],
+    keywords: articleTags.length > 0 ? articleTags : ["AI", "AI tokenomics", "digital products", "brand"],
   });
 
   const breadcrumbSchema = createBreadcrumbSchema([
-    { name: 'Home', url: 'https://www.bmkrs.com/' },
-    { name: 'Insights', url: 'https://www.bmkrs.com/insights' },
+    { name: "Home", url: "https://www.bmkrs.com/" },
+    { name: "Insights", url: "https://www.bmkrs.com/insights" },
     { name: article.title, url: `https://www.bmkrs.com/insights/${article.slug}` },
   ]);
 
   const faqSchema = articleFaqs.length > 0 ? createFAQSchema(articleFaqs) : null;
 
   return (
-    <PageShell className="relative overflow-hidden bg-background">
+    <PageShell className="bg-[#F6F4EE]">
+      <StructuredData data={articleSchema} id="article-schema" />
+      <StructuredData data={breadcrumbSchema} id="article-breadcrumb-schema" />
       {faqSchema && <StructuredData data={faqSchema} id="article-faq-schema" />}
 
-      <div className="absolute inset-0 modern-pattern opacity-5" aria-hidden="true" />
+      {/* Editorial Midnight Header */}
+      <header className="bg-[#0D122B] pb-14 pt-10 text-[#F6F4EE] lg:pb-18 lg:pt-14">
+        <Container size="narrow">
+          <Link
+            href="/insights"
+            className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-[#F6F4EE]/70 transition-colors hover:text-[#F85C70]"
+            data-testid="button-back"
+            data-no-print="true"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            <span>All studio notes</span>
+          </Link>
+
+          <div className="mb-5 flex flex-wrap gap-2">
+            <SpecTag dark>{article.content?.type ?? "Studio note"}</SpecTag>
+            {articleTags.map((tag) => (
+              <SpecTag key={tag} dark>
+                {tag}
+              </SpecTag>
+            ))}
+          </div>
+
+          <h1
+            className="font-display text-[clamp(2rem,4.4vw,3.3rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#F6F4EE] [font-stretch:105%]"
+            data-testid="text-article-title"
+          >
+            {article.title}
+          </h1>
+
+          {article.content?.description && (
+            <p className="mt-5 text-base leading-[1.68] text-[#F6F4EE]/80 sm:text-lg">
+              {article.content.description}
+            </p>
+          )}
+
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#F6F4EE]/12 pt-6">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs text-[#F6F4EE]/68">
+              {dateDisplay && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 text-[#F85C70]" aria-hidden />
+                  <time dateTime={dateIso}>{dateDisplay}</time>
+                </span>
+              )}
+              {article.content?.readTime && (
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="h-3.5 w-3.5 text-[#F85C70]" aria-hidden />
+                  <span>{article.content.readTime}</span>
+                </span>
+              )}
+              {article.content?.author && (
+                <span>
+                  By{" "}
+                  <Link href="/about" className="font-semibold text-[#F6F4EE] hover:text-[#F85C70]">
+                    {article.content.author}
+                  </Link>
+                </span>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2" data-no-print="true">
+              <AmpButton size="sm" variant="outlineLight" onClick={handleShare} data-testid="button-share-article">
+                <Share2 className="h-3.5 w-3.5" aria-hidden />
+                Share
+              </AmpButton>
+              <AmpButton size="sm" variant="outlineLight" onClick={handlePrintPdf} data-testid="button-download-article">
+                <Printer className="h-3.5 w-3.5" aria-hidden />
+                Print / PDF
+              </AmpButton>
+            </div>
+          </div>
+        </Container>
+      </header>
 
       <BreadcrumbBar
         items={[
@@ -359,83 +459,18 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle, rela
         ]}
       />
 
-      <Section tone="transparent" padding="md" contained={false} className="relative z-10">
+      <article className="py-12 lg:py-16">
         <Container size="narrow">
-          <AmpButton asChild variant="ghostDark" size="sm" className="mb-8" data-testid="button-back">
-            <Link href="/insights">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Insights
-            </Link>
-          </AmpButton>
-
-          <Stack gap="lg" className="mb-12">
-            <div className="flex flex-wrap gap-2">
-              <Surface variant="navy" padding="sm" radius="sm" className="inline-flex items-center gap-2 text-sm">
-                <Icon className="h-4 w-4" />
-                {article.content?.type ?? "Insight"}
-              </Surface>
-              {articleTags.map((tag) => (
-                <Surface key={tag} variant="bordered" padding="sm" radius="sm" className="text-xs text-[#65677B]">
-                  {tag}
-                </Surface>
-              ))}
+          {!article.content?.image ? (
+            <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#0D122B]">
+              <InsightCover
+                slug={article.slug}
+                category={article.content?.type}
+                className="absolute inset-0 h-full w-full"
+              />
             </div>
-
-            <Text variant="h1" data-testid="text-article-title">{article.title}</Text>
-
-            {article.content?.description && (
-              <Text variant="lead" tone="muted">{article.content.description}</Text>
-            )}
-
-            <Stack direction="row-responsive" gap="lg" className="flex-wrap border-b border-border/50 pb-8 text-sm text-muted-foreground">
-              {dateDisplay && (
-                <Stack direction="row" gap="xs" align="center">
-                  <Calendar className="h-4 w-4 text-[#F85C70]" />
-                  <time dateTime={dateIso} className="font-medium">{dateDisplay}</time>
-                </Stack>
-              )}
-              {article.content?.readTime && (
-                <Stack direction="row" gap="xs" align="center">
-                  <Clock className="h-4 w-4 text-[#F85C70]" />
-                  <span className="font-medium">{article.content.readTime}</span>
-                </Stack>
-              )}
-              {article.content?.author && (
-                <Stack direction="row" gap="xs" align="center">
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#F85C70]" aria-hidden="true" />
-                  <span>
-                    By{' '}
-                    <Link href="/about" className="amp-focus-ring-on-light font-semibold text-foreground hover:text-[#F85C70] transition-colors">
-                      {article.content.author}
-                    </Link>
-                  </span>
-                </Stack>
-              )}
-            </Stack>
-
-            <Stack direction="row-responsive" gap="sm" className="flex-wrap">
-              <AmpButton onClick={() => onOpenConsultation()} data-testid="button-discuss-article">
-                Ask for a call
-              </AmpButton>
-              <AmpButton variant="outlineDark" onClick={handleShare} data-testid="button-share-article">
-                <Share2 className="h-4 w-4" />
-                Share
-              </AmpButton>
-              <AmpButton variant="outlineDark" onClick={handleDownload} data-testid="button-download-article">
-                <Download className="h-4 w-4" />
-                Download as PDF
-              </AmpButton>
-            </Stack>
-          </Stack>
-
-          {!article.content?.image && (
-            <div className="relative mb-12 aspect-[16/9] overflow-hidden rounded-xl border border-border/50">
-              <InsightCover slug={article.slug} category={article.content?.type} className="absolute inset-0 h-full w-full" />
-            </div>
-          )}
-
-          {article.content?.image && (
-            <div className="mb-12 overflow-hidden rounded-2xl border border-border/50 bg-muted shadow-medium crystalline-border">
+          ) : (
+            <div className="mb-12 overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#ECE8DD]">
               <Image
                 src={article.content.image}
                 alt={article.title}
@@ -443,87 +478,96 @@ export default function ArticleDetail({ onOpenConsultation, initialArticle, rela
                 data-testid="img-article-featured"
                 priority
                 fetchPriority="high"
-                sizes="(max-width: 1024px) 100vw, 800px"
+                sizes="(max-width: 1024px) 100vw, 740px"
                 width={800}
-                height={600}
+                height={500}
               />
             </div>
           )}
 
           {article.content?.keyTakeaways && article.content.keyTakeaways.length > 0 && (
-            <Surface variant="mist" padding="lg" radius="lg" border="hairline" className="mb-12 border-[#F85C70]/20">
-              <Text variant="h2" className="mb-6">Key points</Text>
-              <Stack gap="md">
+            <div className="mb-12 rounded-xl border border-[#DCD7CA] bg-[#FCFBF8] p-7">
+              <h2 className="font-display text-xl font-bold tracking-[-0.015em] text-[#0D122B]">
+                Key takeaways
+              </h2>
+              <ul className="mt-4 space-y-3">
                 {article.content.keyTakeaways.map((takeaway, index) => (
-                  <Stack key={index} direction="row" gap="md" align="start">
-                    <span className="mt-2 inline-block h-2 w-2 shrink-0 rounded-full bg-[#F85C70]" aria-hidden="true" />
-                    <Text variant="body">{takeaway}</Text>
-                  </Stack>
+                  <li key={index} className="flex items-start gap-3 text-base leading-[1.65] text-[#2A3050]">
+                    <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C2354B]" aria-hidden />
+                    <span>{takeaway}</span>
+                  </li>
                 ))}
-              </Stack>
-            </Surface>
+              </ul>
+            </div>
           )}
 
           {article.content?.body && (
-            <div className="prose prose-lg prose-headings:font-bold prose-headings:text-foreground prose-h2:text-2xl md:prose-h2:text-3xl prose-h2:mt-8 prose-h2:mb-4 prose-h3:text-xl md:prose-h3:text-2xl prose-h3:mt-6 prose-h3:mb-3 prose-p:text-foreground prose-p:leading-relaxed prose-p:text-base prose-p:mb-6 prose-strong:text-foreground prose-strong:font-semibold prose-ul:text-foreground prose-ul:my-6 prose-ol:text-foreground prose-ol:my-6 prose-li:text-foreground prose-li:text-base prose-li:leading-relaxed prose-li:mb-2 prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:bg-primary/5 prose-blockquote:text-foreground prose-blockquote:italic prose-blockquote:pl-6 prose-blockquote:py-4 prose-blockquote:my-6 prose-code:text-accent prose-code:bg-muted prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-sm prose-pre:bg-muted prose-pre:border prose-pre:border-border prose-pre:overflow-x-auto prose-pre:my-6 prose-hr:my-8 prose-hr:border-border mb-12 max-w-none" data-testid="text-article-body">
-              <div 
-                className="article-content [&_h2]:scroll-mt-20 [&_h3]:scroll-mt-20"
+            <div className="mb-14 max-w-[68ch]" data-testid="text-article-body">
+              <div
+                className="article-content [&_h2]:scroll-mt-24 [&_h3]:scroll-mt-24"
                 dangerouslySetInnerHTML={{ __html: formatArticleContent(article.content.body) }}
               />
             </div>
           )}
 
           {articleFaqs.length > 0 && (
-            <Stack gap="md" className="mb-12">
-              <Stack gap="xs">
-                <Eyebrow tone="coralOnLight">Frequently asked questions</Eyebrow>
-                <Text variant="h2">Common Questions</Text>
-              </Stack>
+            <div className="mb-14">
+              <h2 className="mb-5 font-display text-2xl font-bold tracking-[-0.02em] text-[#0D122B]">
+                Common questions
+              </h2>
               <FAQAccordion faqs={articleFaqs} />
-            </Stack>
+            </div>
           )}
 
-          <Surface variant="mist" padding="md" radius="lg" className="mb-12">
-            <Eyebrow tone="coralOnLight" className="mb-4">Related services</Eyebrow>
-            <div className="flex flex-wrap gap-3">
+          <div className="mb-10 rounded-xl border border-[#DCD7CA] bg-[#FCFBF8] p-6" data-no-print="true">
+            <p className="mb-4 font-sans text-xs font-semibold text-[#5A607A]">Related capabilities</p>
+            <div className="flex flex-wrap gap-2.5">
               {articleRelatedServices.map((s) => (
-                <AmpButton key={s.href} asChild size="sm" variant="navy">
+                <AmpButton key={s.href} asChild size="sm" variant="outlineDark">
                   <Link href={s.href}>
                     {s.label}
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                   </Link>
                 </AmpButton>
               ))}
             </div>
-          </Surface>
+          </div>
 
           {article.content?.sources && (
-            <Surface variant="bordered" padding="md" className="mb-12">
-              <Text variant="h4" className="mb-3 uppercase tracking-wider">Research Sources</Text>
-              <Text variant="small" tone="muted" className="italic">
+            <div className="rounded-xl border border-[#DCD7CA] bg-[#ECE8DD]/60 p-6">
+              <h3 className="font-mono text-xs font-semibold text-[#0D122B]">Research sources</h3>
+              <p className="mt-2 text-sm leading-[1.6] text-[#464C68]">
                 {article.content.sources}
-              </Text>
-            </Surface>
+              </p>
+            </div>
           )}
         </Container>
-      </Section>
+      </article>
 
       <MoreReads reads={related} topic={article.content?.type} />
 
-      <CtaBand
-        title="Want to put this to work?"
-        lead="A 30-minute call, an honest view of where to start, and a rough price before you hang up."
-        className="relative z-10"
-      >
-        <Stack direction="row-responsive" gap="md" justify="center" className="flex-wrap">
-          <AmpButton size="lg" onClick={() => onOpenConsultation()} data-testid="button-book-consultation">
-            Ask for a call
-          </AmpButton>
-          <AmpButton asChild size="lg" variant="outlineLight" data-testid="button-more-insights">
-            <Link href="/insights">More insights</Link>
-          </AmpButton>
-        </Stack>
-      </CtaBand>
+      <section className="bg-[#0D122B] py-20 text-[#F6F4EE]" data-no-print="true">
+        <Container>
+          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-[#F6F4EE]/12 bg-[#131A3D] p-8 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+            <div className="max-w-xl">
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] sm:text-3xl">
+                Want to put this to work?
+              </h2>
+              <p className="mt-2.5 text-base leading-[1.65] text-[#F6F4EE]/76">
+                A 30-minute call, an honest view of where to start, and a rough price before you hang up.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <AmpButton size="lg" variant="coral" onClick={() => onOpenConsultation()} data-testid="button-book-consultation">
+                Ask for a call
+              </AmpButton>
+              <AmpButton asChild size="lg" variant="outlineLight" data-testid="button-more-insights">
+                <Link href="/insights">More notes</Link>
+              </AmpButton>
+            </div>
+          </div>
+        </Container>
+      </section>
     </PageShell>
   );
 }

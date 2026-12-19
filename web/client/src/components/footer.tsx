@@ -2,23 +2,29 @@
 
 import Link from "next/link";
 import { memo } from "react";
-import { Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Linkedin, Mail } from "lucide-react";
 import { SiInstagram } from "react-icons/si";
-import { Container, Eyebrow, Grid, Stack, Text } from "@/components/system";
+import { Container, Stack, Text } from "@/components/system";
 import { brand } from "@/lib/brand";
 import { BrandLogo } from "@/components/bmk/logo";
-import { servicesFooterItems, aiItems, audienceItems, studioFooterItems, legalLinks } from "@/content/nav";
+import {
+  servicesFooterItems,
+  aiItems,
+  benchItems,
+  audienceItems,
+  studioFooterItems,
+  legalLinks,
+} from "@/content/nav";
 import { openCookieSettings } from "@/lib/consent";
 
-/** Footer columns use the same link lists as the header menu, so they always match. */
 const footerColumns = [
-  { label: "What we do", items: servicesFooterItems },
+  { label: "Services", items: servicesFooterItems },
   { label: "AI", items: aiItems },
+  { label: "The Bench", items: benchItems },
   { label: "Studio", items: studioFooterItems },
-  { label: "Who we work with", items: audienceItems },
+  { label: "For teams", items: audienceItems },
 ];
 
-/** Commitments we can actually stand behind; keep these true. */
 const trustPoints = [
   `Part of ${brand.legalName}`,
   "Remote-first, UK based",
@@ -29,73 +35,85 @@ const trustPoints = [
 
 const Footer = memo(function Footer() {
   return (
-    <footer className="border-t border-[#60266A]/40 bg-[#181F4F] font-sans">
-      <Container className="py-12">
-        <Grid
-          cols="12"
-          gap="lg"
-          equal={false}
-          className="mb-10 grid-cols-2 gap-x-6 border-b border-[#60266A]/30 pb-10 lg:grid-cols-6"
-        >
-          <div className="col-span-2">
+    <footer className="border-t border-[#F6F4EE]/12 bg-[#0D122B] text-[#F6F4EE]">
+      <Container className="py-16 lg:py-20">
+        <div className="mb-14 grid grid-cols-1 gap-12 border-b border-[#F6F4EE]/12 pb-14 lg:grid-cols-12">
+          <div className="lg:col-span-4">
             <Link
               href="/"
               aria-label={`${brand.name}, return to homepage`}
-              className="mb-5 inline-block text-white transition-opacity hover:opacity-80"
+              className="inline-block text-[#F6F4EE] transition-opacity hover:opacity-85"
               data-testid="footer-logo"
             >
-              <BrandLogo className="h-8 w-auto" title={brand.name} />
+              <BrandLogo className="h-7 w-auto" title={brand.name} />
             </Link>
-            <Text variant="small" className="mb-2 text-white/60">
+            <p className="mt-5 max-w-xs text-base leading-relaxed text-[#F6F4EE]/78">
               {brand.tagline}
-            </Text>
-            <Text variant="small" className="mb-1 text-white/70">
+            </p>
+            <p className="mt-3 text-sm text-[#F6F4EE]/60">
               {brand.location}
-            </Text>
+            </p>
             <a
               href={`mailto:${brand.email}`}
-              className="inline-block py-1 text-sm text-white/70 transition-colors hover:text-[#F85C70]"
+              className="mt-4 inline-flex items-center gap-2 font-mono text-sm text-[#F85C70] transition-colors hover:text-[#F6F4EE]"
             >
               {brand.email}
             </a>
           </div>
 
-          {footerColumns.map((col) => (
-            <div key={col.label}>
-              <Eyebrow className="mb-4">{col.label}</Eyebrow>
-              <ul className="space-y-1">
-                {col.items.map((link) => (
-                  <li key={link.href + link.name}>
-                    <Link href={link.href} className="inline-block py-1 text-sm text-white/70 transition-colors hover:text-white/90">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </Grid>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:col-span-8 lg:grid-cols-5">
+            {footerColumns.map((col) => (
+              <div key={col.label}>
+                <p className="mb-4 font-sans text-xs font-semibold tracking-[0.02em] text-[#F6F4EE]">
+                  {col.label}
+                </p>
+                <ul className="space-y-2">
+                  {col.items.map((link) => (
+                    <li key={link.href + link.name}>
+                      {link.external ? (
+                        <a
+                          href={link.href}
+                          className="inline-flex items-center gap-1 py-0.5 text-sm text-[#F6F4EE]/68 transition-colors hover:text-[#F6F4EE]"
+                        >
+                          <span>{link.name}</span>
+                          <ArrowUpRight className="h-3 w-3 text-[#F85C70]" aria-hidden />
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="inline-block py-0.5 text-sm text-[#F6F4EE]/68 transition-colors hover:text-[#F6F4EE]"
+                        >
+                          {link.name}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
 
-        {/* Trust row: the commitments a buyer checks before signing, in one line. */}
-        <div className="mb-8 flex flex-col gap-4 border-b border-[#60266A]/30 pb-8 lg:flex-row lg:items-center lg:justify-between">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+        {/* Studio commitments row */}
+        <div className="mb-10 flex flex-col gap-4 border-b border-[#F6F4EE]/12 pb-10 lg:flex-row lg:items-center lg:justify-between">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2.5">
             {trustPoints.map((t) => (
-              <li key={t} className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-white/70">
-                <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-[#F85C70]" />
+              <li key={t} className="flex items-center gap-2 text-xs text-[#F6F4EE]/68">
+                <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F85C70]" />
                 {t}
               </li>
             ))}
           </ul>
           <Link
             href="/about"
-            className="inline-block shrink-0 py-1 text-sm text-white/70 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white"
+            className="inline-block shrink-0 py-1 text-sm font-medium text-[#F6F4EE]/78 underline decoration-[#F6F4EE]/30 underline-offset-4 transition-colors hover:text-[#F6F4EE]"
           >
             How we work responsibly
           </Link>
         </div>
 
         <Stack direction="row-responsive" gap="md" justify="between" align="center" className="flex-wrap">
-          <Text variant="caption" className="text-white/60">
+          <Text variant="caption" className="text-[#F6F4EE]/55">
             © {new Date().getFullYear()} bmkrs is a trading name of {brand.legalName}, registered in England and Wales, company no. {brand.companyNumber}. Registered office: {brand.registeredOffice}.
           </Text>
 
@@ -104,7 +122,7 @@ const Footer = memo(function Footer() {
               <Link
                 key={link.label}
                 href={link.href}
-                className="inline-block py-1 text-xs text-white/60 transition-colors hover:text-white"
+                className="inline-block py-1 text-xs text-[#F6F4EE]/60 transition-colors hover:text-[#F6F4EE]"
                 data-testid={`footer-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
               >
                 {link.label}
@@ -113,13 +131,13 @@ const Footer = memo(function Footer() {
             <button
               type="button"
               onClick={openCookieSettings}
-              className="rounded py-1 text-xs text-white/60 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F85C70]"
+              className="rounded py-1 text-xs text-[#F6F4EE]/60 transition-colors hover:text-[#F6F4EE]"
               data-testid="footer-cookie-settings"
             >
               Cookie settings
             </button>
 
-            <div className="ml-2 flex items-center gap-3">
+            <div className="ml-2 flex items-center gap-2">
               {[
                 { href: brand.social.linkedin, label: "LinkedIn", icon: <Linkedin className="h-4 w-4" /> },
                 { href: brand.social.instagram, label: "Instagram", icon: <SiInstagram className="h-4 w-4" /> },
@@ -131,7 +149,7 @@ const Footer = memo(function Footer() {
                   target={s.href.startsWith("mailto") ? undefined : "_blank"}
                   rel={s.href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                   aria-label={s.label}
-                  className="inline-flex h-6 w-6 items-center justify-center text-white/60 transition-colors hover:text-[#F85C70]"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#F6F4EE]/65 transition-colors hover:bg-[#F6F4EE]/10 hover:text-[#F85C70]"
                 >
                   {s.icon}
                 </a>

@@ -1,9 +1,11 @@
+import { benchUrls } from "@/lib/bench";
+
 /**
  * The one source of truth for site navigation. The desktop menu, mobile menu and
  * footer are all built from this list, so they always match.
  */
 
-export type NavItem = { tag?: string; name: string; desc: string; href: string };
+export type NavItem = { tag?: string; name: string; desc: string; href: string; external?: boolean };
 export type NavSection = { title: string; items: NavItem[] };
 export type NavMenu = {
   id: string;
@@ -17,7 +19,6 @@ export type NavMenu = {
   items?: NavItem[];
   /** Columns in a wider dropdown. Stacked on mobile. */
   sections?: NavSection[];
-  /** A short list of single-line links, with no descriptions. */
 };
 
 export const serviceItems: NavItem[] = [
@@ -47,9 +48,17 @@ export const aiItems: NavItem[] = [
   { tag: "EN", name: "EmberNest", desc: "Governed AI-assisted software delivery", href: "/ai/embernest" },
 ];
 
+export const benchItems: NavItem[] = [
+  { name: "Explore the Bench", desc: "How our vetted partner network works", href: "/bench" },
+  { name: "Hire from the Bench", desc: "Matched by a human to a vetted specialist", href: benchUrls.hire, external: true },
+  { name: "Apply as a partner", desc: "One proper application, zero bidding", href: benchUrls.apply, external: true },
+  { name: "Partner sign in", desc: "Open the Bench workspace", href: benchUrls.login, external: true },
+];
+
 export const aboutItems: NavItem[] = [
   { name: "Who we are", desc: "", href: "/about" },
   { name: "How we work", desc: "", href: "/how-we-work" },
+  { name: "The Bench", desc: "", href: "/bench" },
   { name: "Join us", desc: "", href: "/careers" },
   { name: "Press kit", desc: "", href: "/press" },
 ];
@@ -72,20 +81,24 @@ export const studioFooterItems: NavItem[] = [
 ];
 
 /**
- * The header is five plain links, no dropdowns. Each section's own pages are reached
- * from the section bar on its pages (sectionNavs below), so the header stays simple
- * and every hub page does the job a dropdown used to.
+ * Six clear top-level destinations. Each section's sub-pages live in the contextual
+ * section bar beneath the hero so visitors never hunt inside nested hover menus.
  */
 export const navMenus: NavMenu[] = [
   { id: "services", label: "Services", href: "/services", activePrefix: ["/services", "/for"] },
   { id: "ai", label: "AI", href: "/ai", activePrefix: "/ai" },
   { id: "work", label: "Work", href: "/our-work", activePrefix: ["/our-work"] },
+  { id: "bench", label: "The Bench", href: "/bench", activePrefix: "/bench" },
   { id: "insights", label: "Insights", href: "/insights", activePrefix: "/insights" },
   { id: "about", label: "About", href: "/about", activePrefix: ["/about", "/how-we-work", "/careers", "/press"] },
 ];
 
 /** The section bar shown under the hero on every page in a section. */
-export type SectionNav = { id: string; label: string; groups: { title?: string; items: { name: string; href: string }[] }[] };
+export type SectionNav = {
+  id: string;
+  label: string;
+  groups: { title?: string; items: { name: string; href: string; external?: boolean }[] }[];
+};
 
 export const sectionNavs: SectionNav[] = [
   {
@@ -104,18 +117,61 @@ export const sectionNavs: SectionNav[] = [
   {
     id: "ai",
     label: "AI",
-    groups: [{ items: [{ name: "Overview", href: "/ai" }, { name: "AI tokenomics", href: "/ai/tokenomics" }, { name: "EmberNest", href: "/ai/embernest" }] }],
+    groups: [
+      {
+        items: [
+          { name: "Overview", href: "/ai" },
+          { name: "AI tokenomics", href: "/ai/tokenomics" },
+          { name: "EmberNest", href: "/ai/embernest" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "work",
+    label: "Our work",
+    groups: [
+      {
+        items: [
+          { name: "All work", href: "/our-work" },
+          { name: "EmberNest", href: "/ai/embernest" },
+          { name: "Landbank Finance", href: "/our-work/landbank-finance" },
+          { name: "Lazelo", href: "/our-work/lazelo" },
+          { name: "Viralyz", href: "/our-work/viralyz" },
+          { name: "Podcast Studio London", href: "/our-work/podcast-studio-london" },
+          { name: "Kaizen Ed", href: "/our-work/kaizened" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "bench",
+    label: "The Bench",
+    groups: [
+      {
+        items: [
+          { name: "Overview", href: "/bench" },
+          { name: "Hire a specialist", href: benchUrls.hire, external: true },
+          { name: "Apply to join", href: benchUrls.apply, external: true },
+          { name: "Partner portal", href: benchUrls.login, external: true },
+        ],
+      },
+    ],
   },
   {
     id: "about",
     label: "About",
-    groups: [{ items: aboutItems.map(({ name, href }) => ({ name, href })) }],
+    groups: [{ items: aboutItems.filter((i) => i.href !== "/bench").map(({ name, href }) => ({ name, href })) }],
   },
 ];
 
 /** The section bar for a path, if the path sits in a section. */
 export function sectionNavFor(pathname: string): SectionNav | undefined {
-  return sectionNavs.find((s) => s.groups.some((g) => g.items.some((i) => i.href === pathname || (i.href !== "/" && pathname.startsWith(`${i.href}/`)))));
+  return sectionNavs.find((s) =>
+    s.groups.some((g) =>
+      g.items.some((i) => !i.external && (i.href === pathname || (i.href !== "/" && pathname.startsWith(`${i.href}/`)))),
+    ),
+  );
 }
 
 /** Every path a menu links to, so a tab lights up on any page inside it. */

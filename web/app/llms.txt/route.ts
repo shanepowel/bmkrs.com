@@ -47,9 +47,13 @@ ${articles}
 
 ## Company
 
-- [What we've made](${SITE}/our-work): EmberNest, Viralyz, FreelanceNearMe and OneScope, plus client work.
+- [What we've made](${SITE}/our-work): EmberNest, Landbank Finance, Lazelo, Viralyz, FreelanceNearMe and OneScope, plus client work.
+- [Landbank Finance](${SITE}/our-work/landbank-finance): UK property development appraisal, site constraint screening and funding packs.
+- [Lazelo](${SITE}/our-work/lazelo): daily lookalike domain alerts and UK cyber posture monitoring.
+- [Viralyz](${SITE}/our-work/viralyz): on-brand Meta and TikTok ad creative with pre-flight placement QA.
 - [Podcast Studio London](${SITE}/our-work/podcast-studio-london): client work, booking journey and showcase.
 - [Kaizen Ed](${SITE}/our-work/kaizened): client work, brand, copy and website.
+- [The Bench](${SITE}/bench): our vetted partner network for hiring senior specialists or applying to join (portal at https://app.bmkrs.com).
 - [Careers](${SITE}/careers)
 - [About](${SITE}/about)
 - [How we work](${SITE}/how-we-work)

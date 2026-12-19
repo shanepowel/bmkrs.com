@@ -4,19 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const badgeVariants = cva(
-  "inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2",
+  "inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium transition-colors focus:outline-none",
   {
     variants: {
       variant: {
         default:
-          "border-transparent bg-primary text-primary-foreground shadow hover:bg-primary/80",
+          "border-transparent bg-[#0D122B] text-[#F6F4EE]",
         secondary:
-          "border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "border-transparent bg-[#ECE8DD] text-[#0D122B]",
         destructive:
-          "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
-        outline: "text-foreground",
+          "border-transparent bg-destructive text-destructive-foreground",
+        outline: "border-[#DCD7CA] text-[#0D122B]",
         spec:
-          "rounded-none border-white/15 bg-transparent px-2.5 py-1 font-mono text-xs font-normal uppercase tracking-[0.1em] text-white/60 shadow-none",
+          "rounded-full border-[#DCD7CA] bg-[#ECE8DD]/70 px-3 py-1 font-mono text-[11px] font-medium tracking-[0.03em] text-[#3E4460]",
+        specDark:
+          "rounded-full border-[#F6F4EE]/16 bg-[#F6F4EE]/[0.06] px-3 py-1 font-mono text-[11px] font-medium tracking-[0.03em] text-[#F6F4EE]/80",
       },
     },
     defaultVariants: {

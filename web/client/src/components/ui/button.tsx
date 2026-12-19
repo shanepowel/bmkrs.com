@@ -5,41 +5,40 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "bmk-press inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90",
+          "bg-[#0D122B] text-[#F6F4EE] hover:bg-[#161F4A]",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
+          "border border-[#DCD7CA] bg-[#FCFBF8] text-[#0D122B] hover:border-[#0D122B] hover:bg-[#ECE8DD]/50",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
-        // bmkrs brand CTAs (kept for AmpButton)
+          "bg-[#ECE8DD] text-[#0D122B] hover:bg-[#E1DDD0]",
+        ghost: "hover:bg-[#ECE8DD] hover:text-[#0D122B]",
+        link: "text-[#0D122B] underline-offset-4 hover:underline",
         coral:
-          "bg-[#F85C70] text-[#181F4F] font-semibold hover:bg-[#d94a5e]",
+          "bg-[#F85C70] text-[#0D122B] font-semibold hover:bg-[#E2495D]",
         navy:
-          "bg-[#181F4F] text-white font-semibold hover:bg-[#12183d]",
+          "bg-[#0D122B] text-[#F6F4EE] font-semibold hover:bg-[#161F4A]",
         outlineLight:
-          "border border-white/30 bg-transparent text-white font-semibold hover:bg-white/10",
+          "border border-[#F6F4EE]/28 bg-transparent text-[#F6F4EE] font-semibold hover:border-[#F6F4EE]/60 hover:bg-[#F6F4EE]/[0.06]",
         outlineDark:
-          "border border-[#181F4F]/30 bg-transparent text-[#181F4F] font-semibold hover:bg-[#181F4F]/5",
+          "border border-[#0D122B]/25 bg-transparent text-[#0D122B] font-semibold hover:border-[#0D122B] hover:bg-[#0D122B]/[0.04]",
         ghostLight:
-          "bg-transparent text-white underline-offset-4 hover:underline",
+          "bg-transparent text-[#F6F4EE] underline-offset-4 hover:underline",
         ghostDark:
-          "bg-transparent text-[#181F4F] underline-offset-4 hover:underline",
+          "bg-transparent text-[#0D122B] underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-10 px-5 text-sm",
+        default: "h-10 px-4 py-2",
+        sm: "h-10 px-4 text-sm",
         md: "h-11 px-6 text-sm",
-        lg: "h-12 px-8 text-base",
-        xl: "h-12 px-10 text-base",
-        icon: "h-9 w-9",
+        lg: "h-12 px-7 text-base",
+        xl: "h-13 px-9 text-base",
+        icon: "h-10 w-10",
       },
       fullWidth: {
         true: "w-full",

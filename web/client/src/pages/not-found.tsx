@@ -1,87 +1,66 @@
 'use client';
 
-import { AlertCircle, Home, ArrowLeft } from "lucide-react";
+import { Home, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import {
-  AmpButton,
-  Container,
-  Grid,
-  PageShell,
-  Section,
-  Stack,
-  Surface,
-  Text,
-} from "@/components/system";
+import { AmpButton, Container, PageShell } from "@/components/system";
+import { BmkCard } from "@/components/bmk/ui";
 
 export default function NotFound() {
   return (
-    <PageShell>
-      <Section tone="white" padding="lg">
-        <Container size="narrow" className="max-w-2xl text-center">
-          <Stack gap="lg" align="center">
-            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-[#F2F0F7]">
-              <AlertCircle className="h-12 w-12 text-[#F85C70]" />
+    <PageShell className="bg-[#F6F4EE]">
+      <section className="py-20 lg:py-28">
+        <Container size="narrow" className="text-center">
+          <p className="font-mono text-sm font-semibold text-[#C2354B]">Error 404</p>
+          <h1
+            className="mt-3 font-display text-[clamp(2.2rem,5vw,3.5rem)] font-extrabold tracking-[-0.03em] text-[#0D122B]"
+            data-testid="text-404-title"
+          >
+            Page not found.
+          </h1>
+          <p className="mx-auto mt-4 max-w-lg text-base leading-[1.65] text-[#464C68]">
+            The page you&apos;re looking for doesn&apos;t exist or has moved. Here are the main routes back into the studio.
+          </p>
+
+          <BmkCard className="mt-10 p-7 text-left sm:p-9">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <AmpButton asChild fullWidth size="lg" variant="navy" data-testid="button-home">
+                <Link href="/">
+                  <Home className="h-4 w-4" aria-hidden />
+                  Go to homepage
+                </Link>
+              </AmpButton>
+              <AmpButton
+                fullWidth
+                size="lg"
+                variant="outlineDark"
+                onClick={() => window.history.back()}
+                data-testid="button-back"
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden />
+                Go back
+              </AmpButton>
             </div>
-            <Text as="h1" variant="h2" data-testid="text-404-title">
-              404. Page not found
-            </Text>
-            <Text variant="lead" tone="muted">
-              The page you&apos;re looking for doesn&apos;t exist or may have been moved. Let&apos;s get you back on track.
-            </Text>
 
-            <Surface variant="bordered" padding="lg" className="w-full text-left">
-              <Stack gap="lg">
-                <Grid cols={2} gap="md" equal={false} className="sm:grid-cols-2">
-                  <AmpButton asChild fullWidth size="lg" data-testid="button-home">
-                    <Link href="/">
-                      <Home className="h-5 w-5" />
-                      Go Home
-                    </Link>
+            <div className="mt-7 border-t border-[#DCD7CA] pt-6">
+              <p className="mb-3 font-mono text-xs text-[#5A607A]">Popular destinations</p>
+              <div className="flex flex-wrap gap-2">
+                {[
+                  { label: "Services", href: "/services" },
+                  { label: "Practical AI", href: "/ai" },
+                  { label: "Our work", href: "/our-work" },
+                  { label: "The Bench", href: "/bench" },
+                  { label: "Insights", href: "/insights" },
+                  { label: "Contact", href: "/contact" },
+                ].map((l) => (
+                  <AmpButton key={l.href} asChild variant="outlineDark" size="sm">
+                    <Link href={l.href}>{l.label}</Link>
                   </AmpButton>
-                  <AmpButton
-                    fullWidth
-                    size="lg"
-                    variant="outlineDark"
-                    onClick={() => window.history.back()}
-                    data-testid="button-back"
-                  >
-                    <ArrowLeft className="h-5 w-5" />
-                    Go Back
-                  </AmpButton>
-                </Grid>
-
-                <div className="border-t border-[#E5E3EE] pt-6">
-                  <Text variant="h4" className="mb-4 text-center">
-                    Quick links
-                  </Text>
-                  <div className="flex flex-wrap justify-center gap-3">
-                    <AmpButton asChild variant="ghostDark" size="sm">
-                      <Link href="/services">What we make</Link>
-                    </AmpButton>
-                    <AmpButton asChild variant="ghostDark" size="sm">
-                      <Link href="/ai">AI</Link>
-                    </AmpButton>
-                    <AmpButton asChild variant="ghostDark" size="sm">
-                      <Link href="/our-work">Our work</Link>
-                    </AmpButton>
-                    <AmpButton asChild variant="ghostDark" size="sm">
-                      <Link href="/contact">Contact us</Link>
-                    </AmpButton>
-                  </div>
-                </div>
-              </Stack>
-            </Surface>
-
-            <Text variant="small" tone="muted">
-              Can&apos;t find what you need? Email{" "}
-              <a href="mailto:hello@bmkrs.com" className="text-[#C23A4F] underline-offset-2 hover:underline">
-                hello@bmkrs.com
-              </a>{" "}
-              and we&apos;ll point you to it.
-            </Text>
-          </Stack>
+                ))}
+              </div>
+            </div>
+          </BmkCard>
         </Container>
-      </Section>
+      </section>
     </PageShell>
   );
 }

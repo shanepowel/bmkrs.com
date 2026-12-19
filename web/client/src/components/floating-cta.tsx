@@ -1,83 +1,41 @@
 'use client';
 
 import { useState, useEffect } from "react";
-import { Calendar, X, MessageCircle } from "lucide-react";
-import { AmpButton, Stack, Surface, Text } from "@/components/system";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Calendar } from "lucide-react";
+import { getConsent } from "@/lib/consent";
 
 interface FloatingCTAProps {
   onOpenConsultation: () => void;
 }
 
 export function FloatingCTA({ onOpenConsultation }: FloatingCTAProps) {
+  const pathname = usePathname() ?? "";
   const [isVisible, setIsVisible] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      const scrollY = window.scrollY;
-      const shouldShow = scrollY > 500 && !isDismissed;
-      setIsVisible(shouldShow);
+      setIsVisible(window.scrollY > 640 && Boolean(getConsent()));
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isDismissed]);
+  }, []);
 
-  if (!isVisible) return null;
+  if (!isVisible || pathname === "/contact") return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
-      {isExpanded && (
-        <Surface
-          variant="bordered"
-          padding="md"
-          radius="lg"
-          className="animate-in slide-in-from-bottom-2 fade-in border-border/50 bg-background/95 shadow-strong backdrop-blur-lg duration-300"
-        >
-          <Stack gap="sm">
-            <div className="flex items-center justify-between">
-              <Text variant="small" className="font-medium">
-                Got an idea?
-              </Text>
-              <button
-                onClick={() => setIsExpanded(false)}
-                className="amp-focus-ring rounded p-0.5 text-muted-foreground transition-colors hover:text-foreground"
-                aria-label="Close consultation menu"
-                data-testid="floating-cta-close"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <AmpButton
-              size="sm"
-              fullWidth
-              className="justify-start"
-              onClick={() => {
-                onOpenConsultation();
-                setIsExpanded(false);
-              }}
-              data-testid="floating-cta-book-call"
-            >
-              <Calendar className="h-4 w-4" />
-              Ask for a 30-minute call
-            </AmpButton>
-            <Text variant="caption" tone="subtle" className="text-center">
-              We reply within two working days
-            </Text>
-          </Stack>
-        </Surface>
-      )}
-
-      <AmpButton
-        size="lg"
-        className="!h-14 !w-14 !rounded-full !p-0 shadow-glow transition-all duration-300 hover:scale-105 hover:shadow-strong"
-        onClick={() => setIsExpanded(!isExpanded)}
-        aria-label="Book consultation"
+    <div className="fixed bottom-5 right-5 z-40 hidden sm:block" data-no-print="true">
+      <button
+        type="button"
+        onClick={onOpenConsultation}
         data-testid="floating-cta-trigger"
+        aria-label="Ask for a 30-minute call"
+        className="bmk-press inline-flex h-11 items-center gap-2.5 rounded-full border border-[#F6F4EE]/16 bg-[#0D122B] px-5 text-sm font-semibold text-[#F6F4EE] shadow-[0_12px_32px_rgba(13,18,43,0.28)] hover:border-[#F85C70]"
       >
-        {isExpanded ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
-      </AmpButton>
+        <Calendar className="h-4 w-4 text-[#F85C70]" aria-hidden />
+        <span>Ask for a call</span>
+        <ArrowRight className="h-3.5 w-3.5 text-[#F85C70]" aria-hidden />
+      </button>
     </div>
   );
 }

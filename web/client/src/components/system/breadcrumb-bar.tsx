@@ -16,18 +16,18 @@ export function BreadcrumbBar({
   className?: string;
 }) {
   return (
-    <div className={cn("bg-[#F2F0F7] py-5", className)}>
+    <div className={cn("border-b border-[#DCD7CA] bg-[#ECE8DD]/80 py-3.5", className)} data-no-print="true">
       <Container>
-        <nav aria-label="Breadcrumb" className="font-mono text-xs uppercase tracking-[0.1em]">
-          <ol className="flex min-w-0 flex-wrap items-center gap-2 text-[#5B5E72]">
+        <nav aria-label="Breadcrumb" className="font-mono text-xs">
+          <ol className="flex min-w-0 flex-wrap items-center gap-2 text-[#5A607A]">
             {items.map((item, index) => {
               const isLast = index === items.length - 1;
               return (
                 <React.Fragment key={`${item.label}-${index}`}>
                   {index > 0 ? <li aria-hidden="true">/</li> : null}
-                  <li className={cn(isLast && "text-[#181F4F]")}>
+                  <li className={cn("truncate max-w-[28rem]", isLast && "font-medium text-[#0D122B]")}>
                     {item.href && !isLast ? (
-                      <Link href={item.href} className="hover:underline">
+                      <Link href={item.href} className="hover:text-[#0D122B] hover:underline">
                         {item.label}
                       </Link>
                     ) : (

@@ -1,61 +1,112 @@
 'use client';
 
 /**
- * bmkrs flavours of the shadcn/ui primitives. Every bmkrs page builds its
- * tags, cards, questions and buttons from these so the UX stays consistent.
+ * Unified bmkrs wrappers on top of shadcn/ui primitives.
+ * Works cleanly on both Warm Paper (#F6F4EE) and Midnight (#0D122B) surfaces.
  */
 import * as React from "react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { cn } from "@/lib/utils";
-import { Corners } from "./primitives";
 
-/** Mono spec tag, e.g. NEXT.JS · HEADLESS CMS. */
-export function SpecTag({ children, className }: { children: React.ReactNode; className?: string }) {
+export function SpecTag({
+  children,
+  dark = false,
+  className,
+}: {
+  children: React.ReactNode;
+  dark?: boolean;
+  className?: string;
+}) {
   return (
-    <Badge variant="spec" className={className}>
+    <Badge variant={dark ? "specDark" : "spec"} className={className}>
       {children}
     </Badge>
   );
 }
 
-export function SpecTags({ tags, className }: { tags?: string[]; className?: string }) {
+export function SpecTags({
+  tags,
+  dark = false,
+  className,
+}: {
+  tags?: string[];
+  dark?: boolean;
+  className?: string;
+}) {
   if (!tags?.length) return null;
   return (
-    <div className={cn("flex flex-wrap gap-2", className)}>
+    <div className={cn("flex flex-wrap gap-1.5", className)}>
       {tags.map((t) => (
-        <SpecTag key={t}>{t}</SpecTag>
+        <SpecTag key={t} dark={dark}>
+          {t}
+        </SpecTag>
       ))}
     </div>
   );
 }
 
-/** Dark bordered tile with coral corner marks on hover. */
-export const BmkCard = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, children, ...props }, ref) => (
+export interface BmkCardProps extends React.HTMLAttributes<HTMLDivElement> {
+  dark?: boolean;
+  interactive?: boolean;
+}
+
+export const BmkCard = React.forwardRef<HTMLDivElement, BmkCardProps>(
+  ({ className, dark = false, interactive = false, children, ...props }, ref) => (
     <Card
       ref={ref}
-      className={cn("bmk-tile group relative rounded-none bg-transparent text-white shadow-none", className)}
+      className={cn(
+        "group relative rounded-xl border shadow-none",
+        dark
+          ? "border-[#F6F4EE]/12 bg-[#131A3D] text-[#F6F4EE]"
+          : "border-[#DCD7CA] bg-[#FCFBF8] text-[#0D122B]",
+        interactive &&
+          (dark
+            ? "bmk-card-interactive hover:border-[#F85C70]/60"
+            : "bmk-card-interactive hover:border-[#0D122B]/40 hover:shadow-[0_14px_34px_-18px_rgba(13,18,43,0.16)]"),
+        className,
+      )}
       {...props}
     >
-      <Corners />
       {children}
     </Card>
   ),
 );
 BmkCard.displayName = "BmkCard";
 
-/** Question list built on the shadcn Accordion (keyboard and screen-reader friendly). */
-export function BmkFaq({ items }: { items: { q: string; a: string }[] }) {
+export function BmkFaq({ items, dark = false }: { items: { q: string; a: string }[]; dark?: boolean }) {
   return (
-    <Accordion type="single" collapsible defaultValue="q0" className="max-w-4xl border-t border-white/10">
+    <Accordion
+      type="single"
+      collapsible
+      defaultValue="q0"
+      className={cn("max-w-3xl border-t", dark ? "border-[#F6F4EE]/12" : "border-[#DCD7CA]")}
+    >
       {items.map((f, i) => (
-        <AccordionItem key={f.q} value={`q${i}`} className="border-white/10">
-          <AccordionTrigger className="py-6 text-left text-lg font-semibold text-white hover:no-underline [&>svg]:h-5 [&>svg]:w-5 [&>svg]:text-[#F85C70]">
+        <AccordionItem
+          key={f.q}
+          value={`q${i}`}
+          className={dark ? "border-[#F6F4EE]/12" : "border-[#DCD7CA]"}
+        >
+          <AccordionTrigger
+            className={cn(
+              "py-6 text-left text-lg font-semibold hover:no-underline [&>svg]:h-5 [&>svg]:w-5",
+              dark
+                ? "text-[#F6F4EE] hover:text-[#F85C70] [&>svg]:text-[#F85C70]"
+                : "text-[#0D122B] hover:text-[#C2354B] [&>svg]:text-[#C2354B]",
+            )}
+          >
             {f.q}
           </AccordionTrigger>
-          <AccordionContent className="pb-7 pr-10 text-base leading-relaxed text-white/75">{f.a}</AccordionContent>
+          <AccordionContent
+            className={cn(
+              "pb-7 pr-8 text-base leading-[1.68]",
+              dark ? "text-[#F6F4EE]/76" : "text-[#464C68]",
+            )}
+          >
+            {f.a}
+          </AccordionContent>
         </AccordionItem>
       ))}
     </Accordion>
@@ -68,11 +119,6 @@ export interface FilterOption {
   count: number;
 }
 
-/**
- * A row of filter chips with counts, for portfolio and article indexes on light paper.
- * Buttons with aria-pressed, so it works with a keyboard and a screen reader. On a phone
- * the row scrolls sideways instead of wrapping into a wall of chips.
- */
 export function FilterChips({
   label,
   options,
@@ -104,15 +150,14 @@ export function FilterChips({
             aria-pressed={active}
             onClick={() => onChange(o.value)}
             className={cn(
-              "amp-focus-ring-on-light inline-flex h-11 shrink-0 items-center gap-2.5 rounded-full border px-4 font-sans text-sm font-semibold transition-colors duration-200",
-              // bmk-dark keeps the selected chip navy when it sits on light paper
+              "bmk-press inline-flex h-11 shrink-0 items-center gap-2.5 rounded-full border px-4 font-sans text-sm font-semibold",
               active
-                ? "bmk-dark border-[#181F4F] bg-[#181F4F] text-white"
-                : "border-[#DDD9EA] bg-white text-[#181F4F] hover:border-[#181F4F]",
+                ? "border-[#0D122B] bg-[#0D122B] text-[#F6F4EE]"
+                : "border-[#DCD7CA] bg-[#FCFBF8] text-[#0D122B] hover:border-[#0D122B]",
             )}
           >
-            {o.label}
-            <span className={cn("font-mono text-xs tabular-nums", active ? "text-white/60" : "text-[#5B5E72]")}>
+            <span>{o.label}</span>
+            <span className={cn("font-mono text-xs tabular-nums", active ? "text-[#F85C70]" : "text-[#5A607A]")}>
               {o.count}
             </span>
           </button>
@@ -122,7 +167,6 @@ export function FilterChips({
   );
 }
 
-/** Build chip options from a list, with "All" first and the rest in first-seen order. */
 export function filterOptions<T>(items: T[], groupOf: (item: T) => string | undefined, allLabel = "All"): FilterOption[] {
   const counts = new Map<string, number>();
   for (const item of items) {
