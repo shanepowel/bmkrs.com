@@ -1,361 +1,601 @@
 'use client';
 
-import { memo } from "react";
+import { memo, useState } from "react";
 import Link from "next/link";
 import Image, { type StaticImageData } from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Users } from "lucide-react";
 import { useReveal } from "@/hooks/use-intersection-observer";
-import { AmpButton, Container, Eyebrow, PageShell, Text } from "@/components/system";
-import { BmkCard } from "@/components/bmk/ui";
-import { Corners, SectionHead, revealStyle } from "@/components/bmk/primitives";
+import { AmpButton, Container, PageShell } from "@/components/system";
+import { BrowserFrame, SectionHead, revealStyle } from "@/components/bmk/primitives";
+import { SpecTags } from "@/components/bmk/ui";
 import { StatGrid } from "@/components/bmk/stat-grid";
+import { WorkCarousel } from "@/components/bmk/work-carousel";
 import { marketStats, statsFootnote } from "@/content/market-stats";
+import { benchPreviewRoster, benchUrls } from "@/lib/bench";
 
-import shotEmbernestMobile from "@assets/work/embernest-mobile.webp";
-import shotKaizenedMobile from "@assets/work/kaizened-mobile.webp";
-import shotPslMobile from "@assets/work/psl-mobile.webp";
 import imgWorkshop from "@assets/68_1760470836673.webp";
+import shotEmbernestDesktop from "@assets/work/embernest-desktop.webp";
+import shotLandbankDesktop from "@assets/work/landbank-desktop.webp";
+import shotLazeloDesktop from "@assets/work/lazelo-desktop.webp";
+import shotViralyzDesktop from "@assets/work/viralyz-desktop.webp";
 import shotPslDesktop from "@assets/work/psl-desktop.webp";
 import shotKaizenedDesktop from "@assets/work/kaizened-desktop.webp";
 
 interface HomeProps {
   onOpenConsultation: (serviceType?: string) => void;
-  /** "short" is the trimmed version on /home-short, kept for testing against the full page. */
   variant?: "full" | "short";
 }
 
-/* ------------------------------------------------------------------ */
-/* Content                                                             */
-/* ------------------------------------------------------------------ */
+type StageSlide = {
+  id: string;
+  tab: string;
+  domain: string;
+  tag: string;
+  title: string;
+  summary: string;
+  href: string;
+  external?: boolean;
+  ctaLabel: string;
+  img?: StaticImageData;
+  alt?: string;
+};
 
-/** Real work, not stock: our own AI product and two client builds, as they look on a phone. */
-const heroFigures: { img: StaticImageData; label: string; alt: string; href: string }[] = [
-  { img: shotEmbernestMobile, label: "AI / EmberNest", alt: "EmberNest website on a phone", href: "/ai/embernest" },
-  { img: shotKaizenedMobile, label: "Brand / Kaizen Ed", alt: "Kaizen Ed website on a phone", href: "/our-work/kaizened" },
-  { img: shotPslMobile, label: "Web / Podcast Studio London", alt: "Podcast Studio London website on a phone", href: "/our-work/podcast-studio-london" },
+const stageSlides: StageSlide[] = [
+  {
+    id: "landbank",
+    tab: "Landbank",
+    domain: "landbankfinance.com",
+    tag: "Platform build · Property finance",
+    title: "Before you bid, know your margin",
+    summary: "UK property development appraisal, layout constraint screening and evidence-led funding packs built on public datasets.",
+    href: "/our-work/landbank-finance",
+    ctaLabel: "Read case study",
+    img: shotLandbankDesktop,
+    alt: "Landbank Finance UK property development appraisal platform",
+  },
+  {
+    id: "embernest",
+    tab: "EmberNest",
+    domain: "embernest.ai",
+    tag: "Our product · AI governance",
+    title: "Governed AI-assisted software delivery",
+    summary: "Scopes, approves and evidences every AI-written code change so engineering speed never turns into debt.",
+    href: "/ai/embernest",
+    ctaLabel: "Explore EmberNest",
+    img: shotEmbernestDesktop,
+    alt: "EmberNest governed AI software delivery platform",
+  },
+  {
+    id: "lazelo",
+    tab: "Lazelo",
+    domain: "lazelo.com",
+    tag: "Platform build · Cybersecurity",
+    title: "Lookalike domain alerts for UK organisations",
+    summary: "Daily DNS monitoring across 400 lookalike domains, email spoofing checks and Cyber Essentials posture in one workspace.",
+    href: "/our-work/lazelo",
+    ctaLabel: "Read case study",
+    img: shotLazeloDesktop,
+    alt: "Lazelo lookalike domain monitoring platform",
+  },
+  {
+    id: "viralyz",
+    tab: "Viralyz",
+    domain: "viralyz.com",
+    tag: "Our product · Ad creative & QA",
+    title: "Make the ad. Mark it up. Then spend on it.",
+    summary: "Generates on-brand ads for Meta and TikTok and checks safe zones, contrast, copy length and policy claims before spend.",
+    href: "/our-work/viralyz",
+    ctaLabel: "Read case study",
+    img: shotViralyzDesktop,
+    alt: "Viralyz ad creative and placement QA platform",
+  },
+  {
+    id: "psl",
+    tab: "Podcast Studio",
+    domain: "podcaststudiolondon.com",
+    tag: "Client build · Web platform",
+    title: "From WordPress template to direct booking engine",
+    summary: "Rebuilt around studio room bookings and brand production without losing existing search rankings.",
+    href: "/our-work/podcast-studio-london",
+    ctaLabel: "Read case study",
+    img: shotPslDesktop,
+    alt: "Podcast Studio London website",
+  },
+  {
+    id: "kaizened",
+    tab: "Kaizen Ed",
+    domain: "kaizened.co.uk",
+    tag: "Client build · Brand & web",
+    title: "Identity, voice and platform from day one",
+    summary: "Complete brand system, plain-English copy and self-managed site for a Post-16 education consultancy.",
+    href: "/our-work/kaizened",
+    ctaLabel: "Read case study",
+    img: shotKaizenedDesktop,
+    alt: "Kaizen Ed website",
+  },
+  {
+    id: "bench",
+    tab: "The Bench",
+    domain: "app.bmkrs.com",
+    tag: "Studio network · Live roster",
+    title: "Our vetted partner network, matched by a human",
+    summary: "Senior specialists across design, engineering, AI and growth who ship alongside our five core owners.",
+    href: "/bench",
+    ctaLabel: "Explore the Bench",
+  },
 ];
 
-/** Proof without names: the sectors we've delivered in, plus the two clients who've agreed to be named. */
-const proofSectors = ["Online retail", "Energy", "Housebuilding", "Media and advertising", "Broadband", "Higher education"];
-const proofNamed = ["Podcast Studio London", "Kaizen Ed"];
-const proofPromises = ["WCAG 2.2 AA as standard", "You own the code and accounts", "UK based, remote-first"];
-
+const proofSectors = [
+  "Online retail",
+  "Energy",
+  "Housebuilding",
+  "Media and advertising",
+  "Broadband",
+  "Higher education",
+];
+const proofNamed = [
+  "Landbank Finance",
+  "Lazelo",
+  "Viralyz",
+  "Podcast Studio London",
+  "Kaizen Ed",
+];
+const proofPromises = [
+  "WCAG 2.2 AA as standard",
+  "You own the code and accounts",
+  "UK based, remote-first",
+];
 
 const landscape = [
   marketStats.valueGap,
   marketStats.pilotToProduction,
   marketStats.agentsCancelled,
-  marketStats.devTrust,
-  marketStats.searchClicks,
-  marketStats.ukAdoption,
 ];
 
 const gaps = [
   {
-    code: "GAP 01",
-    title: "From pilot to production",
-    body: "Most AI never leaves the demo. We pick the use case most likely to pay, prove it on your real data in two weeks, then ship it with the guardrails a live service needs.",
-    href: "/ai",
-    link: "Practical AI",
+    num: "01",
+    title: "Products people choose",
+    body: "We design and build apps, portals and platforms on a modern stack, with the brand, content and accessibility done properly. People pick them, use them and find them, including when AI answers first.",
+    tags: ["Product design and build", "Next.js and Sanity"],
+    href: "/services/products",
+    link: "Digital products",
   },
   {
-    code: "GAP 02",
-    title: "Software that stays solid",
-    body: "AI writes code faster than teams can review it. We keep AI-assisted work scoped, approved and evidenced with EmberNest, so speed doesn't turn into mess.",
+    num: "02",
+    title: "AI implemented, not just piloted",
+    body: "Most AI never leaves the demo. We check readiness first, prove the use case on your real data in two weeks, then build it into the product with the monitoring and guardrails a live service needs.",
+    tags: ["AI readiness", "2-week AI Sprint"],
+    href: "/ai",
+    link: "AI implementation",
+  },
+  {
+    num: "03",
+    title: "Governance that keeps you moving",
+    body: "Explainability, audit trails and approval gates are built in from day one, and fit your existing assurance and stage gates rather than bypassing them. EmberNest keeps every AI-written code change scoped, approved and evidenced.",
+    tags: ["AI governance", "EmberNest"],
     href: "/ai/embernest",
     link: "Governed delivery",
   },
   {
-    code: "GAP 03",
+    num: "04",
     title: "AI costs you can defend",
-    body: "Token prices keep falling and bills keep rising. We measure the cost per outcome, cut the spend that buys nothing and set budgets that hold as usage grows.",
+    body: "Token prices keep falling while bills keep rising. We measure the cost per outcome, route work to the right models and set spend caps that hold at scale.",
+    tags: ["Cost per outcome", "Model routing"],
     href: "/ai/tokenomics",
     link: "AI tokenomics",
   },
-  {
-    code: "GAP 04",
-    title: "Found when AI answers first",
-    body: "Fewer people click through from search now. We make brands, sites and content that people remember and AI tools can understand, cite and point to.",
-    href: "/services/websites",
-    link: "Brand and web",
-  },
 ];
 
-
-
-/* ------------------------------------------------------------------ */
-/* Small building blocks                                               */
-/* ------------------------------------------------------------------ */
-/* Page                                                                */
-/* ------------------------------------------------------------------ */
-
-const Home = memo(function Home({ variant = "full" }: HomeProps) {
-  /** The full and /home-short versions are now the same lean page; variant is kept so the test route still builds. */
+const Home = memo(function Home({ onOpenConsultation, variant = "full" }: HomeProps) {
   void variant;
-  const codes = { picture: "§ 01", gaps: "§ 02" };
+  const [activeSlideId, setActiveSlideId] = useState<string>(stageSlides[0].id);
+  const activeSlide = stageSlides.find((s) => s.id === activeSlideId) ?? stageSlides[0];
+
   const [heroRef, heroVisible] = useReveal(0.05);
   const [statsRef, statsVisible] = useReveal();
   const [gapsRef, gapsVisible] = useReveal();
   const [ctaRef, ctaVisible] = useReveal();
 
   return (
-    <PageShell>
-      <div className="bg-[#181F4F] text-white">
-        {/* ============================ HERO ============================ */}
-        <section ref={heroRef} className="bmk-chalk-grid relative overflow-hidden">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(circle at 85% 15%, rgba(96, 38, 106, 0.35) 0%, transparent 55%), radial-gradient(circle at 10% 90%, rgba(248, 92, 112, 0.10) 0%, transparent 50%)",
-            }}
-          />
-          <Container className="relative z-10 pb-14 pt-12 lg:pb-20 lg:pt-16">
-            <div className="min-w-0" style={revealStyle(heroVisible)}>
-              <div className="mb-7 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.14em] text-white/55">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[#F85C70]" />
-                Studio open · taking on new work
+    <PageShell className="bg-[#F6F4EE]">
+      {/* ============================ HERO ============================ */}
+      <section ref={heroRef} className="relative overflow-hidden bg-[#0D122B] text-[#F6F4EE]">
+        <Container className="relative z-10 pb-16 pt-12 lg:pb-24 lg:pt-20">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+            {/* Left column: thesis & action */}
+            <div className="min-w-0 lg:col-span-6" style={revealStyle(heroVisible)}>
+              <div className="mb-6 inline-flex items-center gap-2.5 rounded-full border border-[#F6F4EE]/14 bg-[#131A3D] px-3.5 py-1.5 font-mono text-xs text-[#F6F4EE]/80">
+                <span className="h-2 w-2 rounded-full bg-[#F85C70]" aria-hidden />
+                <span>Studio open · UK &amp; remote</span>
               </div>
-              <h1 className="font-display text-[clamp(2rem,4.9vw,4.4rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.02em] [font-stretch:118%]">
-                <span className="block">AI is everywhere.</span>{" "}
-                <span className="block">Results aren&apos;t.</span>{" "}
-                <span className="mt-2 block text-[#F85C70]">We make them real.</span>
+
+              <h1 className="font-display text-[clamp(2.35rem,5vw,4.15rem)] font-extrabold leading-[1.01] tracking-[-0.03em] text-[#F6F4EE] [font-stretch:106%]">
+                <span className="block">Digital products,</span>
+                <span className="block">built to last.</span>
+                <span className="mt-1.5 block text-[#F85C70]">AI, done properly.</span>
               </h1>
-            </div>
 
-            <div className="mt-10 grid grid-cols-1 items-start gap-10 lg:mt-14 lg:grid-cols-12 lg:gap-12">
-              <div className="min-w-0 lg:col-span-5" style={revealStyle(heroVisible, 0.1)}>
-                <Text variant="lead" tone="white-80" className="max-w-[34rem]">
-                  bmkrs is a small team of senior makers. We design, build and run practical AI,
-                  digital products and brands, and we make sure each one earns its keep: in what it
-                  costs, how well it works and what it changes for your business. In short cycles
-                  you can see from week one.
-                </Text>
-                <div className="mt-9 flex flex-col gap-4 sm:flex-row lg:flex-col xl:flex-row">
-                  <AmpButton asChild size="md" data-testid="button-hero-build">
-                    <Link href="/contact">
-                      Let&apos;s build something <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </AmpButton>
-                  <AmpButton asChild size="md" variant="outlineLight" data-testid="button-hero-made">
-                    <a href="#picture">See the picture right now</a>
-                  </AmpButton>
-                </div>
-              </div>
+              <p className="mt-6 max-w-[52ch] text-base leading-[1.68] text-[#F6F4EE]/80 sm:text-lg">
+                bmkrs is a small team of senior makers. We design and build digital products,
+                then implement AI in them the way a live service needs: governed from day one,
+                measured against real outcomes and costed to pay its way. You see working
+                software from week one.
+              </p>
 
-              <div className="min-w-0 lg:col-span-7" style={revealStyle(heroVisible, 0.2)}>
-                <div className="grid h-[240px] grid-cols-3 gap-3 sm:h-[300px] lg:h-[340px]">
-                  {heroFigures.map((f, i) => (
-                    <Link
-                      key={f.label}
-                      href={f.href}
-                      className={`bmk-tile bmk-cut bmk-cut-sm group relative block overflow-hidden ${i === 0 ? "col-span-3 sm:col-span-1 sm:row-span-1" : "hidden sm:block"}`}
-                    >
-                      <figure className="absolute inset-0 m-0">
-                        <Image
-                          src={f.img}
-                          alt={f.alt}
-                          fill
-                          priority={i === 0}
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
-                          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
-                        />
-                        <figcaption className="absolute bottom-0 left-0 right-0 bg-[#181F4F]/90 px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-white/85 group-hover:text-white">
-                          {f.label}
-                        </figcaption>
-                      </figure>
-                      <Corners />
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </Container>
-          <Container className="relative z-10">
-            <div className="bmk-ruler" aria-hidden />
-          </Container>
-        </section>
-
-        {/* ========================= PROOF STRIP ========================= */}
-        <section aria-label="Where we've delivered" className="border-b border-white/10 bg-[#141a44]">
-          <Container className="py-7 lg:py-8">
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/60 lg:col-span-2">Delivered for</p>
-              <ul className="flex flex-wrap gap-x-6 gap-y-3 lg:col-span-7">
-                {proofSectors.map((s) => (
-                  <li key={s} className="font-display text-base font-bold tracking-[-0.01em] text-white/85 [font-stretch:110%]">
-                    {s}
-                  </li>
-                ))}
-                {proofNamed.map((s) => (
-                  <li key={s} className="font-display text-base font-bold tracking-[-0.01em] text-[#F85C70] [font-stretch:110%]">
-                    {s}
-                  </li>
-                ))}
-              </ul>
-              <ul className="flex flex-col gap-2 border-t border-white/10 pt-5 lg:col-span-3 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-                {proofPromises.map((s) => (
-                  <li key={s} className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.1em] text-white/70">
-                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 bg-[#F85C70]" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Container>
-        </section>
-
-        {/* ===================== THE PICTURE RIGHT NOW ===================== */}
-        <section id="picture" ref={statsRef} className="bmk-paper py-20 lg:py-28">
-          <Container>
-            <SectionHead
-              code={codes.picture}
-              eyebrow="The picture right now"
-              title={<>Adoption is racing ahead. <span className="text-[#F85C70]">Results are not.</span></>}
-              lead="We keep a close eye on the research, because it shapes what's worth building. The pattern is clear: almost everyone is trying AI, far fewer are getting value, trust or control from it. That gap is where most of our work sits."
-            />
-            <StatGrid items={landscape.slice(0, 3)} visible={statsVisible} />
-            <p className="mt-6 font-mono text-xs uppercase tracking-[0.12em] text-white/60">{statsFootnote}</p>
-          </Container>
-        </section>
-
-        {/* ========================= WHERE WE HELP ========================= */}
-        <section ref={gapsRef} className="py-20 lg:py-28">
-          <Container>
-            <SectionHead
-              code={codes.gaps}
-              eyebrow="Where we come in"
-              title={<>Four gaps we close.</>}
-              lead="Each one shows up in the numbers above, and each one has a fix that's practical, measurable and quicker than most people expect."
-            />
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {gaps.map((g, i) => (
-                <Link key={g.code} href={g.href} className="group block">
-                  <BmkCard className="flex h-full flex-col p-7 lg:p-9" style={revealStyle(gapsVisible, i * 0.08)}>
-                    <span className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">{g.code}</span>
-                    <h3 className="mt-6 font-display text-2xl font-extrabold tracking-[-0.02em] [font-stretch:115%] lg:text-3xl">
-                      {g.title}
-                    </h3>
-                    <Text variant="body" tone="white-75" className="mt-4 flex-1">
-                      {g.body}
-                    </Text>
-                    <span className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-white/70 transition-all group-hover:gap-3 group-hover:text-[#F85C70]">
-                      {g.link} <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </BmkCard>
-                </Link>
-              ))}
-            </div>
-          </Container>
-        </section>
-
-        {/* ======================== SEE THE WORK ======================== */}
-        <section className="bmk-paper py-16 lg:py-24">
-          <Container>
-            <Link
-              href="/our-work"
-              className="bmk-dark bmk-cut bmk-cut-lg group relative block h-[320px] overflow-hidden sm:h-[380px] lg:h-[440px]"
-              data-testid="link-see-the-work"
-            >
-              <div className="absolute inset-0 grid grid-cols-1 sm:grid-cols-2">
-                <div className="relative">
-                  <Image src={shotPslDesktop} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
-                </div>
-                <div className="relative hidden sm:block">
-                  <Image src={shotKaizenedDesktop} alt="" fill sizes="50vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]" />
-                </div>
-              </div>
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#181F4F] via-[#181F4F]/70 to-[#181F4F]/10" />
-              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-4 p-7 sm:flex-row sm:items-end sm:justify-between lg:p-12">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">Our work</p>
-                  <p className="mt-3 font-display text-3xl font-extrabold leading-[1] tracking-[-0.02em] text-white [font-stretch:115%] lg:text-5xl">
-                    See what we&apos;ve made
-                  </p>
-                  <p className="mt-3 max-w-md text-base text-white/80">
-                    Live sites, platforms and our own products, from Podcast Studio London to EmberNest.
-                  </p>
-                </div>
-                <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center border border-white/40 transition-all group-hover:border-[#F85C70] group-hover:bg-[#F85C70]">
-                  <ArrowRight className="h-5 w-5" aria-hidden />
-                </span>
-              </div>
-            </Link>
-          </Container>
-        </section>
-
-        {/* =========================== WHY ============================= */}
-        <section className="border-t border-white/10 bg-[#141a44] py-20 lg:py-24">
-          <Container>
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-              <div className="lg:col-span-4">
-                <div className="bmk-cut relative aspect-[16/9] max-h-[360px] w-full overflow-hidden lg:aspect-square lg:max-h-none">
-                  <Image src={imgWorkshop} alt="A small team working through ideas on sticky notes on a glass wall" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />
-                </div>
-              </div>
-              <div className="lg:col-span-7 lg:col-start-6">
-                <Eyebrow className="mb-4">Why bmkrs</Eyebrow>
-                <Text variant="h2" tone="white" className="text-3xl md:text-4xl lg:text-5xl">
-                  Five people. All senior. All hands-on.
-                </Text>
-                <Text variant="lead" tone="white-75" className="mt-6">
-                  Design, engineering, AI-assisted delivery, delivery leadership and commercial
-                  each have a senior owner, and every one of us does the work. No account
-                  managers in between, no bench of juniors learning on your budget.
-                </Text>
-                <Text variant="lead" tone="white-75" className="mt-4">
-                  We&apos;re more hands-on than a consultancy and more joined-up than a build
-                  shop. And because we run our own products, we know what it costs when something
-                  doesn&apos;t work. We spend your money like it&apos;s ours.
-                </Text>
-                <Link
-                  href="/about"
-                  className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-[#F85C70] transition-all hover:gap-3"
-                >
-                  Meet the team <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
-          </Container>
-        </section>
-
-        {/* ============================ CTA ============================ */}
-        <section ref={ctaRef} className="bmk-chalk-grid relative overflow-hidden border-t border-white/10 py-24 lg:py-36">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0"
-            style={{ background: "radial-gradient(circle at 50% 120%, rgba(248, 92, 112, 0.25) 0%, transparent 60%)" }}
-          />
-          <Container className="relative z-10 text-center" >
-            <div style={revealStyle(ctaVisible)}>
-              <Eyebrow className="mb-8">Got an idea, or an AI pilot that&apos;s stuck?</Eyebrow>
-              {/* Sized below the home h1, and never broken mid-word on a phone */}
-              <h2 className="font-display text-[clamp(1.6rem,7.6vw,4rem)] font-black leading-[0.9] tracking-[-0.03em] [font-stretch:122%] [overflow-wrap:normal]">
-                <span className="bmk-outline-text block">Let&apos;s build</span>
-                <span className="block text-[#F85C70]">something.</span>
-              </h2>
-              <Text variant="lead" tone="white-75" className="mx-auto mt-10 max-w-xl">
-                No pitch deck. A 30-minute call, an honest view of where to start, and a rough
-                price before you hang up.
-              </Text>
-              <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-                <AmpButton asChild size="md" data-testid="button-final-cta">
+              <div className="mt-9 flex flex-col gap-3.5 sm:flex-row">
+                <AmpButton asChild size="lg" variant="coral" data-testid="button-hero-build">
                   <Link href="/contact">
-                    Ask for a call <ArrowRight className="h-4 w-4" />
+                    Let&apos;s build something <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
                 </AmpButton>
-                <a
-                  href="mailto:hello@bmkrs.com"
-                  className="font-mono text-sm uppercase tracking-[0.12em] text-white/70 underline-offset-4 hover:text-white hover:underline"
+                <AmpButton asChild size="lg" variant="outlineLight" data-testid="button-hero-made">
+                  <Link href="/our-work">See what we&apos;ve made</Link>
+                </AmpButton>
+              </div>
+
+              <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-[#F6F4EE]/12 pt-6">
+                {proofPromises.map((promise) => (
+                  <li key={promise} className="flex items-center gap-2 text-xs text-[#F6F4EE]/68">
+                    <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#F85C70]" />
+                    <span>{promise}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Right column: Interactive Studio Proof Stage */}
+            <div className="min-w-0 lg:col-span-6" style={revealStyle(heroVisible, 0.08)}>
+              <div className="rounded-2xl border border-[#F6F4EE]/14 bg-[#131A3D] p-3 sm:p-4">
+                {/* Switcher tabs */}
+                <div
+                  role="tablist"
+                  aria-label="Shipped work and partner bench"
+                  className="mb-3 flex flex-wrap gap-1.5"
                 >
-                  hello@bmkrs.com
-                </a>
+                  {stageSlides.map((slide) => {
+                    const selected = slide.id === activeSlide.id;
+                    return (
+                      <button
+                        key={slide.id}
+                        id={`proof-tab-${slide.id}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={selected}
+                        aria-controls="studio-proof-panel"
+                        onClick={() => setActiveSlideId(slide.id)}
+                        className={`bmk-press rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                          selected
+                            ? "bg-[#F85C70] text-[#0D122B]"
+                            : "bg-[#0D122B]/55 text-[#F6F4EE]/72 hover:bg-[#0D122B] hover:text-[#F6F4EE]"
+                        }`}
+                      >
+                        {slide.tab}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Stage viewport */}
+                <div
+                  id="studio-proof-panel"
+                  role="tabpanel"
+                  aria-labelledby={`proof-tab-${activeSlide.id}`}
+                >
+                <BrowserFrame label={activeSlide.domain} dark>
+                  {activeSlide.img ? (
+                    <div className="relative aspect-[16/10] w-full bg-[#0D122B]">
+                      <Image
+                        src={activeSlide.img}
+                        alt={activeSlide.alt ?? activeSlide.title}
+                        fill
+                        priority
+                        sizes="(max-width: 1024px) 100vw, 48vw"
+                        className="object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#0D122B] p-5 sm:p-6">
+                      <div className="flex items-center justify-between gap-4 border-b border-[#F6F4EE]/10 pb-3">
+                        <span className="flex items-center gap-2 font-mono text-xs text-[#F6F4EE]">
+                          <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
+                          Live partner availability
+                        </span>
+                        <span className="font-mono text-xs text-[#F6F4EE]/55">
+                          {benchPreviewRoster.length} vetted roles
+                        </span>
+                      </div>
+                      <ul className="my-auto divide-y divide-[#F6F4EE]/10">
+                        {benchPreviewRoster.slice(0, 4).map((member) => (
+                          <li key={member.id} className="flex items-center justify-between gap-3 py-2.5 text-xs sm:text-sm">
+                            <div className="min-w-0">
+                              <p className="truncate font-semibold text-[#F6F4EE]">{member.discipline}</p>
+                              <p className="truncate text-xs text-[#F6F4EE]/60">{member.specialism}</p>
+                            </div>
+                            <span
+                              className={`shrink-0 rounded-full px-2.5 py-0.5 font-mono text-[11px] ${
+                                member.availability === "available"
+                                  ? "bg-emerald-500/15 text-emerald-300"
+                                  : "bg-amber-500/15 text-amber-300"
+                              }`}
+                            >
+                              {member.availability}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </BrowserFrame>
+
+                {/* Active slide caption & deep-link */}
+                <div className="mt-4 flex flex-col justify-between gap-4 px-1 pt-1 sm:flex-row sm:items-end">
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] text-[#F85C70]">{activeSlide.tag}</p>
+                    <p className="mt-1 font-display text-lg font-bold tracking-[-0.015em] text-[#F6F4EE]">
+                      {activeSlide.title}
+                    </p>
+                    <p className="mt-1 max-w-[48ch] text-sm leading-relaxed text-[#F6F4EE]/72">
+                      {activeSlide.summary}
+                    </p>
+                  </div>
+                  {activeSlide.external ? (
+                    <a
+                      href={activeSlide.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#F85C70] transition-colors hover:text-[#F6F4EE]"
+                    >
+                      <span>{activeSlide.ctaLabel}</span>
+                      <ArrowUpRight className="h-4 w-4" aria-hidden />
+                    </a>
+                  ) : (
+                    <Link
+                      href={activeSlide.href}
+                      className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#F85C70] transition-colors hover:text-[#F6F4EE]"
+                    >
+                      <span>{activeSlide.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden />
+                    </Link>
+                  )}
+                </div>
+                </div>
               </div>
             </div>
-          </Container>
-        </section>
-      </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ========================= PROOF STRIP ========================= */}
+      <section aria-label="Where we've delivered" className="border-b border-[#DCD7CA] bg-[#ECE8DD] text-[#0D122B]">
+        <Container className="py-6 lg:py-7">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <p className="shrink-0 font-mono text-xs font-medium text-[#5A607A]">
+              Delivered across
+            </p>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {proofSectors.map((s) => (
+                <li key={s} className="text-sm font-semibold text-[#2A3050]">
+                  {s}
+                </li>
+              ))}
+              {proofNamed.map((s) => (
+                <li key={s} className="text-sm font-bold text-[#C2354B]">
+                  {s}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      {/* ===================== THE PICTURE RIGHT NOW ===================== */}
+      <section id="picture" ref={statsRef} className="border-b border-[#DCD7CA] bg-[#F6F4EE] py-20 text-[#0D122B] lg:py-28">
+        <Container>
+          <SectionHead
+            title={
+              <>
+                AI is going into every product.{" "}
+                <span className="text-[#C2354B]">Few get it into production.</span>
+              </>
+            }
+            lead="Almost every organisation is adding AI to its products and services, yet far fewer get it live, keep it governed or control what it costs. That gap is where our work sits."
+          />
+          <StatGrid items={landscape} visible={statsVisible} />
+          <p className="mt-5 font-mono text-xs text-[#5A607A]">{statsFootnote}</p>
+        </Container>
+      </section>
+
+      {/* ========================= WHERE WE HELP ========================= */}
+      <section ref={gapsRef} className="border-b border-[#DCD7CA] bg-[#FCFBF8] py-20 text-[#0D122B] lg:py-28">
+        <Container>
+          <SectionHead
+            title="Four things we get right."
+            lead="A product people choose, with AI that is implemented, governed and costed properly. Each one has a practical, measurable fix."
+          />
+          <ul className="divide-y divide-[#DCD7CA] border-y border-[#DCD7CA]">
+            {gaps.map((g, i) => (
+              <li key={g.num} style={revealStyle(gapsVisible, i * 0.05)}>
+                <Link
+                  href={g.href}
+                  className="group grid grid-cols-1 gap-4 py-8 sm:grid-cols-12 sm:items-start sm:gap-6 lg:py-10"
+                >
+                  <span className="font-mono text-xs font-medium tabular-nums text-[#5A607A] sm:col-span-1 sm:pt-1.5">
+                    {g.num}
+                  </span>
+                  <div className="sm:col-span-4">
+                    <h3 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0D122B] transition-colors group-hover:text-[#C2354B]">
+                      {g.title}
+                    </h3>
+                    <SpecTags tags={g.tags} className="mt-3" />
+                  </div>
+                  <p className="max-w-[54ch] text-base leading-[1.68] text-[#464C68] sm:col-span-5">
+                    {g.body}
+                  </p>
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#C2354B] sm:col-span-2 sm:justify-end sm:pt-1">
+                    <span>{g.link}</span>
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+
+      {/* ======================== SEE THE WORK ======================== */}
+      <section className="bg-[#0D122B] py-20 text-[#F6F4EE] lg:py-28">
+        <Container>
+          <SectionHead
+            dark
+            title="Products we run, and client builds we've shipped."
+            lead="Built and run by the same senior makers who work on yours."
+            action={
+              <AmpButton asChild size="sm" variant="outlineLight" data-testid="link-see-the-work">
+                <Link href="/our-work">
+                  View all work <ArrowRight className="h-4 w-4" aria-hidden />
+                </Link>
+              </AmpButton>
+            }
+          />
+
+          <WorkCarousel dark />
+        </Container>
+      </section>
+
+      {/* =================== FIVE OWNERS + THE BENCH =================== */}
+      <section className="border-b border-[#DCD7CA] bg-[#F6F4EE] py-20 text-[#0D122B] lg:py-28">
+        <Container>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
+            <div className="lg:col-span-6">
+              <h2 className="font-display text-[clamp(1.9rem,3.4vw,2.85rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#0D122B] [font-stretch:104%]">
+                Five senior owners.{" "}
+                <span className="text-[#C2354B]">Backed by a vetted Bench.</span>
+              </h2>
+              <p className="mt-5 max-w-[56ch] text-base leading-[1.7] text-[#3E4460] sm:text-lg">
+                Design, engineering, AI-assisted delivery, programme leadership and commercial each
+                have a senior owner, and every one of us does the work. No account managers in
+                between, and no juniors learning on your budget.
+              </p>
+              <p className="mt-4 max-w-[56ch] text-base leading-[1.7] text-[#3E4460]">
+                When a programme calls for extra hands or a specialist skill, we bring in partners
+                from <strong>The Bench</strong>: a small network of senior practitioners we have
+                vetted, reference-checked and worked alongside.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <AmpButton asChild size="md" variant="navy">
+                  <Link href="/about">
+                    Meet the core team <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                </AmpButton>
+                <AmpButton asChild size="md" variant="outlineDark">
+                  <Link href="/bench">Explore the Bench</Link>
+                </AmpButton>
+              </div>
+
+              <figure className="relative mt-10 aspect-[16/9] overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#ECE8DD]">
+                <Image
+                  src={imgWorkshop}
+                  alt="A small team working through ideas on sticky notes on a glass wall"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </figure>
+            </div>
+
+            {/* Live Bench Portal Bridge Card */}
+            <div className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#DCD7CA] bg-[#FCFBF8] shadow-[0_20px_48px_-24px_rgba(13,18,43,0.14)]">
+                <div className="flex items-center justify-between border-b border-[#DCD7CA] bg-[#0D122B] px-6 py-4 text-[#F6F4EE]">
+                  <div className="flex items-center gap-2.5">
+                    <Users className="h-4 w-4 text-[#F85C70]" aria-hidden />
+                    <span className="font-display text-base font-bold">The Bench · app.bmkrs.com</span>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs text-emerald-300">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden />
+                    Live network
+                  </span>
+                </div>
+
+                <div className="divide-y divide-[#E7E3D7] px-6 py-2">
+                  {benchPreviewRoster.slice(0, 5).map((m) => (
+                    <div key={m.id} className="flex items-center justify-between gap-4 py-3.5">
+                      <div className="min-w-0">
+                        <p className="truncate font-semibold text-[#0D122B]">{m.discipline}</p>
+                        <p className="truncate text-xs text-[#5A607A]">{m.specialism}</p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <span
+                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium ${
+                            m.availability === "available"
+                              ? "bg-emerald-500/12 text-emerald-800"
+                              : m.availability === "limited"
+                                ? "bg-amber-500/15 text-amber-900"
+                                : "bg-[#ECE8DD] text-[#5A607A]"
+                          }`}
+                        >
+                          {m.note}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 border-t border-[#DCD7CA] bg-[#F6F4EE] p-6 sm:grid-cols-2">
+                  <a
+                    href={benchUrls.hire}
+                    className="bmk-press flex items-center justify-between rounded-xl border border-[#0D122B] bg-[#0D122B] px-4 py-3.5 text-sm font-semibold text-[#F6F4EE] hover:bg-[#161F4A]"
+                  >
+                    <span>Hire from the Bench</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#F85C70]" aria-hidden />
+                  </a>
+                  <a
+                    href={benchUrls.apply}
+                    className="bmk-press flex items-center justify-between rounded-xl border border-[#DCD7CA] bg-[#FCFBF8] px-4 py-3.5 text-sm font-semibold text-[#0D122B] hover:border-[#0D122B]"
+                  >
+                    <span>Apply as a partner</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#C2354B]" aria-hidden />
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* ============================ CTA ============================ */}
+      <section ref={ctaRef} className="bg-[#0D122B] py-20 text-[#F6F4EE] lg:py-28">
+        <Container>
+          <div
+            style={revealStyle(ctaVisible)}
+            className="grid grid-cols-1 gap-8 rounded-2xl border border-[#F6F4EE]/12 bg-[#131A3D] p-8 sm:p-10 lg:grid-cols-12 lg:items-center lg:p-14"
+          >
+            <div className="lg:col-span-8">
+              <h2 className="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-[#F6F4EE] [font-stretch:106%]">
+                Got a product to build, or AI to get right?{" "}
+                <span className="text-[#F85C70]">Let&apos;s make it real.</span>
+              </h2>
+              <p className="mt-4 max-w-[54ch] text-base leading-[1.68] text-[#F6F4EE]/78 sm:text-lg">
+                No pitch deck. A 30-minute call, an honest view of where to start, and a rough
+                price before you hang up.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-3 sm:flex-row lg:col-span-4 lg:flex-col lg:items-end">
+              <AmpButton size="lg" variant="coral" onClick={() => onOpenConsultation()} data-testid="button-final-cta">
+                Ask for a call <ArrowRight className="h-4 w-4" aria-hidden />
+              </AmpButton>
+              <a
+                href="mailto:hello@bmkrs.com"
+                className="font-mono text-sm text-[#F6F4EE]/72 underline decoration-[#F6F4EE]/30 underline-offset-4 transition-colors hover:text-[#F6F4EE]"
+              >
+                hello@bmkrs.com
+              </a>
+            </div>
+          </div>
+        </Container>
+      </section>
     </PageShell>
   );
 });

@@ -6,10 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { OPEN_COOKIE_SETTINGS, getConsent, setConsent } from "@/lib/consent";
 
-/**
- * Cookie choices for bmkrs.com. Not a modal: the page stays usable, and nothing optional loads until the visitor
- * accepts. Accept and reject carry equal weight, and "Cookie settings" in the footer reopens this panel.
- */
 const CookieBanner = () => {
   const [open, setOpen] = useState(false);
   const [managing, setManaging] = useState(false);
@@ -42,52 +38,51 @@ const CookieBanner = () => {
     <section
       role="region"
       aria-labelledby={headingId}
-      className="fixed inset-x-0 bottom-0 z-[60] border-t-2 border-[#F85C70] bg-[#181F4F] text-white shadow-[0_-12px_40px_rgba(0,0,0,0.35)] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:border sm:border-t-2 sm:border-white/10 sm:border-t-[#F85C70]"
+      className="fixed inset-x-0 bottom-0 z-[70] border-t border-[#F6F4EE]/16 bg-[#0D122B] text-[#F6F4EE] shadow-[0_-16px_48px_rgba(0,0,0,0.4)] sm:inset-x-auto sm:bottom-5 sm:right-5 sm:max-w-sm sm:rounded-2xl sm:border"
       data-testid="cookie-banner"
     >
       <div className="p-5 sm:p-6">
-        <p className="mb-2 font-mono text-xs uppercase tracking-[0.16em] text-[#F85C70]">Cookies</p>
-        <h2 id={headingId} ref={headingRef} tabIndex={-1} className="mb-2 text-lg font-semibold leading-snug outline-none">
+        <h2 id={headingId} ref={headingRef} tabIndex={-1} className="font-display text-lg font-bold leading-snug outline-none">
           Can we measure how this site is used?
         </h2>
-        <p className="text-sm leading-relaxed text-white/75">
-          With your permission we load Google Tag Manager and Mailchimp&apos;s site script, which set cookies to show
+        <p className="mt-2 text-sm leading-relaxed text-[#F6F4EE]/75">
+          With your permission we load Google Analytics and Mailchimp&apos;s site script, which set cookies to show
           us which pages are read. Nothing is loaded unless you accept. You can change your mind at any time from
           Cookie settings in the footer.
         </p>
 
         {managing && (
-          <div className="mt-4 space-y-3 border-t border-white/10 pt-4">
+          <div className="mt-4 space-y-3 border-t border-[#F6F4EE]/12 pt-4">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-sm font-semibold">Strictly necessary</p>
-                <p className="text-xs leading-relaxed text-white/60">
+                <p className="text-xs leading-relaxed text-[#F6F4EE]/60">
                   Remembers this choice on your device. Always on.
                 </p>
               </div>
-              <span className="shrink-0 pt-0.5 font-mono text-xs uppercase tracking-[0.12em] text-white/60">On</span>
+              <span className="shrink-0 pt-0.5 font-mono text-xs text-[#F6F4EE]/60">On</span>
             </div>
             <div className="flex items-start justify-between gap-4">
               <div>
                 <label htmlFor={switchId} className="text-sm font-semibold">
                   Analytics
                 </label>
-                <p className="text-xs leading-relaxed text-white/60">
-                  Google Tag Manager and Mailchimp. Kept for 12 months, then we ask again.
+                <p className="text-xs leading-relaxed text-[#F6F4EE]/60">
+                  Google Analytics and Mailchimp. Kept for 12 months, then we ask again.
                 </p>
               </div>
               <Switch
                 id={switchId}
                 checked={analytics}
                 onCheckedChange={setAnalytics}
-                className="mt-0.5 shrink-0 data-[state=checked]:bg-[#F85C70] data-[state=unchecked]:bg-white/25"
+                className="mt-0.5 shrink-0 data-[state=checked]:bg-[#F85C70] data-[state=unchecked]:bg-[#F6F4EE]/25"
                 data-testid="switch-analytics-cookies"
               />
             </div>
           </div>
         )}
 
-        <div className="mt-5 grid grid-cols-2 gap-2">
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
           {managing ? (
             <Button
               variant="coral"
@@ -110,12 +105,12 @@ const CookieBanner = () => {
           )}
         </div>
 
-        <div className="mt-3 flex items-center justify-between text-xs">
+        <div className="mt-3.5 flex items-center justify-between text-xs">
           {managing ? (
             <button
               type="button"
               onClick={() => setManaging(false)}
-              className="amp-focus-ring-on-navy rounded text-white/70 underline underline-offset-2 hover:text-white"
+              className="rounded text-[#F6F4EE]/70 underline underline-offset-2 hover:text-[#F6F4EE]"
             >
               Back
             </button>
@@ -126,13 +121,13 @@ const CookieBanner = () => {
                 setAnalytics(getConsent()?.analytics ?? false);
                 setManaging(true);
               }}
-              className="amp-focus-ring-on-navy rounded text-white/70 underline underline-offset-2 hover:text-white"
+              className="rounded text-[#F6F4EE]/70 underline underline-offset-2 hover:text-[#F6F4EE]"
               data-testid="button-manage-cookies"
             >
               Manage choices
             </button>
           )}
-          <Link href="/privacy#cookies" className="amp-focus-ring-on-navy rounded text-white/70 underline underline-offset-2 hover:text-white">
+          <Link href="/privacy#cookies" className="rounded text-[#F6F4EE]/70 underline underline-offset-2 hover:text-[#F6F4EE]">
             Privacy policy
           </Link>
         </div>

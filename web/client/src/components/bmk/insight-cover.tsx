@@ -1,14 +1,13 @@
 /**
- * A designed cover for an insight article, drawn in SVG from the article's slug and category.
- * Used when the article has no cover image of its own in Sanity. The same slug always draws the
- * same cover, and each category has its own motif, so neighbouring cards never look alike.
+ * Deterministic architectural SVG covers for Insights articles when no custom photo
+ * is set in Sanity. Uses Midnight, Deep Slate, Warm Paper and Signal Coral — zero violet.
  */
 import { memo } from "react";
 
-const NAVY = "#181F4F";
-const NAVY_DEEP = "#12183d";
+const MIDNIGHT = "#0D122B";
+const SLATE = "#1C2550";
+const PAPER = "#F6F4EE";
 const CORAL = "#F85C70";
-const PURPLE = "#8A4BC4";
 
 const W = 800;
 const H = 500;
@@ -25,7 +24,6 @@ const motifByCategory: Record<string, Motif> = {
   studio: "blocks",
 };
 
-/** Small, fast, seeded random numbers (mulberry32), so a slug always draws the same cover. */
 function seeded(text: string) {
   let h = 2166136261;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
@@ -51,7 +49,7 @@ function Tokens({ seed }: { seed: string }) {
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
       const v = r();
-      const fill = v > 0.9 ? CORAL : v > 0.72 ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.06)";
+      const fill = v > 0.9 ? CORAL : v > 0.72 ? "rgba(246,244,238,0.24)" : "rgba(246,244,238,0.06)";
       cells.push(<rect key={`${x}-${y}`} x={x0 + x * (size + gap)} y={y0 + y * (size + gap)} width={size} height={size} rx={4} fill={fill} />);
     }
   }
@@ -65,10 +63,10 @@ function Code({ seed }: { seed: string }) {
     const indent = Math.floor(r() * 4) * 36;
     const len = 120 + r() * 380;
     const v = r();
-    const fill = v > 0.82 ? CORAL : v > 0.65 ? PURPLE : "rgba(255,255,255,0.16)";
-    lines.push(<rect key={i} x={110 + indent} y={62 + i * 32} width={len} height={14} rx={7} fill={fill} />);
+    const fill = v > 0.82 ? CORAL : v > 0.62 ? "rgba(246,244,238,0.38)" : "rgba(246,244,238,0.14)";
+    lines.push(<rect key={i} x={110 + indent} y={62 + i * 32} width={len} height={12} rx={6} fill={fill} />);
     lines.push(
-      <text key={`n${i}`} x={64} y={74 + i * 32} fill="rgba(255,255,255,0.28)" fontFamily="monospace" fontSize={14}>
+      <text key={`n${i}`} x={64} y={72 + i * 32} fill="rgba(246,244,238,0.32)" fontFamily="monospace" fontSize={13}>
         {String(i + 1).padStart(2, "0")}
       </text>,
     );
@@ -81,17 +79,17 @@ function Rings({ seed }: { seed: string }) {
   const cx = 260 + r() * 280;
   const cy = 170 + r() * 160;
   const rings = [];
-  const spacing = 30 + r() * 30;
+  const spacing = 32 + r() * 28;
   const count = Math.ceil(420 / spacing);
   for (let i = 1; i <= count; i++) {
-    rings.push(<circle key={i} cx={cx} cy={cy} r={i * spacing} fill="none" stroke="rgba(255,255,255,0.14)" strokeWidth={2} />);
+    rings.push(<circle key={i} cx={cx} cy={cy} r={i * spacing} fill="none" stroke="rgba(246,244,238,0.13)" strokeWidth={1.5} />);
   }
-  const mark = 36 + r() * 26;
+  const mark = 34 + r() * 24;
   return (
     <g>
       {rings}
       <circle cx={cx} cy={cy} r={mark} fill={CORAL} />
-      <circle cx={cx + mark * 2.1} cy={cy - mark * 0.9} r={mark * 0.42} fill={PURPLE} />
+      <circle cx={cx + mark * 2.1} cy={cy - mark * 0.9} r={mark * 0.36} fill={PAPER} fillOpacity={0.85} />
     </g>
   );
 }
@@ -99,17 +97,16 @@ function Rings({ seed }: { seed: string }) {
 function Wave({ seed }: { seed: string }) {
   const r = seeded(seed);
   const bars = [];
-  const n = 34 + Math.floor(r() * 24);
+  const n = 34 + Math.floor(r() * 22);
   const centre = n * (0.3 + r() * 0.4);
   const step = W / n;
   const phase = r() * Math.PI * 2;
   for (let i = 0; i < n; i++) {
     const env = Math.sin((i / (n - 1)) * Math.PI);
-    // Rounded so the server and the browser agree: Math.sin can differ in the last digits between engines.
     const h = Math.round((18 + env * (90 + 160 * Math.abs(Math.sin(i * 0.55 + phase))) * (0.6 + r() * 0.4)) * 100) / 100;
     const mid = Math.abs(i - centre) < 3.5;
     bars.push(
-      <rect key={i} x={i * step + step * 0.25} y={H / 2 - h / 2} width={step * 0.5} height={h} rx={step * 0.25} fill={mid ? CORAL : "rgba(255,255,255,0.22)"} />,
+      <rect key={i} x={i * step + step * 0.25} y={H / 2 - h / 2} width={step * 0.5} height={h} rx={step * 0.25} fill={mid ? CORAL : "rgba(246,244,238,0.22)"} />,
     );
   }
   return <g>{bars}</g>;
@@ -129,13 +126,23 @@ function Growth({ seed }: { seed: string }) {
   for (let i = 0; i < n; i++) {
     h = Math.min(330, h + 10 + r() * 38);
     const x = x0 + i * (bw + gap);
-    bars.push(<rect key={i} x={x} y={base - h} width={bw} height={h} rx={4} fill={i === n - 1 ? CORAL : i === hi ? PURPLE : "rgba(255,255,255,0.14)"} />);
+    bars.push(
+      <rect
+        key={i}
+        x={x}
+        y={base - h}
+        width={bw}
+        height={h}
+        rx={4}
+        fill={i === n - 1 ? CORAL : i === hi ? "rgba(246,244,238,0.34)" : "rgba(246,244,238,0.12)"}
+      />,
+    );
     pts.push(`${x + bw / 2},${base - h - 24}`);
   }
   return (
     <g>
       {bars}
-      <polyline points={pts.join(" ")} fill="none" stroke={CORAL} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={pts.join(" ")} fill="none" stroke={CORAL} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />
     </g>
   );
 }
@@ -151,12 +158,12 @@ function Broadcast({ seed }: { seed: string }) {
   for (let i = 1; i <= 9; i++) {
     const rad = i * spacing;
     const sweep = left ? `M ${cx} ${cy - rad} A ${rad} ${rad} 0 0 1 ${cx + rad} ${cy}` : `M ${cx} ${cy - rad} A ${rad} ${rad} 0 0 0 ${cx - rad} ${cy}`;
-    arcs.push(<path key={i} d={sweep} fill="none" stroke={i === hot ? CORAL : "rgba(255,255,255,0.18)"} strokeWidth={i === hot ? 6 : 3} strokeLinecap="round" />);
+    arcs.push(<path key={i} d={sweep} fill="none" stroke={i === hot ? CORAL : "rgba(246,244,238,0.18)"} strokeWidth={i === hot ? 5 : 2} strokeLinecap="round" />);
   }
   return (
     <g>
       {arcs}
-      <circle cx={cx} cy={cy} r={18} fill={CORAL} />
+      <circle cx={cx} cy={cy} r={16} fill={CORAL} />
     </g>
   );
 }
@@ -168,8 +175,8 @@ function Blocks({ seed }: { seed: string }) {
     const s = 90 + r() * 110;
     const x = 80 + r() * (W - 160 - s);
     const y = 50 + r() * (H - 100 - s);
-    const fill = i === 0 ? CORAL : i % 3 === 0 ? PURPLE : "rgba(255,255,255,0.1)";
-    blocks.push(<rect key={i} x={x} y={y} width={s} height={s} rx={6} fill={fill} opacity={i === 0 ? 1 : 0.85} />);
+    const fill = i === 0 ? CORAL : i % 3 === 0 ? SLATE : "rgba(246,244,238,0.1)";
+    blocks.push(<rect key={i} x={x} y={y} width={s} height={s} rx={8} fill={fill} opacity={i === 0 ? 1 : 0.9} />);
   }
   return <g>{blocks}</g>;
 }
@@ -196,11 +203,7 @@ export const InsightCover = memo(function InsightCover({
   const r = seeded(`${slug}:glow`);
   const motif = motifByCategory[(category ?? "").toLowerCase()] ?? "blocks";
   const Motif = motifs[motif];
-  const glowX = 15 + r() * 70;
-  const glowY = 10 + r() * 50;
-  // Mirror some covers for variety, but never a chart that would then read as falling.
   const flip = motif !== "growth" && motif !== "code" && r() > 0.5;
-  const id = `ic-${slug.replace(/[^a-z0-9]/gi, "")}`;
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -210,18 +213,14 @@ export const InsightCover = memo(function InsightCover({
       focusable="false"
       data-cover={motif}
     >
-      <defs>
-        <radialGradient id={`${id}-glow`} cx={`${glowX}%`} cy={`${glowY}%`} r="75%">
-          <stop offset="0%" stopColor="rgba(138,75,196,0.55)" />
-          <stop offset="100%" stopColor="rgba(138,75,196,0)" />
-        </radialGradient>
-      </defs>
-      <rect width={W} height={H} fill={NAVY} />
-      <rect width={W} height={H} fill={`url(#${id}-glow)`} />
+      <rect width={W} height={H} fill={MIDNIGHT} />
+      <g stroke="rgba(246,244,238,0.04)" strokeWidth={1}>
+        <line x1={0} y1={H / 2} x2={W} y2={H / 2} />
+        <line x1={W / 2} y1={0} x2={W / 2} y2={H} />
+      </g>
       <g transform={flip ? `translate(${W} 0) scale(-1 1)` : undefined}>
         <Motif seed={`${slug}:${motif}`} />
       </g>
-      <rect y={H - 6} width={W} height={6} fill={NAVY_DEEP} />
     </svg>
   );
 });

@@ -10,7 +10,6 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { ThemeProvider } from '@/components/theme-provider';
 import Navigation from '@/components/navigation';
 import Footer from '@/components/footer';
-import { ScrollToTop } from '@/components/scroll-to-top';
 import { ScrollProgress } from '@/components/scroll-progress';
 import { ConsultationContext } from '@/lib/consultation-context';
 
@@ -26,11 +25,6 @@ const CookieBanner = dynamic(
 
 const FloatingCTA = dynamic(
   () => import('@/components/floating-cta').then(m => ({ default: m.FloatingCTA })),
-  { ssr: false }
-);
-
-const CursorSpotlight = dynamic(
-  () => import('@/components/cursor-spotlight').then(m => ({ default: m.CursorSpotlight })),
   { ssr: false }
 );
 
@@ -51,9 +45,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
     setSelectedServiceType('');
   };
 
-  // The Sanity Studio route (/studio) renders full-screen and must not be
-  // wrapped in the site chrome (navigation, footer, floating CTA, etc.).
-  // All hooks above run unconditionally to satisfy the Rules of Hooks.
   if (pathname?.startsWith('/studio')) {
     return <>{children}</>;
   }
@@ -63,10 +54,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <ThemeProvider>
         <TooltipProvider>
           <ConsultationContext.Provider value={{ openConsultation }}>
-            <div className="min-h-screen flex flex-col">
+            <div className="flex min-h-screen flex-col bg-[#F6F4EE] text-[#0D122B]">
               <a
                 href="#main-content"
-                className="skip-link sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md focus:shadow-lg"
+                className="skip-link sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[#F85C70] focus:px-4 focus:py-2.5 focus:font-semibold focus:text-[#0D122B] focus:shadow-lg"
               >
                 Skip to main content
               </a>
@@ -84,9 +75,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
                 />
               )}
               <CookieBanner />
-              <ScrollToTop />
               <FloatingCTA onOpenConsultation={() => openConsultation()} />
-              <CursorSpotlight />
             </div>
             <Toaster />
           </ConsultationContext.Provider>

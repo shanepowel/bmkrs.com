@@ -14,8 +14,9 @@ export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 export const alt = 'bmkrs insight';
 
-const NAVY = '#181F4F';
+const NAVY = '#0D122B';
 const CORAL = '#F85C70';
+const PAPER = '#F6F4EE';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -47,9 +48,7 @@ export default async function Image({ params }: Props) {
           justifyContent: 'space-between',
           padding: '64px 72px',
           backgroundColor: NAVY,
-          backgroundImage:
-            'radial-gradient(circle at 88% 8%, rgba(248,92,112,0.34) 0%, rgba(24,31,79,0) 46%), radial-gradient(circle at 4% 100%, rgba(139,63,160,0.38) 0%, rgba(24,31,79,0) 50%)',
-          color: 'white',
+          color: PAPER,
           fontFamily: 'Archivo',
         }}
       >
@@ -62,13 +61,13 @@ export default async function Image({ params }: Props) {
               style={{
                 display: 'flex',
                 fontFamily: 'Plex Mono',
-                fontSize: 22,
-                letterSpacing: 3,
-                textTransform: 'uppercase',
-                color: 'white',
-                backgroundColor: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.22)',
-                padding: '10px 18px',
+                fontSize: 20,
+                letterSpacing: 1,
+                color: CORAL,
+                backgroundColor: '#131A3D',
+                border: '1px solid rgba(246,244,238,0.16)',
+                borderRadius: 999,
+                padding: '10px 20px',
               }}
             >
               {content.type}
@@ -85,10 +84,9 @@ export default async function Image({ params }: Props) {
           style={{
             display: 'flex',
             fontFamily: 'Plex Mono',
-            fontSize: 22,
-            letterSpacing: 3,
-            textTransform: 'uppercase',
-            color: 'rgba(255,255,255,0.62)',
+            fontSize: 20,
+            letterSpacing: 1,
+            color: 'rgba(246,244,238,0.68)',
           }}
         >
           {meta}

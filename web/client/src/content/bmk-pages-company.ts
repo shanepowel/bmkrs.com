@@ -1,6 +1,7 @@
 import type { BmkPageContent } from "./bmk-types";
 import { marketStats, statsFootnote } from "./market-stats";
 import { waysToStart } from "./bmk-pages-services";
+import { benchUrls } from "@/lib/bench";
 
 export const companyPages: Record<string, BmkPageContent> = {
   /* ------------------------- WHO WE WORK WITH ------------------------- */
@@ -157,7 +158,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/for/ctos",
     metaTitle: "For CTOs and digital leads | bmkrs",
     metaDescription:
-      "bmkrs helps CTOs and digital leads ship faster with AI while keeping control: governed AI-assisted delivery with EmberNest, AI tokenomics and senior delivery leadership.",
+      "bmkrs helps CTOs ship faster with AI while keeping control: governed AI-assisted delivery with EmberNest, AI tokenomics and senior delivery leadership.",
     hero: {
       code: "FOR / 04",
       eyebrow: "CTOs and digital leads",
@@ -204,7 +205,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/about",
     metaTitle: "About bmkrs | The people behind the studio",
     metaDescription:
-      "Meet the bmkrs team: Chloe, Duncan, Pedro, Shane and Simon. Five senior people across design, engineering, AI-assisted delivery, delivery and commercial, making practical AI, products and brands that pay their way. Part of LRC Labs.",
+      "Meet the bmkrs team: five senior people across design, engineering, AI-assisted delivery and commercial, making practical AI, products and brands. Part of LRC Labs.",
     hero: {
       visual: "team",
       code: "BMK / ABOUT",
@@ -320,6 +321,7 @@ export const companyPages: Record<string, BmkPageContent> = {
         title: "See how we'd work together.",
         items: [
           { label: "How we work", href: "/how-we-work", desc: "Sketch, make, ship, grow: what working with us is actually like." },
+          { label: "The Bench", href: "/bench", desc: "Our vetted network of senior specialists for briefs and client teams." },
           { label: "What we've made", href: "/our-work", desc: "Our own products and the client work behind them." },
           { label: "Careers", href: "/careers", desc: "Want to make things with us? Start here." },
         ],
@@ -403,7 +405,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/careers",
     metaTitle: "Careers | Make things with bmkrs",
     metaDescription:
-      "bmkrs is a small, senior studio. We're always keen to meet designers, engineers, AI builders, strategists, marketers, product thinkers and delivery leads who like shipping real things, and freelancers for our wider network.",
+      "Careers at bmkrs, a small, senior UK studio. We like meeting designers, engineers, AI builders, strategists and delivery leads who ship real things.",
     hero: {
       code: "BMK / CAREERS",
       eyebrow: "Careers",
@@ -455,18 +457,27 @@ export const companyPages: Record<string, BmkPageContent> = {
         external: true,
       },
       {
+        type: "callout",
+        eyebrow: "Freelancers and specialists",
+        title: "Apply to join the Bench.",
+        body: "Independent senior designer, engineer, AI builder or growth lead? Apply once on app.bmkrs.com. A human reads every application, and briefs come straight to you with zero bidding.",
+        href: benchUrls.apply,
+        linkLabel: "Apply on the Bench",
+        external: true,
+      },
+      {
         type: "split",
         code: "§ 03",
         eyebrow: "Freelancers and specialists",
-        title: "Join the network.",
+        title: "How the Bench works.",
         paragraphs: [
-          "Behind the core team is a trusted network of engineers, data specialists, designers and consultants we bring in when the work calls for it.",
-          "If you freelance and you're good at what you do, tell us what you do best, how much notice you need and where your work lives online. We'll keep you in mind for the right project.",
+          "Behind the five core owners is the bmkrs Bench: a trusted network of engineers, data specialists, designers and consultants we bring in when the work calls for it.",
+          "Apply through our partner portal with links to what you shipped, your day-rate band and two people who can vouch for your work. Someone who does the same craft reviews every application.",
         ],
         image: "laptop",
-        figLabel: "FIG. 02 / THE NETWORK",
-        listTitle: "Send us",
-        list: ["What you do best", "A link to your work", "Your day rate and availability", "How much notice you need"],
+        figLabel: "FIG. 02 / THE BENCH",
+        listTitle: "What we ask for",
+        list: ["What you do best", "Links to shipped work", "Your day-rate band and availability", "Two people who vouch for you"],
       },
       {
         type: "steps",
@@ -497,7 +508,7 @@ export const companyPages: Record<string, BmkPageContent> = {
     path: "/our-work",
     metaTitle: "Our work | Products we've made and run | bmkrs",
     metaDescription:
-      "Products bmkrs has designed, built and runs, including EmberNest, Viralyz, FreelanceNearMe and OneScope, plus programmes our team has led.",
+      "Products and platforms bmkrs has designed, built and runs, including EmberNest, Landbank Finance, Lazelo, Viralyz, Podcast Studio London and Kaizen Ed.",
     hero: {
       visual: "mosaic",
       code: "BMK / WORK",
@@ -518,9 +529,11 @@ export const companyPages: Record<string, BmkPageContent> = {
         title: "Products we run, and sites we've built.",
         lead: "Our own products, run by the same people who work on yours, alongside client brands and sites we're allowed to show.",
         items: [
-          { group: "Our products", image: "workEmbernest", title: "EmberNest", body: "Governed delivery for AI-assisted software, so AI speeds a team up without making the code messier.", tags: ["AI delivery"], href: "https://embernest.ai", external: true },
+          { group: "Our products", image: "workEmbernest", title: "EmberNest", body: "Governed delivery for AI-assisted software, so AI speeds a team up without making the code messier.", tags: ["AI delivery"], href: "/ai/embernest" },
+          { group: "Platforms", image: "workLandbank", title: "Landbank Finance", body: "UK property development appraisal and site screening built on public land, mapping and planning data, with evidence-led funding packs.", tags: ["Property finance"], href: "/our-work/landbank-finance" },
+          { group: "Platforms", image: "workLazelo", title: "Lazelo", body: "Daily lookalike domain alerts, email spoofing checks and Cyber Essentials readiness built for UK organisations.", tags: ["Cybersecurity"], href: "/our-work/lazelo" },
+          { group: "Our products", image: "workViralyz", title: "Viralyz", body: "Makes on-brand ads for Meta and TikTok and marks up safe zones, contrast, copy length and policy rules before you spend.", tags: ["Ad creative & QA"], href: "/our-work/viralyz" },
           { group: "Client work", image: "workPsl", title: "Podcast Studio London", body: "An ageing WordPress template turned into a proper booking journey and a showcase for the studio's work.", tags: ["Website"], href: "/our-work/podcast-studio-london" },
-          { group: "Our products", image: "workViralyz", title: "Viralyz", body: "Scores short-form video and ad creative before it goes live, so you know what will land and why.", tags: ["AI scoring"], href: "https://viralyz.com", external: true },
           { group: "Client work", image: "workKaizened", title: "Kaizen Ed", body: "Brand, copy, navigation and website for a Post 16 education consultancy started by two career teachers.", tags: ["Brand and website"], href: "/our-work/kaizened" },
           { group: "Our products", image: "workFnm", title: "FreelanceNearMe", body: "Connects people with local freelancers. Now being rebuilt as a proper SaaS platform.", tags: ["Marketplace"], href: "https://freelancenearme.com", external: true },
           { group: "Our products", image: "workOnescope", title: "OneScope", body: "A multi-exchange crypto trading desk that shows its working on every signal, limit and order.", tags: ["Fintech"], href: "https://onescope.io", external: true },
@@ -676,6 +689,201 @@ export const companyPages: Record<string, BmkPageContent> = {
       lead: "Tell us the idea. We'll show you what a brand, a site and a launch would take.",
       label: "Ask for a call",
       serviceType: "Brand",
+    },
+  },
+
+  "our-work-landbank-finance": {
+    id: "our-work-landbank-finance",
+    path: "/our-work/landbank-finance",
+    metaTitle: "Landbank Finance | Property appraisal platform | bmkrs",
+    metaDescription:
+      "How bmkrs shaped Landbank Finance: UK property development appraisal, site constraint screening and evidence-led funding packs built on public datasets.",
+    hero: {
+      code: "BUILT 03",
+      eyebrow: "Platform build · Landbank Finance",
+      title: "Before you bid,",
+      accent: "know your margin.",
+      lead: "Landbank Finance helps UK property developers screen sites, see what limits the layout and test what they can afford to pay, with every figure and every public data source shown.",
+      image: "workLandbankMobile",
+      primaryCta: { label: "Ask for a call", href: "/contact" },
+      secondaryCta: { label: "Visit landbankfinance.com", href: "https://landbankfinance.com", external: true },
+      facts: [
+        { label: "Sector", value: "UK property finance" },
+        { label: "We did", value: "Product, UX, platform" },
+        { label: "Data sources", value: "Land Registry, OS, EA" },
+      ],
+    },
+    blocks: [
+      {
+        type: "split",
+        code: "§ 01",
+        eyebrow: "The problem",
+        title: "Every constraint and every figure, shown openly.",
+        image: "workLandbank",
+        paragraphs: [
+          "Early-stage land appraisals often live across disconnected spreadsheets, planning portals and map layers. Developers waste days chasing basic constraints before knowing whether a bid stacks up.",
+          "Landbank Finance brings HM Land Registry, Ordnance Survey, Environment Agency, Historic England, Natural England and planning.data.gov.uk together into one fast workflow so teams can test residual economics before committing.",
+        ],
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "What the platform covers",
+        title: "From first site check to lender-ready pack.",
+        cols: 2,
+        items: [
+          { title: "Site screening", body: "Check boundaries, heritage, flood zones and environmental constraints in minutes." },
+          { title: "Layout capacity", body: "See what physically and regulatory limits the scheme before modelling revenue." },
+          { title: "Residual appraisal", body: "Test build costs, finance assumptions and target margin to see what you can afford to pay." },
+          { title: "Evidence-led funding packs", body: "Export clear, traceable assumptions with every underlying data source cited." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "See it live",
+        title: "landbankfinance.com",
+        body: "Screen a UK development site and run an appraisal with full source attribution.",
+        href: "https://landbankfinance.com",
+        linkLabel: "Visit Landbank Finance",
+        external: true,
+      },
+    ],
+    cta: {
+      title: "Building a data-heavy",
+      accent: "product?",
+      lead: "Tell us the workflow and the data behind it. We'll show you how to make it clear and fast.",
+      label: "Ask for a call",
+      serviceType: "Digital Product",
+    },
+  },
+
+  "our-work-lazelo": {
+    id: "our-work-lazelo",
+    path: "/our-work/lazelo",
+    metaTitle: "Lazelo | Lookalike domain alerts for UK organisations | bmkrs",
+    metaDescription:
+      "How bmkrs designed and built Lazelo: daily lookalike domain monitoring, email spoofing checks and Cyber Essentials readiness for UK organisations.",
+    hero: {
+      code: "BUILT 04",
+      eyebrow: "Platform build · Lazelo",
+      title: "Spot the lookalike",
+      accent: "before it sends an invoice.",
+      lead: "Lazelo checks up to 400 lookalikes of each of your domains every day via public DNS, flags which ones can send email or host a fake sign-in page, and explains in plain English what to do next.",
+      image: "workLazeloMobile",
+      primaryCta: { label: "Ask for a call", href: "/contact" },
+      secondaryCta: { label: "Visit lazelo.com", href: "https://lazelo.com", external: true },
+      facts: [
+        { label: "Sector", value: "UK cybersecurity SaaS" },
+        { label: "We did", value: "Brand, UX, SaaS build" },
+        { label: "Coverage", value: "400 lookalikes / day" },
+      ],
+    },
+    blocks: [
+      {
+        type: "split",
+        code: "§ 01",
+        eyebrow: "The problem",
+        title: "Security tooling written for normal UK teams.",
+        image: "workLazelo",
+        paragraphs: [
+          "Enterprise threat-intelligence platforms cost thousands a year and bury IT leads in noisy alerts. Meanwhile, impersonation attacks start with a single swapped character domain registered overnight.",
+          "Lazelo gives UK organisations an honest, affordable daily check across public DNS, pairing lookalike detection with SPF/DMARC email posture, Microsoft 365 sign-in checks, takedown drafting and Cyber Essentials readiness.",
+        ],
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "What we built",
+        title: "Plain-English posture and daily alerts.",
+        cols: 2,
+        items: [
+          { title: "Instant public DNS check", body: "Try a domain with zero account required and zero data retained." },
+          { title: "Risk-ranked lookalikes", body: "Distinguishes harmless parked domains from live MX mail servers and fake login pages." },
+          { title: "Email & sign-in posture", body: "Checks spoofing defences and Microsoft 365 tenant exposure alongside domain risk." },
+          { title: "Actionable remediation", body: "Step-by-step guidance and registrar takedown drafts when an impersonator appears." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "See it live",
+        title: "lazelo.com",
+        body: "Run a free public DNS check on your domain in seconds.",
+        href: "https://lazelo.com",
+        linkLabel: "Visit Lazelo",
+        external: true,
+      },
+    ],
+    cta: {
+      title: "Launching a B2B",
+      accent: "SaaS product?",
+      lead: "We take technical products from idea to brand, interface and billing without enterprise bloat.",
+      label: "Ask for a call",
+      serviceType: "Digital Product",
+    },
+  },
+
+  "our-work-viralyz": {
+    id: "our-work-viralyz",
+    path: "/our-work/viralyz",
+    metaTitle: "Viralyz | Ad creative and pre-flight QA | bmkrs",
+    metaDescription:
+      "Viralyz is a bmkrs product that makes on-brand ads for Meta and TikTok and checks every placement rule before any budget goes behind it.",
+    hero: {
+      code: "BUILT 05",
+      eyebrow: "Our product · Viralyz",
+      title: "Make the ad. Mark it up.",
+      accent: "Then spend on it.",
+      lead: "Viralyz generates on-brand ad variants from a product link and measures every asset against Meta and TikTok placement rules, marking safe-zone overlaps, contrast, copy limits and policy claims before you spend.",
+      image: "workViralyzMobile",
+      primaryCta: { label: "Ask for a call", href: "/contact" },
+      secondaryCta: { label: "Visit viralyz.com", href: "https://www.viralyz.com", external: true },
+      facts: [
+        { label: "Type", value: "bmkrs SaaS product" },
+        { label: "Channels", value: "Meta & TikTok ads" },
+        { label: "Pricing", value: "Pay-per-credit, no lock-in" },
+      ],
+    },
+    blocks: [
+      {
+        type: "split",
+        code: "§ 01",
+        eyebrow: "Why we built it",
+        title: "Catch placement mistakes before paid spend.",
+        image: "workViralyz",
+        paragraphs: [
+          "Paid social teams routinely burn budget on ads where the call-to-action sits hidden behind Reels or TikTok UI overlays, contrast fails on mobile, or ad copy triggers avoidable policy rejections.",
+          "We built Viralyz with governed AI unit economics: paste a shop or product link, generate placement-specific creative, inspect exact pixel markups on the artboard, and fix issues in one click before publishing.",
+        ],
+      },
+      {
+        type: "grid",
+        code: "§ 02",
+        eyebrow: "Pre-flight checks",
+        title: "Measured against the placement's real rules.",
+        cols: 2,
+        items: [
+          { title: "Safe-zone geometry", body: "Flags buttons or headlines covered by native Reels, Stories and TikTok chrome." },
+          { title: "Contrast & legibility", body: "Measures WCAG contrast ratios and character counts per placement." },
+          { title: "Policy & claim scan", body: "Highlights risky phrasing before an ad account review." },
+          { title: "Predictable token cost", body: "Credit-based pricing backed by bmkrs tokenomics so unit margins hold." },
+        ],
+      },
+      {
+        type: "callout",
+        eyebrow: "See it live",
+        title: "viralyz.com",
+        body: "Generate and pre-flight check Meta and TikTok creative before spending budget.",
+        href: "https://www.viralyz.com",
+        linkLabel: "Visit Viralyz",
+        external: true,
+      },
+    ],
+    cta: {
+      title: "Putting AI inside",
+      accent: "your product?",
+      lead: "We design AI features with clear user trust and predictable cost per run.",
+      label: "Ask for a call",
+      serviceType: "AI",
     },
   },
 };

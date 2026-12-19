@@ -10,16 +10,15 @@ import { Input } from "@/components/ui/input";
 import { StructuredData } from "@/components/structured-data";
 import { insightsHubSchema } from "@/lib/schemas";
 import { InsightCover } from "@/components/bmk/insight-cover";
-import { FilterChips, filterOptions } from "@/components/bmk/ui";
+import { FilterChips, SpecTag, filterOptions } from "@/components/bmk/ui";
 import { cn } from "@/lib/utils";
 import type { InsightItem } from "@/lib/content/types";
-import { AmpButton, Eyebrow, Grid, PageShell, Section, Stack, Text } from "@/components/system";
+import { AmpButton, Container, PageShell } from "@/components/system";
 
 const NewsletterModal = dynamic(() => import("@/components/newsletter-modal"), { ssr: false });
 
 interface InsightsProps {
   onOpenConsultation: (serviceType?: string) => void;
-  /** Articles fetched on the server, so the list is in the first HTML. */
   initialArticles?: InsightItem[];
 }
 
@@ -44,10 +43,12 @@ const meta = (a: InsightItem) => (a.content || {}) as ArticleContent;
 const time = (a: InsightItem) => new Date(meta(a).date || 0).getTime();
 const formatDate = (d?: string, long = false) =>
   d
-    ? new Date(d).toLocaleDateString("en-GB", long ? { day: "numeric", month: "long", year: "numeric" } : { month: "short", year: "numeric" })
+    ? new Date(d).toLocaleDateString(
+        "en-GB",
+        long ? { day: "numeric", month: "long", year: "numeric" } : { month: "short", year: "numeric" },
+      )
     : "Recent";
 
-/** Cover image, or the generated cover when an article has none. */
 function Cover({ article, sizes, priority }: { article: InsightItem; sizes: string; priority?: boolean }) {
   const content = meta(article);
   return content.image ? (
@@ -57,31 +58,14 @@ function Cover({ article, sizes, priority }: { article: InsightItem; sizes: stri
       fill
       sizes={sizes}
       priority={priority}
-      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
     />
   ) : (
     <InsightCover
       slug={article.slug}
       category={content.type}
-      className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+      className="absolute inset-0 h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
     />
-  );
-}
-
-function TopicTag({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="absolute left-4 top-4 bg-[#181F4F]/90 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-white backdrop-blur-sm">
-      {children}
-    </span>
-  );
-}
-
-/** Title with an underline that draws in on hover. */
-function HoverTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="bg-[linear-gradient(#F85C70,#F85C70)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover:bg-[length:100%_2px]">
-      {children}
-    </span>
   );
 }
 
@@ -89,30 +73,43 @@ function ArticleCard({ article }: { article: InsightItem }) {
   const content = meta(article);
   return (
     <li>
-      <Link href={`/insights/${article.slug}`} className="amp-focus-ring-on-light group flex h-full flex-col" data-testid={`link-insight-${article.slug}`}>
-        <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E5DC]">
+      <Link
+        href={`/insights/${article.slug}`}
+        className="bmk-card-interactive group flex h-full flex-col overflow-hidden rounded-xl border border-[#DCD7CA] bg-[#FCFBF8]"
+        data-testid={`link-insight-${article.slug}`}
+      >
+        <div className="relative aspect-[16/10] overflow-hidden border-b border-[#DCD7CA] bg-[#0D122B]">
           <Cover article={article} sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px" />
-          {content.type && <TopicTag>{content.type}</TopicTag>}
         </div>
-        <h3 className="mt-5 font-display text-xl font-bold leading-snug tracking-[-0.01em] text-[#181F4F] [font-stretch:108%]" data-testid={`text-insight-title-${article.slug}`}>
-          <HoverTitle>{article.title}</HoverTitle>
-        </h3>
-        {content.description && (
-          <Text variant="small" tone="muted" clamp={2} className="mt-2.5">
-            {content.description}
-          </Text>
-        )}
-        <p className="mt-auto flex items-center gap-3 pt-4 font-mono text-xs uppercase tracking-[0.1em] text-[#5B5E72]">
-          <span>{formatDate(content.date)}</span>
-          {content.readTime && (
-            <>
-              <span aria-hidden className="h-1 w-1 rounded-full bg-[#C8C4D8]" />
-              <span className="flex items-center gap-1.5">
-                <Clock className="h-3 w-3" aria-hidden /> {content.readTime}
-              </span>
-            </>
+        <div className="flex flex-1 flex-col p-6">
+          {content.type && (
+            <div className="mb-3">
+              <SpecTag>{content.type}</SpecTag>
+            </div>
           )}
-        </p>
+          <h3
+            className="font-display text-xl font-bold leading-snug tracking-[-0.015em] text-[#0D122B] transition-colors group-hover:text-[#C2354B]"
+            data-testid={`text-insight-title-${article.slug}`}
+          >
+            {article.title}
+          </h3>
+          {content.description && (
+            <p className="mt-2.5 line-clamp-2 text-sm leading-[1.62] text-[#464C68]">
+              {content.description}
+            </p>
+          )}
+          <p className="mt-auto flex items-center gap-2.5 pt-5 font-mono text-xs tabular-nums text-[#5A607A]">
+            <span>{formatDate(content.date)}</span>
+            {content.readTime && (
+              <>
+                <span aria-hidden className="h-1 w-1 rounded-full bg-[#C4BEB0]" />
+                <span className="flex items-center gap-1">
+                  <Clock className="h-3 w-3" aria-hidden /> {content.readTime}
+                </span>
+              </>
+            )}
+          </p>
+        </div>
       </Link>
     </li>
   );
@@ -123,31 +120,36 @@ function LeadStory({ article }: { article: InsightItem }) {
   return (
     <Link
       href={`/insights/${article.slug}`}
-      className="amp-focus-ring-on-light group grid grid-cols-1 overflow-hidden border border-[#E5E3EE] bg-white lg:grid-cols-12"
+      className="bmk-card-interactive group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#DCD7CA] bg-[#FCFBF8] lg:grid-cols-12"
       data-testid={`card-featured-${article.slug}`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-[#E9E5DC] lg:col-span-7 lg:aspect-auto lg:min-h-[420px]">
+      <div className="relative aspect-[16/10] overflow-hidden border-b border-[#DCD7CA] bg-[#0D122B] lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
         <Cover article={article} sizes="(max-width: 1024px) 100vw, 60vw" priority />
-        {content.type && <TopicTag>{content.type}</TopicTag>}
       </div>
-      <div className="flex flex-col justify-between gap-8 p-8 lg:col-span-5 lg:p-12">
+      <div className="flex flex-col justify-between gap-8 p-7 sm:p-9 lg:col-span-5 lg:p-11">
         <div>
-          <Eyebrow tone="subtle" className="mb-5">Latest note</Eyebrow>
-          <h2 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#181F4F] [font-stretch:112%]" data-testid="text-featured-insights">
-            <HoverTitle>{article.title}</HoverTitle>
+          {content.type && <SpecTag className="mb-4">{content.type}</SpecTag>}
+          <h2
+            className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[#0D122B] transition-colors group-hover:text-[#C2354B]"
+            data-testid="text-featured-insights"
+          >
+            {article.title}
           </h2>
           {content.description && (
-            <Text variant="body" tone="muted" className="mt-5">
+            <p className="mt-4 text-base leading-[1.65] text-[#464C68]">
               {content.description}
-            </Text>
+            </p>
           )}
         </div>
-        <div className="flex items-center justify-between gap-4">
-          <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#5B5E72]">
+        <div className="flex items-center justify-between gap-4 border-t border-[#E7E3D7] pt-5">
+          <p className="font-mono text-xs tabular-nums text-[#5A607A]">
             {formatDate(content.date, true)}
             {content.readTime ? ` · ${content.readTime}` : ""}
           </p>
-          <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#181F4F]/20 text-[#181F4F] transition-all duration-300 group-hover:border-[#F85C70] group-hover:bg-[#F85C70] group-hover:text-white">
+          <span
+            aria-hidden
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#DCD7CA] bg-[#F6F4EE] text-[#0D122B] transition-colors group-hover:border-[#0D122B] group-hover:bg-[#0D122B] group-hover:text-[#F6F4EE]"
+          >
             <ArrowRight className="h-4 w-4" />
           </span>
         </div>
@@ -158,22 +160,21 @@ function LeadStory({ article }: { article: InsightItem }) {
 
 function NewsletterCard({ onSubscribe }: { onSubscribe: () => void }) {
   return (
-    <li className="relative flex min-h-[20rem] flex-col justify-between overflow-hidden bg-[#181F4F] p-8 text-white">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(circle at 100% 0%, rgba(248, 92, 112, 0.28) 0%, transparent 55%)" }}
-      />
-      <div className="relative">
-        <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#F85C70]">The newsletter</p>
-        <p className="mt-5 font-display text-2xl font-extrabold leading-[1.1] tracking-[-0.02em] [font-stretch:112%]">
-          New notes, when we have something worth saying.
+    <li className="flex min-h-[20rem] flex-col justify-between rounded-xl border border-[#F6F4EE]/12 bg-[#0D122B] p-7 text-[#F6F4EE]">
+      <div>
+        <span className="inline-block rounded-full border border-[#F6F4EE]/16 bg-[#131A3D] px-3 py-1 font-mono text-[11px] text-[#F85C70]">
+          Studio notes
+        </span>
+        <p className="mt-5 font-display text-2xl font-bold leading-[1.12] tracking-[-0.02em]">
+          New notes, only when we have something worth saying.
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-white/70">No schedule to fill, no padding. Unsubscribe in one click.</p>
+        <p className="mt-3 text-sm leading-[1.65] text-[#F6F4EE]/72">
+          No content quota, no filler. Unsubscribe in one click.
+        </p>
       </div>
-      <div className="relative mt-8">
-        <AmpButton size="md" onClick={onSubscribe} data-testid="button-subscribe-insights">
-          Subscribe <ArrowRight className="h-4 w-4" />
+      <div className="mt-8">
+        <AmpButton size="md" variant="coral" onClick={onSubscribe} data-testid="button-subscribe-insights">
+          Subscribe <ArrowRight className="h-4 w-4" aria-hidden />
         </AmpButton>
       </div>
     </li>
@@ -193,13 +194,11 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
   });
   const articles = useMemo(() => response?.data ?? [], [response]);
 
-  // Topics with counts, largest first, so the busiest topics sit nearest the start.
   const topics = useMemo(() => {
     const [all, ...rest] = filterOptions(articles, (a) => meta(a).type, "All topics");
     return [all, ...rest.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))];
   }, [articles]);
 
-  // Read the filter from the address on arrival, so a filtered view can be shared.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const wanted = params.get("topic");
@@ -211,7 +210,6 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
     if (s && sorts.some((o) => o.value === s)) setSort(s);
   }, [topics]);
 
-  // Keep the address in step with the filters, without adding history entries.
   useEffect(() => {
     const url = new URL(window.location.href);
     const set = (k: string, v: string | null) => (v ? url.searchParams.set(k, v) : url.searchParams.delete(k));
@@ -246,11 +244,13 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
   const lead = browsing ? filtered[0] : undefined;
   const rest = lead ? filtered.slice(1) : filtered;
   const newsletterAt = Math.min(4, rest.length);
+
   const clear = () => {
     setTopic("all");
     setQuery("");
     setSort("newest");
   };
+
   const openNewsletter = () => {
     setNewsletterMounted(true);
     setIsNewsletterOpen(true);
@@ -259,115 +259,129 @@ export default function Insights({ onOpenConsultation, initialArticles }: Insigh
   return (
     <>
       <StructuredData data={insightsHubSchema as Record<string, unknown>} id="insights-hub-schema" />
-      <PageShell className="bg-[#FAFAF9]">
-        <Section tone="navy" padding="hero">
-          <Grid cols="2-lg" gap="xl" className="items-end">
-            <div>
-              <Eyebrow className="mb-3">Insights</Eyebrow>
-              <Text variant="h1" tone="white" data-testid="text-insights-page-title">
-                Notes from the studio
-              </Text>
-            </div>
-            <Stack gap="md">
-              <Text variant="body" tone="white-70">
-                What we&apos;re learning while we make brands, products and AI, for us and for clients.
-                Practical, short where it can be, and written in plain English.
-              </Text>
-              <p className="font-mono text-xs uppercase tracking-[0.14em] text-white/55">
-                {articles.length} notes · {topics.length - 1} topics
-              </p>
-            </Stack>
-          </Grid>
-        </Section>
-
-        <Section tone="transparent" padding="md" className="pb-24 pt-12 lg:pb-32 lg:pt-14">
-          <div className="mb-12 space-y-5 border-b border-[#E5E3EE] pb-8">
-            <FilterChips label="Filter notes by topic" options={topics} value={topic} onChange={setTopic} />
-            <div className="flex flex-col gap-4 md:flex-row md:items-center">
-              <div className="relative w-full md:max-w-sm">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B5E72]" aria-hidden />
-                <Input
-                  type="search"
-                  aria-label="Search notes"
-                  placeholder="Search notes"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  className="h-11 rounded-full border-[#DDD9EA] bg-white pl-11 pr-10 font-sans text-sm text-[#181F4F] shadow-none"
-                  data-testid="input-search-insights"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery("")}
-                    aria-label="Clear search"
-                    className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#5B5E72] hover:bg-[#F2F0F7]"
-                  >
-                    <X className="h-4 w-4" />
-                  </button>
-                )}
+      <PageShell className="bg-[#F6F4EE]">
+        <section className="bg-[#0D122B] py-16 text-[#F6F4EE] lg:py-22">
+          <Container>
+            <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <h1
+                  className="font-display text-[clamp(2.3rem,5vw,3.9rem)] font-extrabold leading-[1.02] tracking-[-0.03em] [font-stretch:106%]"
+                  data-testid="text-insights-page-title"
+                >
+                  Notes from the studio.
+                </h1>
               </div>
-              <div role="group" aria-label="Sort notes" className="flex items-center gap-1 rounded-full border border-[#DDD9EA] bg-white p-1" data-testid="select-sort-by">
-                {sorts.map((s) => (
-                  <button
-                    key={s.value}
-                    type="button"
-                    aria-pressed={sort === s.value}
-                    onClick={() => setSort(s.value)}
-                    className={cn(
-                      "amp-focus-ring-on-light h-9 rounded-full px-4 font-sans text-sm font-semibold transition-colors",
-                      sort === s.value ? "bg-[#181F4F] text-white" : "text-[#5B5E72] hover:text-[#181F4F]",
-                    )}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+              <div className="lg:col-span-5">
+                <p className="text-base leading-[1.68] text-[#F6F4EE]/78">
+                  What we&apos;re learning while building brands, products and practical AI, for our
+                  own ventures and for clients. Plain English, backed by real numbers.
+                </p>
+                <p className="mt-4 font-mono text-xs tabular-nums text-[#F85C70]">
+                  {articles.length} notes across {Math.max(1, topics.length - 1)} topics
+                </p>
               </div>
-              <p aria-live="polite" className="font-mono text-xs uppercase tracking-[0.14em] text-[#5B5E72] md:ml-auto">
-                {filtered.length} {filtered.length === 1 ? "note" : "notes"}
-              </p>
             </div>
-          </div>
+          </Container>
+        </section>
 
-          {lead && (
-            <div className="mb-16">
-              <LeadStory article={lead} />
+        <section className="py-14 lg:py-20">
+          <Container>
+            <div className="mb-12 space-y-5 border-b border-[#DCD7CA] pb-8">
+              <FilterChips label="Filter notes by topic" options={topics} value={topic} onChange={setTopic} />
+              <div className="flex flex-col gap-4 md:flex-row md:items-center">
+                <div className="relative w-full md:max-w-sm">
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5A607A]" aria-hidden />
+                  <Input
+                    type="search"
+                    aria-label="Search notes"
+                    placeholder="Search notes..."
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    className="h-11 rounded-full border-[#DCD7CA] bg-[#FCFBF8] pl-11 pr-10 font-sans text-sm text-[#0D122B] shadow-none"
+                    data-testid="input-search-insights"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => setQuery("")}
+                      aria-label="Clear search"
+                      className="absolute right-3 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-[#5A607A] hover:bg-[#ECE8DD]"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Sort notes"
+                  className="inline-flex w-fit items-center gap-1 rounded-full border border-[#DCD7CA] bg-[#FCFBF8] p-1"
+                  data-testid="select-sort-by"
+                >
+                  {sorts.map((s) => (
+                    <button
+                      key={s.value}
+                      type="button"
+                      aria-pressed={sort === s.value}
+                      onClick={() => setSort(s.value)}
+                      className={cn(
+                        "bmk-press h-9 rounded-full px-4 font-sans text-sm font-semibold",
+                        sort === s.value ? "bg-[#0D122B] text-[#F6F4EE]" : "text-[#464C68] hover:text-[#0D122B]",
+                      )}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+
+                <p aria-live="polite" className="font-mono text-xs tabular-nums text-[#5A607A] md:ml-auto">
+                  {filtered.length} {filtered.length === 1 ? "note" : "notes"}
+                </p>
+              </div>
             </div>
-          )}
 
-          {filtered.length > 0 ? (
-            <ul key={`${topic}-${sort}`} className="grid grid-cols-1 gap-x-8 gap-y-14 animate-in fade-in duration-500 sm:grid-cols-2 lg:grid-cols-3">
-              {rest.flatMap((article, i) => [
-                ...(browsing && i === newsletterAt ? [<NewsletterCard key="newsletter" onSubscribe={openNewsletter} />] : []),
-                <ArticleCard key={article.id} article={article} />,
-              ])}
-              {browsing && newsletterAt === rest.length && <NewsletterCard onSubscribe={openNewsletter} />}
-            </ul>
-          ) : (
-            <div className="border border-dashed border-[#DDD9EA] py-24 text-center">
-              <Text variant="h3" className="mb-3">No notes match that</Text>
-              <Text variant="small" tone="muted" className="mb-8">
-                Try a different word, or look across every topic.
-              </Text>
-              <AmpButton variant="outlineDark" size="md" onClick={clear}>
-                Clear filters
+            {lead && (
+              <div className="mb-14">
+                <LeadStory article={lead} />
+              </div>
+            )}
+
+            {filtered.length > 0 ? (
+              <ul key={`${topic}-${sort}`} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {rest.flatMap((article, i) => [
+                  ...(browsing && i === newsletterAt ? [<NewsletterCard key="newsletter" onSubscribe={openNewsletter} />] : []),
+                  <ArticleCard key={article.id} article={article} />,
+                ])}
+                {browsing && newsletterAt === rest.length && <NewsletterCard onSubscribe={openNewsletter} />}
+              </ul>
+            ) : (
+              <div className="rounded-2xl border border-dashed border-[#C4BEB0] bg-[#FCFBF8] py-20 text-center">
+                <h2 className="font-display text-2xl font-bold text-[#0D122B]">No notes match that search</h2>
+                <p className="mt-2 text-sm text-[#464C68]">
+                  Try another keyword, or browse across all topics.
+                </p>
+                <AmpButton variant="outlineDark" size="md" onClick={clear} className="mt-6">
+                  Clear filters
+                </AmpButton>
+              </div>
+            )}
+
+            <div className="mt-20 flex flex-col items-start justify-between gap-6 rounded-2xl border border-[#DCD7CA] bg-[#FCFBF8] p-8 lg:flex-row lg:items-center lg:p-11">
+              <div className="max-w-2xl">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-[#0D122B] sm:text-3xl">
+                  Need a straight answer on your own setup?
+                </h2>
+                <p className="mt-2.5 text-base leading-[1.65] text-[#464C68]">
+                  Whether it&apos;s a new product, an AI workflow or an LLM bill that needs taming,
+                  we&apos;ll give you an honest view of where to start.
+                </p>
+              </div>
+              <AmpButton variant="navy" size="lg" onClick={() => onOpenConsultation()} data-testid="button-expert-consultation">
+                Ask for a call <ArrowRight className="h-4 w-4" aria-hidden />
               </AmpButton>
             </div>
-          )}
-
-          <div className="mt-24 flex flex-col items-start justify-between gap-8 border-t border-[#E5E3EE] pt-12 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <Eyebrow tone="subtle" className="mb-4">Work with us</Eyebrow>
-              <Text variant="h2" className="mb-4">Need a straight answer?</Text>
-              <Text variant="body" tone="muted">
-                Whether it&apos;s a new product, an AI build or an AI bill that needs taming, we&apos;ll give you an
-                honest view of where to start. No slide decks in the first meeting.
-              </Text>
-            </div>
-            <AmpButton variant="navy" size="md" onClick={() => onOpenConsultation()} data-testid="button-expert-consultation">
-              Start a conversation <ArrowRight className="h-4 w-4" />
-            </AmpButton>
-          </div>
-        </Section>
+          </Container>
+        </section>
 
         {newsletterMounted && <NewsletterModal isOpen={isNewsletterOpen} onClose={() => setIsNewsletterOpen(false)} />}
       </PageShell>

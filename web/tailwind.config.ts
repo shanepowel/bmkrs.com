@@ -9,6 +9,9 @@ export default {
   ],
   theme: {
     extend: {
+      opacity: Object.fromEntries(
+        Array.from({ length: 101 }, (_, i) => [String(i), String(i / 100)])
+      ),
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
